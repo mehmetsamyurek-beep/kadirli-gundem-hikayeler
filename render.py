@@ -193,7 +193,40 @@ body{{background:#001630;color:#fff}}
 <div class="foot"><b>@kadirligundem</b><div class="loc"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z" fill="#C8101A"/></svg>{h.get('konum','KADİRLİ, OSMANİYE')}</div></div>
 </body></html>"""
 
-ALL_PAGES = {"hava": weather_html, "eczane": pharmacy_html, "doviz": fx_html, "haber": haber_html}
+def deprem_html(d):
+    q = d["deprem"]
+    rows = "".join(f'<div class="kv"><span>{k}</span><b>{v}</b></div>' for k,v in q["bilgiler"])
+    return f"""<html><head><style>{COMMON_CSS}
+body{{background:#0b0b10;color:#fff}}
+.bg{{position:absolute;inset:0;background:radial-gradient(70% 45% at 50% 38%,rgba(200,16,26,.55),transparent 70%),linear-gradient(180deg,#140409,#0b0b10 60%)}}
+.ring{{position:absolute;left:50%;top:700px;border:3px solid rgba(255,70,80,.35);border-radius:50%;transform:translate(-50%,-50%)}}
+.bar{{position:absolute;top:0;left:0;right:0;height:14px;background:repeating-linear-gradient(45deg,#C8101A 0 30px,#FFC53D 30px 60px)}}
+.sd{{position:absolute;top:330px;left:50%;transform:translateX(-50%);background:#C8101A;padding:16px 40px;border-radius:14px;font-weight:900;font-size:40px;letter-spacing:8px;box-shadow:0 0 60px rgba(200,16,26,.7)}}
+.wave{{position:absolute;top:430px;left:0;right:0;text-align:center}}
+.mag{{position:absolute;top:470px;left:0;right:0;text-align:center;font-weight:900;font-size:300px;line-height:1;letter-spacing:-8px;text-shadow:0 0 80px rgba(255,60,70,.6)}}
+.magl{{position:absolute;top:790px;left:0;right:0;text-align:center;font-weight:800;font-size:34px;letter-spacing:10px;color:#FF6B74}}
+.yer{{position:absolute;top:870px;left:60px;right:60px;text-align:center;font-weight:900;font-size:76px;line-height:1.05}}
+.yer small{{display:block;font-size:36px;font-weight:600;opacity:.8;margin-top:14px;letter-spacing:2px}}
+.box{{position:absolute;top:1110px;left:60px;right:60px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:30px;padding:16px 40px}}
+.kv{{display:flex;justify-content:space-between;padding:20px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:32px}}
+.kv:last-child{{border:0}} .kv span{{opacity:.7;font-weight:600}} .kv b{{font-weight:800;text-align:right;max-width:62%}}
+.note{{position:absolute;top:1590px;left:80px;right:80px;text-align:center;font-size:25px;font-weight:600;opacity:.75;line-height:1.4}}
+.foot{{color:#fff;bottom:56px}}
+</style></head><body>
+<div class="bg"></div><div class="bar"></div>
+<div class="ring" style="width:620px;height:620px"></div><div class="ring" style="width:860px;height:860px;opacity:.6"></div><div class="ring" style="width:1100px;height:1100px;opacity:.3"></div>
+<div class="grain"></div>
+<img class="logo" src="{LOGO}" style="width:460px;top:90px">
+<div class="sd">SON DAKİKA</div>
+<div class="mag">{q['buyukluk']}</div>
+<div class="magl">BÜYÜKLÜĞÜNDE DEPREM</div>
+<div class="yer">{q['yer']}<small>{q['alt']}</small></div>
+<div class="box">{rows}</div>
+<div class="note">{q['not']}</div>
+<div class="foot"><b>@kadirligundem</b><div class="loc"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z" fill="#C8101A"/></svg>KADİRLİ, OSMANİYE</div></div>
+</body></html>"""
+
+ALL_PAGES = {"deprem": deprem_html, "hava": weather_html, "eczane": pharmacy_html, "doviz": fx_html, "haber": haber_html}
 
 def main():
     global DATA
