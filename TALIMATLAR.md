@@ -30,6 +30,7 @@ Bu dosya @kadirligundem Instagram hesabının günlük hikâyelerini hazırlayan
 - Dolar, Euro, Sterlin, Gram altın, Çeyrek altın – serbest piyasa **satış**. Aynı günün sabah verisi; en az iki kaynağın birbirini tuttuğunu kontrol et. Kartta saat notu ("SABAH VERİLERİ").
 
 ## Haber taraması
+- `kaynaklar.json` içindeki TÜM siteler her taramada taranır (yalnızca Hasret değil). Aynı olay birden çok sitede varsa tek hikâye yapılır; kaynak olarak haberi ilk/en ayrıntılı veren yerel site yazılır ve olay `gonderilen_haberler.json`'da diğer linklerle birlikte işaretlenir. Kadirli haberlerine öncelik ver (özellikle Sıla Gazetesi).
 - Yalnızca `kaynaklar.json` içinde `url` alanı dolu olan yerel siteler taranır. `url` boş olan siteyi arayıp tahmin ETME.
 - Konu: Kadirli ve Osmaniye ile ilgili, **son 1–2 saatte yayınlanmış yeni** haberler. `durum/gonderilen_haberler.json` içindeki linkler daha önce gönderildi – tekrar gönderme. Gönderdiğin her haberi bu dosyaya ekleyip push et.
 - **Görseli indirme (otomatik):** Haber sayfasındaki `og:image` adresini al ve bulut ortamında doğrudan `curl -sL -o foto.jpg "<adres>"` ile indir (kullanıcı bu alan adlarına ağ izni verdi; ör. hasretgazetesicomtr.teimg.com). PNG/WebP gelirse Pillow ile JPEG'e çevir. Kullanıcının bilgisayarına indirme / İndirilenler klasörü ADIMI YOK. curl engellenirse (403/000) fotoğrafsız kart yap ve onay mesajında "fotoğraf sunucusuna erişilemedi; Ayarlar → Yetenekler'de şu alan adına izin verilmeli: <alan adı>" yaz.

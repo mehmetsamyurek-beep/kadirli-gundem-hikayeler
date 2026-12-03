@@ -1,12 +1,12 @@
 {
-  "aciklama": "Kullanıcının görsel kullanım izni olan yerel haber siteleri. url boşsa site taranmaz; kullanıcı adresi verince doldurulur.",
+  "aciklama": "Kullanıcının görsel kullanım izni olan yerel haber siteleri. Saatlik taramada hepsi taranır.",
   "izinli_siteler": [
     {"ad": "Hasret Gazetesi", "url": "https://www.hasretgazetesi.com.tr"},
-    {"ad": "Sabır Gazetesi", "url": null},
-    {"ad": "Haber Osmaniye", "url": null},
-    {"ad": "Sıla Gazetesi", "url": null},
-    {"ad": "Başak Gazetesi", "url": null},
-    {"ad": "Medya Gazete", "url": null}
+    {"ad": "Sabır Gazetesi", "url": "https://www.sabirgazetesi.com", "son_dakika": "https://www.sabirgazetesi.com/sondakika-haberleri"},
+    {"ad": "Haber Osmaniye", "url": "https://www.haberosmaniye.com"},
+    {"ad": "Sıla Gazetesi", "url": "https://www.silagazetesi.com.tr", "not": "Kadirli merkezli"},
+    {"ad": "Başak Gazetesi", "url": "https://www.basakgazetesi.com", "osmaniye": "https://basakgazetesi.com/haber/kategori/osmaniye-5"},
+    {"ad": "Medya Gazete", "url": "https://www.medyagazete.com"}
   ],
   "gorsel_yasak_ajanslar": ["İHA", "DHA", "AA", "Anadolu Ajansı", "İhlas Haber Ajansı", "Demirören Haber Ajansı"]
 }
