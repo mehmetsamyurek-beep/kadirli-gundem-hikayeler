@@ -155,7 +155,9 @@ def haber_html(d):
     h = d["haber"]
     foto = h.get("foto")
     if foto:
-        top = f'''<div class="ph" style="background-image:url('{pathlib.Path(foto).resolve().as_uri()}')"></div>
+        u = pathlib.Path(foto).resolve().as_uri()
+        top = f'''<div class="ph" style="background-image:url('{u}');filter:blur(40px) brightness(.55);transform:scale(1.15)"></div>
+        <div class="frame"><img src="{u}"></div>
         <div class="phcap">Fotoğraf: {h['kaynak']}</div>'''
     else:
         ICONS = {
@@ -173,7 +175,9 @@ body{{background:#001630;color:#fff}}
 .ph{{position:absolute;top:0;left:0;right:0;height:1060px;background-size:cover;background-position:center}}
 .ph:after{{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,22,48,.55) 0%,rgba(0,22,48,0) 30%,rgba(0,22,48,0) 55%,#001630 100%)}}
 .noph{{background:radial-gradient(90% 60% at 70% 30%,#1c4c9c,#001630);display:flex;align-items:center;justify-content:center}}
-.phcap{{position:absolute;top:1000px;right:60px;font-size:20px;font-weight:600;opacity:.75;z-index:2}}
+.frame{{position:absolute;top:300px;left:40px;right:40px;border-radius:28px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.5);border:3px solid rgba(255,255,255,.9);z-index:2}}
+.frame img{{display:block;width:100%;height:auto}}
+.phcap{{position:absolute;top:880px;right:56px;font-size:20px;font-weight:600;opacity:.8;z-index:2}}
 .cat{{position:absolute;top:1010px;left:70px;background:#C8101A;padding:14px 28px;border-radius:12px;font-weight:900;font-size:28px;letter-spacing:4px;z-index:3}}
 .body{{position:absolute;top:1100px;left:70px;right:70px}}
 .body h1{{font-weight:900;font-size:68px;line-height:1.08;letter-spacing:-1px}}
