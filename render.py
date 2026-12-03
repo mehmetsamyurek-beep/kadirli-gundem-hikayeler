@@ -1,0 +1,203 @@
+"""Kadirli Gündem günlük hikâye tasarımları (1080x1920) -> JPEG"""
+import json, sys, pathlib
+from playwright.sync_api import sync_playwright
+
+BASE = pathlib.Path(__file__).parent
+_logo = BASE / "assets" / "Kadirli Gundem logo renkli.png"
+if not _logo.exists(): _logo = BASE / "Kadirli Gundem logo renkli.png"
+LOGO = _logo.as_uri()
+DATA_FILE = BASE / (sys.argv[1] if len(sys.argv) > 1 else "data.json")
+
+COMMON_CSS = """
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden}
+body{font-family:'Montserrat',sans-serif;-webkit-font-smoothing:antialiased;position:relative}
+.logo{position:absolute;top:96px;left:50%;transform:translateX(-50%);width:560px;filter:drop-shadow(0 18px 30px rgba(0,0,0,.35))}
+.foot{position:absolute;bottom:86px;left:0;right:0;text-align:center;font-weight:700;letter-spacing:6px;font-size:24px}
+.foot b{font-weight:900;letter-spacing:2px;font-size:30px;display:block;margin-bottom:16px}
+.loc{display:inline-flex;align-items:center;gap:8px;background:#fff;color:#001630;border-radius:14px;padding:10px 20px 10px 14px;font-weight:800;font-size:22px;letter-spacing:1.5px;box-shadow:0 8px 20px rgba(0,0,0,.18)}
+.grain{position:absolute;inset:0;opacity:.07;pointer-events:none;
+ background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+"""
+
+# ---------- weather icons (original SVG) ----------
+def icon(kind, size=120, light=False):
+    sun = '<circle cx="46" cy="44" r="20" fill="#FFC53D"/>' + "".join(
+        f'<rect x="44" y="6" width="4" height="12" rx="2" fill="#FFC53D" transform="rotate({a} 46 44)"/>' for a in range(0, 360, 45))
+    cloud = '<path d="M30 92h52a20 20 0 0 0 0-40 28 28 0 0 0-53-6A22 22 0 0 0 30 92z" fill="%s"/>' % ("#C3D0E3" if light else "#fff")
+    cloud_g = '<path d="M30 92h52a20 20 0 0 0 0-40 28 28 0 0 0-53-6A22 22 0 0 0 30 92z" fill="#DCE6F5"/>'
+    drops = "".join(f'<path d="M{x} 100 l-5 12" stroke="#5AB0FF" stroke-width="6" stroke-linecap="round"/>' for x in (44, 62, 80))
+    body = {"clear": sun.replace('cx="46" cy="44"', 'cx="60" cy="60"').replace("46 44", "60 60").replace('x="44" y="6"', 'x="58" y="22"'),
+            "partly": sun + cloud,
+            "cloudy": cloud_g,
+            "drizzle": sun + cloud + drops,
+            "rain": cloud_g + drops}[kind]
+    return f'<svg viewBox="0 0 120 120" width="{size}" height="{size}">{body}</svg>'
+
+def weather_html(d):
+    w = d["weather"]
+    days = "".join(f"""
+      <div class="day"><div class="dn">{x['day']}</div>{icon(x['icon'],110,True)}
+        <div class="dt"><span>{x['hi']}°</span> / {x['lo']}°</div></div>""" for x in w["next"])
+    return f"""<html><head><style>{COMMON_CSS}
+body{{background:radial-gradient(120% 70% at 85% 8%,#1c4c9c 0%,#0a2a5e 38%,#001630 75%);color:#fff}}
+.glow{{position:absolute;width:900px;height:900px;border-radius:50%;left:-420px;bottom:-260px;background:radial-gradient(circle,rgba(200,16,26,.55),transparent 65%)}}
+.arc{{position:absolute;width:1500px;height:1500px;border-radius:50%;border:2px solid rgba(255,255,255,.08);left:-210px;top:330px}}
+.arc2{{width:1240px;height:1240px;left:-80px;top:460px;border-color:rgba(255,255,255,.05)}}
+.tag{{position:absolute;top:400px;left:90px;display:flex;align-items:center;gap:22px}}
+.pill{{background:#C8101A;padding:14px 30px;border-radius:40px;font-weight:900;font-size:30px;letter-spacing:5px}}
+.date{{font-weight:600;font-size:30px;letter-spacing:3px;opacity:.85}}
+.main{{position:absolute;top:500px;left:90px;right:90px;display:flex;align-items:center;justify-content:space-between}}
+.temp{{font-weight:900;font-size:330px;line-height:1;letter-spacing:-14px}}
+.temp sup{{font-size:150px;vertical-align:top;position:relative;top:30px;letter-spacing:0}}
+.cond{{position:absolute;top:880px;left:90px;font-weight:800;font-size:58px}}
+.cond small{{display:block;font-weight:500;font-size:32px;opacity:.75;margin-top:12px}}
+.stats{{position:absolute;top:1060px;left:90px;right:90px;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}}
+.st{{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:30px;padding:30px 26px}}
+.st .k{{font-size:23px;font-weight:700;letter-spacing:3px;opacity:.7}}
+.st .v{{font-size:54px;font-weight:900;margin-top:10px}}
+.next{{position:absolute;top:1290px;left:90px;right:90px;background:#fff;color:#001630;border-radius:40px;padding:34px 20px;display:grid;grid-template-columns:repeat(3,1fr);box-shadow:0 30px 60px rgba(0,0,0,.35)}}
+.day{{text-align:center;border-right:2px solid #E6EBF3}} .day:last-child{{border:0}}
+.dn{{font-weight:800;font-size:30px;letter-spacing:2px;color:#C8101A}}
+.dt{{font-weight:600;font-size:34px;opacity:.8}} .dt span{{font-weight:900;opacity:1}}
+.foot{{color:#fff}} .foot span{{opacity:.6}}
+</style></head><body>
+<div class="arc"></div><div class="arc arc2"></div><div class="glow"></div><div class="grain"></div>
+<img class="logo" src="{LOGO}">
+<div class="tag"><div class="pill">HAVA DURUMU</div><div class="date">{d['date_long']}</div></div>
+<div class="main"><div class="temp">{w['hi']}<sup>°</sup></div>{icon(w['icon'],380)}</div>
+<div class="cond">{w['cond']}<small>{w['cond_note']}</small></div>
+<div class="stats">
+ <div class="st"><div class="k">EN DÜŞÜK</div><div class="v">{w['lo']}°</div></div>
+ <div class="st"><div class="k">YAĞIŞ</div><div class="v">%{w['rain']}</div></div>
+ <div class="st"><div class="k">RÜZGÂR</div><div class="v">{w['wind']}<span style="font-size:26px;font-weight:700"> km/s</span></div></div>
+</div>
+<div class="next">{days}</div>
+<div class="foot"><b>@kadirligundem</b><div class="loc"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z" fill="#C8101A"/></svg>KADİRLİ, OSMANİYE</div></div>
+</body></html>"""
+
+def pharmacy_html(d):
+    p = d["pharmacy"]
+    return f"""<html><head><style>{COMMON_CSS}
+body{{background:#F3F5F9;color:#001630}}
+.red{{position:absolute;inset:0 0 auto 0;height:1060px;background:linear-gradient(160deg,#E0141F 0%,#B80000 60%,#8E0008 100%);clip-path:polygon(0 0,100% 0,100% 82%,0 100%)}}
+.cross{{position:absolute;opacity:.09}}
+.cross:before,.cross:after{{content:'';position:absolute;background:#fff;border-radius:18px}}
+.c1{{width:520px;height:520px;right:-120px;top:300px}} .c2{{width:240px;height:240px;left:-60px;top:640px}}
+.cross:before{{left:33%;width:34%;height:100%}} .cross:after{{top:33%;height:34%;width:100%}}
+.badge{{position:absolute;top:420px;left:50%;transform:translateX(-50%);width:170px;height:170px;border-radius:44px;background:#fff;box-shadow:0 20px 50px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center}}
+.title{{position:absolute;top:640px;left:0;right:0;text-align:center;color:#fff}}
+.title h1{{font-weight:900;font-size:96px;letter-spacing:4px;line-height:1}}
+.title p{{font-weight:600;font-size:32px;letter-spacing:4px;margin-top:22px;opacity:.9}}
+.card{{position:absolute;top:960px;left:70px;right:70px;background:#fff;border-radius:44px;padding:64px 60px 56px;box-shadow:0 40px 80px rgba(0,22,48,.18)}}
+.card .lbl{{font-weight:800;font-size:24px;letter-spacing:6px;color:#C8101A}}
+.card h2{{font-weight:900;font-size:84px;line-height:1.02;margin:16px 0 34px;letter-spacing:-1px}}
+.row{{display:flex;gap:24px;align-items:flex-start;font-size:34px;font-weight:600;line-height:1.35;margin-bottom:28px}}
+.ic{{flex:0 0 64px;height:64px;border-radius:20px;background:#EEF2F8;display:flex;align-items:center;justify-content:center}}
+.phone{{margin-top:14px;background:#001630;color:#fff;border-radius:30px;padding:30px 36px;display:flex;align-items:center;gap:24px;font-weight:900;font-size:56px;letter-spacing:1px}}
+.time{{display:flex;justify-content:space-between;margin-top:30px;font-weight:700;font-size:28px;color:#4A5A75}}
+.time b{{color:#001630;font-weight:900}}
+.note{{position:absolute;top:1668px;left:110px;right:110px;text-align:center;font-weight:600;font-size:25px;color:#6B7890}}
+.foot{{color:#001630;bottom:52px}} .foot span{{opacity:.55}}
+</style></head><body>
+<div class="red"></div><div class="cross c1"></div><div class="cross c2"></div><div class="grain"></div>
+<img class="logo" src="{LOGO}">
+<div class="badge"><svg width="100" height="100" viewBox="0 0 100 100"><rect x="34" y="6" width="32" height="88" rx="9" fill="#C8101A"/><rect x="6" y="34" width="88" height="32" rx="9" fill="#C8101A"/></svg></div>
+<div class="title"><h1>NÖBETÇİ<br>ECZANE</h1><p>{d['date_long']}</p></div>
+<div class="card">
+ <div class="lbl">BU GECE AÇIK</div>
+ <h2>{p['name']}</h2>
+ <div class="row"><div class="ic"><svg width="34" height="34" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z" fill="#C8101A"/></svg></div><div>{p['address']}</div></div>
+ <div class="phone"><svg width="52" height="52" viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="#FF3B45"/></svg>{p['phone']}</div>
+ <div class="time"><span>Başlangıç: <b>{p['from']}</b></span><span>Bitiş: <b>{p['to']}</b></span></div>
+</div>
+<div class="note">Gitmeden önce eczaneyi arayarak açık olduğunu teyit etmeniz önerilir.</div>
+<div class="foot"><b>@kadirligundem</b><div class="loc"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z" fill="#C8101A"/></svg>KADİRLİ, OSMANİYE</div></div>
+</body></html>"""
+
+def fx_html(d):
+    f = d["fx"]
+    def badge(sym, gold=False):
+        bg = "linear-gradient(145deg,#F6DB8A,#C9962B)" if gold else "rgba(255,255,255,.1)"
+        col = "#3A2600" if gold else "#fff"
+        return f'<div class="bd" style="background:{bg};color:{col}">{sym}</div>'
+    rows = "".join(f"""<div class="r{' g' if x['gold'] else ''}">{badge(x['sym'],x['gold'])}
+      <div class="nm"><b>{x['name']}</b><span>{x['sub']}</span></div><div class="val">{x['val']}<i>₺</i></div></div>""" for x in f["items"])
+    return f"""<html><head><style>{COMMON_CSS}
+body{{background:linear-gradient(175deg,#0B1E3F 0%,#06112A 45%,#03070F 100%);color:#fff}}
+.ring{{position:absolute;border-radius:50%;border:2px solid rgba(233,196,106,.16)}}
+.r1{{width:1100px;height:1100px;right:-620px;top:-200px}} .r2{{width:800px;height:800px;right:-470px;top:-50px;border-color:rgba(233,196,106,.1)}}
+.glow{{position:absolute;width:800px;height:800px;left:-360px;top:900px;border-radius:50%;background:radial-gradient(circle,rgba(200,16,26,.35),transparent 65%)}}
+.head{{position:absolute;top:400px;left:90px}}
+.head .k{{font-weight:800;font-size:28px;letter-spacing:8px;color:#E9C46A}}
+.head h1{{font-weight:900;font-size:118px;line-height:.95;margin-top:16px;letter-spacing:-2px}}
+.head h1 em{{font-style:normal;background:linear-gradient(90deg,#F6DB8A,#C9962B);-webkit-background-clip:text;color:transparent}}
+.head p{{font-weight:600;font-size:28px;margin-top:26px;opacity:.7;letter-spacing:2px}}
+.list{{position:absolute;top:790px;left:70px;right:70px;display:flex;flex-direction:column;gap:18px}}
+.r{{display:flex;align-items:center;gap:30px;padding:26px 38px;border-radius:34px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}}
+.r.g{{background:linear-gradient(90deg,rgba(233,196,106,.16),rgba(233,196,106,.04));border-color:rgba(233,196,106,.35)}}
+.bd{{flex:0 0 100px;height:100px;border-radius:30px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:44px}}
+.nm{{flex:1}} .nm b{{display:block;font-weight:900;font-size:42px}} .nm span{{font-weight:600;font-size:24px;opacity:.6;letter-spacing:2px}}
+.val{{font-weight:900;font-size:66px;letter-spacing:-1px}} .val i{{font-style:normal;font-weight:700;font-size:40px;margin-left:8px;opacity:.75}}
+.r.g .val{{color:#F6DB8A}}
+.src{{position:absolute;top:1668px;left:90px;right:90px;text-align:center;font-size:23px;font-weight:600;opacity:.5}}
+.foot{{color:#fff;bottom:56px}} .foot span{{opacity:.55}}
+</style></head><body>
+<div class="ring r1"></div><div class="ring r2"></div><div class="glow"></div><div class="grain"></div>
+<img class="logo" src="{LOGO}">
+<div class="head"><div class="k">GÜNÜN PİYASASI</div><h1>Döviz &amp;<br><em>Altın</em></h1><p>{d['date_long']} · {f['time']}</p></div>
+<div class="list">{rows}</div>
+<div class="src">Serbest piyasa satış fiyatlarıdır, bilgilendirme amaçlıdır.</div>
+<div class="foot"><b>@kadirligundem</b><div class="loc"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z" fill="#C8101A"/></svg>KADİRLİ, OSMANİYE</div></div>
+</body></html>"""
+
+def haber_html(d):
+    h = d["haber"]
+    foto = h.get("foto")
+    if foto:
+        top = f'''<div class="ph" style="background-image:url('{pathlib.Path(foto).resolve().as_uri()}')"></div>
+        <div class="phcap">Fotoğraf: {h['kaynak']}</div>'''
+    else:
+        top = '''<div class="ph noph"><svg width="300" height="300" viewBox="0 0 24 24"><path d="M4 4h12v16H6a2 2 0 0 1-2-2V4zm12 4h4v10a2 2 0 0 1-2 2h-2V8zM7 7v4h6V7H7zm0 6v1.5h6V13H7zm0 3v1.5h6V16H7z" fill="rgba(255,255,255,.18)"/></svg></div>'''
+    return f"""<html><head><style>{COMMON_CSS}
+body{{background:#001630;color:#fff}}
+.ph{{position:absolute;top:0;left:0;right:0;height:1060px;background-size:cover;background-position:center}}
+.ph:after{{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,22,48,.55) 0%,rgba(0,22,48,0) 30%,rgba(0,22,48,0) 55%,#001630 100%)}}
+.noph{{background:radial-gradient(90% 60% at 70% 30%,#1c4c9c,#001630);display:flex;align-items:center;justify-content:center}}
+.phcap{{position:absolute;top:1000px;right:60px;font-size:20px;font-weight:600;opacity:.75;z-index:2}}
+.cat{{position:absolute;top:1010px;left:70px;background:#C8101A;padding:14px 28px;border-radius:12px;font-weight:900;font-size:28px;letter-spacing:4px;z-index:3}}
+.body{{position:absolute;top:1100px;left:70px;right:70px}}
+.body h1{{font-weight:900;font-size:68px;line-height:1.08;letter-spacing:-1px}}
+.body p{{margin-top:30px;font-weight:500;font-size:34px;line-height:1.42;opacity:.88}}
+.src{{position:absolute;bottom:250px;left:70px;right:70px;display:flex;justify-content:space-between;font-weight:700;font-size:24px;letter-spacing:2px;opacity:.7;border-top:2px solid rgba(255,255,255,.15);padding-top:24px}}
+.foot{{color:#fff;bottom:60px}}
+</style></head><body>
+{top}<div class="grain"></div>
+<img class="logo" src="{LOGO}" style="width:440px;top:70px">
+<div class="cat">{h['kategori']}</div>
+<div class="body"><h1>{h['baslik']}</h1><p>{h['ozet']}</p></div>
+<div class="src"><span>KAYNAK: {h['kaynak'].upper()}</span><span>{d['date_long']}</span></div>
+<div class="foot"><b>@kadirligundem</b><div class="loc"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z" fill="#C8101A"/></svg>{h.get('konum','KADİRLİ, OSMANİYE')}</div></div>
+</body></html>"""
+
+ALL_PAGES = {"hava": weather_html, "eczane": pharmacy_html, "doviz": fx_html, "haber": haber_html}
+
+def main():
+    global DATA
+    DATA = json.loads(DATA_FILE.read_text(encoding="utf-8"))
+    out = BASE / "out"; out.mkdir(exist_ok=True)
+    pages = {k: v for k, v in ALL_PAGES.items() if k in DATA}
+    with sync_playwright() as p:
+        b = p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox"])
+        pg = b.new_page(viewport={"width": 1080, "height": 1920})
+        for name, fn in pages.items():
+            html = out / f"{name}.html"; html.write_text(fn(DATA), encoding="utf-8")
+            pg.goto(html.as_uri()); pg.wait_for_timeout(400)
+            png = out / f"{name}.png"; pg.screenshot(path=str(png))
+            from PIL import Image
+            tag = DATA.get("tag", "")
+            Image.open(png).convert("RGB").save(out / f"{DATA['slug']}_{name}{tag}.jpg", quality=92)
+        b.close()
+
+if __name__ == "__main__":
+    main()

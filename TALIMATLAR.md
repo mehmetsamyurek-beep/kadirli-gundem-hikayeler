@@ -1,0 +1,38 @@
+# Kadirli Gündem – Otomatik Hikâye Talimatları
+
+Bu dosya @kadirligundem Instagram hesabının günlük hikâyelerini hazırlayan zamanlanmış görevlerin kurallarıdır. Her görev başlamadan önce bu dosyayı baştan sona okur ve buna uyar.
+
+## Genel
+- Hesap: Windsor.ai for Social Media → connector `instagram`, hesap id `17841439798671782` (@kadirligundem). Başka hesaba (kadirlihaberleri, takdescom) asla paylaşım yapılmaz.
+- **Onaysız paylaşım YOK.** Görseller hazırlanır, kullanıcıya gönderilir, kullanıcı bu oturumda açıkça "paylaş / onay / evet" demeden `create_story` çağrılmaz. Kullanıcı yalnızca bir kısmını onaylarsa yalnızca o kısım paylaşılır.
+- Görseller 1080×1920 JPEG. Üretim: `python3 render.py <json dosyası>` (bu depodaki `render.py`, logo `assets/`). Çıktı `out/` klasörüne gelir.
+- Paylaşım için görsel bu depoya `hikayeler/YYYY-AA-GG/` altına yüklenir, commit+push edilir ve **commit hash'li** raw link kullanılır:
+  `https://raw.githubusercontent.com/mehmetsamyurek-beep/kadirli-gundem-hikayeler/<TAM_COMMIT_HASH>/hikayeler/...jpg`
+  (`main` linki önbellek yüzünden eski dosyayı verebilir; her zaman hash'li link.)
+- Görseller ayrıca kullanıcının bilgisayarına da yazılır: `C:\Users\MONSTER\Desktop\Kadirli Gündem\Hikayeler\YYYY-AA-GG\` (device_commit_files). Bilgisayar ulaşılamıyorsa bu adım atlanır, bildirimde belirtilir.
+- Tüm tasarımlarda en altta `@kadirligundem` ve küçük **📍 KADİRLİ, OSMANİYE** rozeti bulunur (şablonda hazır).
+- Tasarımlar "ajans işi" kalitesinde olmalı. Günlük hikâyelerde düzen aynı kalabilir ama her gün küçük bir çeşitlilik ver (vurgu rengi tonu, arka plan dokusu, ikon düzeni) – sıkıcı tekrar olmasın. Marka renkleri: lacivert #001630, kırmızı #C8101A, beyaz.
+- Yazdıktan sonra her görseli Read ile aç ve kontrol et: taşan/üst üste binen yazı, yanlış Türkçe karakter, yanlış veri olmasın.
+
+## Nöbetçi eczane (EN KRİTİK – geçmişte yanlış paylaşım oldu)
+- Kaynak YALNIZCA **https://www.eczaneler.gen.tr/nobetci-osmaniye-kadirli** . Başka site KULLANILMAZ (posta, cnnturk, nobetcieczane.org vb. yasak).
+- Site buluttan okunmuyor; kullanıcının bilgisayarındaki **yerleşik tarayıcı** (`mcp__remote-devices__Claude_Browser__*`) ile açılır, `get_page_text` ile okunur.
+- Hikâye **bugün akşamdan yarın sabaha** kadar olan nöbet içindir. Sayfanın üstündeki cümle "(BUGÜNÜN TARİHİ GünAdı) mesai bitiminden, (YARININ TARİHİ GünAdı sabaha kadar…)" olmalı ve liste başlığı "BUGÜN akşamından YARIN sabahına kadar" demeli.
+  - Sabah saatlerinde sayfa hâlâ dün akşam→bu sabah nöbetini gösteriyor olabilir. Sayfada gün sekmeleri varsa (ör. Çarşamba / Perşembe / Cuma) **bugünün** sekmesine tıkla ve tarihi tekrar doğrula.
+  - Tarih tutmuyorsa, sayfa açılmıyorsa ya da emin değilsen: eczane hikâyesini **hazırlama**, kullanıcıya "eczane listesi henüz doğrulanamadı" diye yaz. Asla tahmin etme, başka siteye bakma.
+- Eczane adı, adres, tarif notu ve telefon sayfadakiyle **harfiyen** aynı yazılır. Onay mesajında bu bilgileri ve sayfadaki tarih cümlesini ayrıca metin olarak da yaz.
+- Kartta: "BU GECE AÇIK", başlangıç "<Bugün> akşam", bitiş "<Yarın> sabah", altında "Gitmeden önce eczaneyi arayarak açık olduğunu teyit etmeniz önerilir."
+
+## Hava durumu
+- Kadirli (37.3697, 36.0961). Kaynak: `mcp__widgets__weather_fetch` aracı (yoksa güvenilir bir hava sitesi). Bugünün en yüksek/en düşük, yağış ihtimali, rüzgâr ve sonraki 3 gün. Sayılar yuvarlanır.
+
+## Döviz & altın
+- Dolar, Euro, Sterlin, Gram altın, Çeyrek altın – serbest piyasa **satış**. Aynı günün sabah verisi; en az iki kaynağın birbirini tuttuğunu kontrol et. Kartta saat notu ("SABAH VERİLERİ").
+
+## Haber taraması
+- Yalnızca `kaynaklar.json` içinde `url` alanı dolu olan yerel siteler taranır. `url` boş olan siteyi arayıp tahmin ETME.
+- Konu: Kadirli ve Osmaniye ile ilgili, **son 1–2 saatte yayınlanmış yeni** haberler. `durum/gonderilen_haberler.json` içindeki linkler daha önce gönderildi – tekrar gönderme. Gönderdiğin her haberi bu dosyaya ekleyip push et.
+- **Görsel kuralı:** Kullanıcının bu yerel sitelerden kullanım izni var. Haber görseli yalnızca bu sitelerden alınır ve kartta "KAYNAK: <site>" ile "Fotoğraf: <site>" yazar. Görselin altında/üstünde/dosya adında **İHA, DHA, AA (Anadolu Ajansı)** ibaresi varsa o görsel KULLANILMAZ – haber fotoğrafsız kartla hazırlanır. Görsel indirilemezse yine fotoğrafsız kart.
+- Başlık ve özet **kendi cümlelerinle**, kısa (başlık ≤ 12 kelime, özet 2–3 cümle). Haber metni kopyalanmaz. Kesinleşmemiş iddia, isim, suçlama yazma; şüpheli/hassas haberlerde (ölüm, çocuk, suç) isim verme, kaynakta ne yazıyorsa onunla sınırlı kal.
+- Haber JSON örneği: `{"slug":"2026-12-03","tag":"_haber_1","date_long":"3 ARALIK 2026 · PERŞEMBE","haber":{"kategori":"GÜNDEM","baslik":"...","ozet":"...","kaynak":"Hasret Gazetesi","foto":"/yerel/yol/foto.jpg" ya da null,"konum":"KADİRLİ, OSMANİYE"}}` (Osmaniye merkezli haberde konum "OSMANİYE" olabilir.)
+- **Yeni haber yoksa hiçbir şey yazma, bildirim gönderme** – oturumu sessizce bitir.

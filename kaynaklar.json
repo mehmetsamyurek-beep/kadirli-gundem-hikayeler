@@ -1,0 +1,12 @@
+{
+  "aciklama": "Kullanıcının görsel kullanım izni olan yerel haber siteleri. url boşsa site taranmaz; kullanıcı adresi verince doldurulur.",
+  "izinli_siteler": [
+    {"ad": "Hasret Gazetesi", "url": "https://www.hasretgazetesi.com.tr"},
+    {"ad": "Sabır Gazetesi", "url": null},
+    {"ad": "Haber Osmaniye", "url": null},
+    {"ad": "Sıla Gazetesi", "url": null},
+    {"ad": "Başak Gazetesi", "url": null},
+    {"ad": "Medya Gazete", "url": null}
+  ],
+  "gorsel_yasak_ajanslar": ["İHA", "DHA", "AA", "Anadolu Ajansı", "İhlas Haber Ajansı", "Demirören Haber Ajansı"]
+}

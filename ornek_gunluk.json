@@ -1,0 +1,80 @@
+{
+  "slug": "2026-12-03",
+  "date_long": "3 ARALIK 2026 · PERŞEMBE",
+  "weather": {
+    "hi": 15,
+    "lo": 8,
+    "rain": 55,
+    "wind": 23,
+    "icon": "drizzle",
+    "cond": "Yer yer çiseleme",
+    "cond_note": "Gün içinde parçalı bulutlu, akşam açıyor",
+    "next": [
+      {
+        "day": "CUMA",
+        "icon": "clear",
+        "hi": 16,
+        "lo": 7
+      },
+      {
+        "day": "CUMARTESİ",
+        "icon": "partly",
+        "hi": 16,
+        "lo": 6
+      },
+      {
+        "day": "PAZAR",
+        "icon": "rain",
+        "hi": 13,
+        "lo": 7
+      }
+    ]
+  },
+  "pharmacy": {
+    "name": "Atcı Eczanesi",
+    "address": "Savrun Mahallesi, 11. Sokak No:8/A<br>Özel Yedimart Hastanesi karşısı<br>Kadirli / Osmaniye",
+    "phone": "0 (328) 717 00 09",
+    "from": "Perşembe akşam",
+    "to": "Cuma sabah"
+  },
+  "fx": {
+    "time": "SABAH VERİLERİ",
+    "items": [
+      {
+        "sym": "$",
+        "name": "Dolar",
+        "sub": "USD / TL",
+        "val": "50,89",
+        "gold": false
+      },
+      {
+        "sym": "€",
+        "name": "Euro",
+        "sub": "EUR / TL",
+        "val": "55,23",
+        "gold": false
+      },
+      {
+        "sym": "£",
+        "name": "Sterlin",
+        "sub": "GBP / TL",
+        "val": "66,21",
+        "gold": false
+      },
+      {
+        "sym": "Au",
+        "name": "Gram Altın",
+        "sub": "24 AYAR",
+        "val": "6.004",
+        "gold": true
+      },
+      {
+        "sym": "¼",
+        "name": "Çeyrek Altın",
+        "sub": "SERBEST PİYASA",
+        "val": "10.056",
+        "gold": true
+      }
+    ]
+  }
+}
