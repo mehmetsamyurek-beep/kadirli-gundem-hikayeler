@@ -158,7 +158,7 @@ def haber_html(d):
         u = pathlib.Path(foto).resolve().as_uri()
         top = f'''<div class="ph" style="background-image:url('{u}');filter:blur(40px) brightness(.55);transform:scale(1.15)"></div>
         <div class="frame"><img src="{u}"></div>
-        <div class="phcap">Fotoğraf: {h['kaynak']}</div>'''
+'''
     else:
         ICONS = {
           "teleferik": '<svg width="520" height="420" viewBox="0 0 260 210"><path d="M0 40 L260 10" stroke="rgba(255,255,255,.55)" stroke-width="3"/><path d="M0 52 L260 22" stroke="rgba(255,255,255,.3)" stroke-width="2"/><rect x="120" y="22" width="6" height="40" fill="rgba(255,255,255,.7)"/><rect x="85" y="60" width="76" height="70" rx="14" fill="#fff"/><rect x="95" y="72" width="24" height="26" rx="5" fill="#1c4c9c"/><rect x="127" y="72" width="24" height="26" rx="5" fill="#1c4c9c"/><rect x="85" y="112" width="76" height="8" fill="#C8101A"/><path d="M0 210 L70 140 L120 180 L190 100 L260 170 L260 210Z" fill="rgba(255,255,255,.12)"/><path d="M175 116 L190 100 L205 116 Z" fill="rgba(255,255,255,.5)"/></svg>',
