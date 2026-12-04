@@ -31,17 +31,20 @@ def icon(kind, size=120, light=False):
             "partly": sun + cloud,
             "cloudy": cloud_g,
             "drizzle": sun + cloud + drops,
-            "rain": cloud_g + drops}[kind]
+            "rain": cloud_g + drops,
+            "storm": cloud_g + '<path d="M64 86 L52 104 H62 L56 118 L74 97 H64 L70 86 Z" fill="#FFC53D"/>' + '<path d="M38 98 l-5 12" stroke="#5AB0FF" stroke-width="6" stroke-linecap="round"/><path d="M88 98 l-5 12" stroke="#5AB0FF" stroke-width="6" stroke-linecap="round"/>'}[kind]
     return f'<svg viewBox="0 0 120 120" width="{size}" height="{size}">{body}</svg>'
 
 def weather_html(d):
     w = d["weather"]
+    st = d.get("style", {})
+    wtop = st.get("weather_top", "#1c4c9c"); wglow = st.get("weather_glow", "rgba(200,16,26,.55)")
     days = "".join(f"""
       <div class="day"><div class="dn">{x['day']}</div>{icon(x['icon'],110,True)}
         <div class="dt"><span>{x['hi']}°</span> / {x['lo']}°</div></div>""" for x in w["next"])
     return f"""<html><head><style>{COMMON_CSS}
-body{{background:radial-gradient(120% 70% at 85% 8%,#1c4c9c 0%,#0a2a5e 38%,#001630 75%);color:#fff}}
-.glow{{position:absolute;width:900px;height:900px;border-radius:50%;left:-420px;bottom:-260px;background:radial-gradient(circle,rgba(200,16,26,.55),transparent 65%)}}
+body{{background:radial-gradient(120% 70% at 85% 8%,{wtop} 0%,#0a2a5e 38%,#001630 75%);color:#fff}}
+.glow{{position:absolute;width:900px;height:900px;border-radius:50%;left:-420px;bottom:-260px;background:radial-gradient(circle,{wglow},transparent 65%)}}
 .arc{{position:absolute;width:1500px;height:1500px;border-radius:50%;border:2px solid rgba(255,255,255,.08);left:-210px;top:330px}}
 .arc2{{width:1240px;height:1240px;left:-80px;top:460px;border-color:rgba(255,255,255,.05)}}
 .tag{{position:absolute;top:400px;left:90px;display:flex;align-items:center;gap:22px}}
@@ -117,6 +120,7 @@ body{{background:#F3F5F9;color:#001630}}
 
 def fx_html(d):
     f = d["fx"]
+    fglow = d.get("style", {}).get("fx_glow", "rgba(200,16,26,.35)")
     def badge(sym, gold=False):
         bg = "linear-gradient(145deg,#F6DB8A,#C9962B)" if gold else "rgba(255,255,255,.1)"
         col = "#3A2600" if gold else "#fff"
@@ -127,7 +131,7 @@ def fx_html(d):
 body{{background:linear-gradient(175deg,#0B1E3F 0%,#06112A 45%,#03070F 100%);color:#fff}}
 .ring{{position:absolute;border-radius:50%;border:2px solid rgba(233,196,106,.16)}}
 .r1{{width:1100px;height:1100px;right:-620px;top:-200px}} .r2{{width:800px;height:800px;right:-470px;top:-50px;border-color:rgba(233,196,106,.1)}}
-.glow{{position:absolute;width:800px;height:800px;left:-360px;top:900px;border-radius:50%;background:radial-gradient(circle,rgba(200,16,26,.35),transparent 65%)}}
+.glow{{position:absolute;width:800px;height:800px;left:-360px;top:900px;border-radius:50%;background:radial-gradient(circle,{fglow},transparent 65%)}}
 .head{{position:absolute;top:400px;left:90px}}
 .head .k{{font-weight:800;font-size:28px;letter-spacing:8px;color:#E9C46A}}
 .head h1{{font-weight:900;font-size:118px;line-height:.95;margin-top:16px;letter-spacing:-2px}}
@@ -234,7 +238,8 @@ def main():
     global DATA
     DATA = json.loads(DATA_FILE.read_text(encoding="utf-8"))
     out = BASE / "out"; out.mkdir(exist_ok=True)
-    pages = {k: v for k, v in ALL_PAGES.items() if k in DATA}
+    DATA_KEYS = {"hava": "weather", "eczane": "pharmacy", "doviz": "fx"}
+    pages = {k: v for k, v in ALL_PAGES.items() if k in DATA or DATA_KEYS.get(k) in DATA}
     with sync_playwright() as p:
         b = p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox"])
         pg = b.new_page(viewport={"width": 1080, "height": 1920})

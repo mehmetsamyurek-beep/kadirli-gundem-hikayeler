@@ -1,0 +1,85 @@
+{
+  "slug": "2026-12-04",
+  "date_long": "4 ARALIK 2026 · CUMA",
+  "style": {
+    "weather_top": "#2a3f7a",
+    "weather_glow": "rgba(255,197,61,.30)",
+    "fx_glow": "rgba(60,120,220,.35)"
+  },
+  "weather": {
+    "hi": 16,
+    "lo": 8,
+    "rain": 73,
+    "wind": 6,
+    "icon": "storm",
+    "cond": "Sağanak ve gök gürültüsü",
+    "cond_note": "Yağış ihtimali yüksek, şemsiyenizi unutmayın",
+    "next": [
+      {
+        "day": "CUMARTESİ",
+        "icon": "cloudy",
+        "hi": 17,
+        "lo": 7
+      },
+      {
+        "day": "PAZAR",
+        "icon": "rain",
+        "hi": 13,
+        "lo": 8
+      },
+      {
+        "day": "PAZARTESİ",
+        "icon": "rain",
+        "hi": 12,
+        "lo": 2
+      }
+    ]
+  },
+  "pharmacy": {
+    "name": "Öndaşlar Eczanesi",
+    "address": "<span style=\"font-size:30px\">Cemalpaşa Mahallesi, 1666 Sokak Prestijpark Sitesi No:4/B Kadirli / Osmaniye</span><br><span style=\"font-size:26px;color:#4A5A75\">→ Mıhçıoğlu Pastanesi civarı, Yeni Adliye Bölgesi BİM-Şok Market yanı</span>",
+    "phone": "0 (328) 717-00-01",
+    "from": "Cuma akşam",
+    "to": "Cumartesi sabah"
+  },
+  "fx": {
+    "time": "SABAH VERİLERİ",
+    "items": [
+      {
+        "sym": "$",
+        "name": "Dolar",
+        "sub": "USD / TL",
+        "val": "51,01",
+        "gold": false
+      },
+      {
+        "sym": "€",
+        "name": "Euro",
+        "sub": "EUR / TL",
+        "val": "55,21",
+        "gold": false
+      },
+      {
+        "sym": "£",
+        "name": "Sterlin",
+        "sub": "GBP / TL",
+        "val": "66,14",
+        "gold": false
+      },
+      {
+        "sym": "Au",
+        "name": "Gram Altın",
+        "sub": "24 AYAR",
+        "val": "6.049",
+        "gold": true
+      },
+      {
+        "sym": "¼",
+        "name": "Çeyrek Altın",
+        "sub": "SERBEST PİYASA",
+        "val": "10.050",
+        "gold": true
+      }
+    ]
+  }
+}
