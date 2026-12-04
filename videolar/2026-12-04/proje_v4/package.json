@@ -1,0 +1,23 @@
+{
+  "name": "kadirli-lezzetleri-v4",
+  "private": true,
+  "version": "4.0.0",
+  "description": "Kadirli Gündem – Kadirli'nin unutulmaya yüz tutan lezzetleri (Reels, Remotion)",
+  "scripts": {
+    "studio": "remotion studio",
+    "render:4k": "remotion render Reels4K out/Kadirli_Lezzetleri_4K.mp4",
+    "still:kapak": "remotion still Kapak out/Kadirli_Lezzetleri_Kapak.png"
+  },
+  "dependencies": {
+    "@fontsource/montserrat": "^5.3.0",
+    "@fontsource/playfair-display": "^5.3.0",
+    "@remotion/cli": "^4.0.548",
+    "@remotion/fonts": "^4.0.548",
+    "@remotion/media-utils": "^4.0.548",
+    "@types/react": "^19.3.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.548",
+    "typescript": "^7.0.2"
+  }
+}
