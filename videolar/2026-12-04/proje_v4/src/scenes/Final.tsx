@@ -1,4 +1,5 @@
 import React from 'react';
+import {asset} from '../assets';
 import {AbsoluteFill, Img, interpolate, OffthreadVideo, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {C, F, SAFE} from '../theme';
 import {ease, GRADE, prog} from '../components/fx';
@@ -15,9 +16,9 @@ const Tile: React.FC<TileSpec & {x: number; y: number; w: number; h: number; at:
   return (
     <div style={{position: 'absolute', left: x, top: y, width: w, height: h, overflow: 'hidden', borderRadius: 14, opacity: p, transform: `scale(${1.06 - 0.06 * p})`}}>
       {kind === 'video' ? (
-        <OffthreadVideo src={staticFile(src)} muted trimBefore={Math.round(start * fps)} playbackRate={rate} style={style} />
+        <OffthreadVideo src={asset(src)} muted trimBefore={Math.round(start * fps)} playbackRate={rate} style={style} />
       ) : (
-        <Img src={staticFile(src)} style={style} />
+        <Img src={asset(src)} style={style} />
       )}
     </div>
   );
@@ -35,7 +36,7 @@ export const Final: React.FC<SceneProps> = ({base, dur}) => {
   const up = interpolate(f, [0, dur], [0, -170]);
   const down = interpolate(f, [0, dur], [-300, -130]);
   const colA: TileSpec[] = [
-    {kind: 'image', src: 'img/sabir_sucuk_ekmek.jpg', pos: '35% 55%'},
+    {kind: 'image', src: 'img/sabir_sucuk_tile.jpg', pos: '35% 55%'},
     {kind: 'video', src: 'video/t_dovme.mp4', start: 2.5, rate: 0.8},
     {kind: 'video', src: 'video/t_eller.mp4', start: 2.0, rate: 0.8, filter: GRADE.doc},
     {kind: 'video', src: 'video/sac_kullanici.mp4', start: 0.5, rate: 0.8},
@@ -44,7 +45,7 @@ export const Final: React.FC<SceneProps> = ({base, dur}) => {
     {kind: 'video', src: 'video/sac_kullanici.mp4', start: 3.5, rate: 0.8, pos: '50% 70%'},
     {kind: 'video', src: 'video/t_lohusa.mp4', start: 1.5, rate: 0.8, filter: GRADE.cool2warm},
     {kind: 'video', src: 'video/t_yayla.mp4', start: 0.2, rate: 0.8, filter: GRADE.bright},
-    {kind: 'image', src: 'img/sabir_sucuk_ekmek.jpg', pos: '80% 30%'},
+    {kind: 'image', src: 'img/sabir_sucuk_tile.jpg', pos: '80% 30%'},
   ];
   const logoAt = re(109) - 2;
   const logo = prog(f, logoAt, logoAt + 20, ease.out);

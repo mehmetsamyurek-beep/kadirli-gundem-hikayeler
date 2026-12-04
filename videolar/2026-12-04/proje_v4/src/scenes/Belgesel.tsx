@@ -87,7 +87,7 @@ export const Oneri: React.FC<SceneProps> = ({base, dur}) => {
       </Sequence>
       <Sequence from={cut} durationInFrames={dur - cut}>
         <XFade lead={8}>
-          <Plate src="img/sabir_festival.jpg" kind="image" aspect={1289 / 715} top={820} width={1080} s0={1.0} s1={1.06} origin="38% 60%" feather={12} featherTop={12} filter={GRADE.base} bgBrightness={0.35} objectPosition="40% 50%" />
+          <Plate src="img/sabir_festival.jpg" bgSrc="img/festival_bg.jpg" kind="image" aspect={1289 / 715} top={820} width={1080} s0={1.0} s1={1.06} origin="38% 60%" feather={12} featherTop={12} filter={GRADE.base} bgBrightness={0.35} objectPosition="40% 50%" />
           <FestCaption />
         </XFade>
       </Sequence>

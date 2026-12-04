@@ -43,7 +43,7 @@ for e in events:
     inputs += ["-i", A(e[0])]
 
 fc = []
-fc.append("[0:a]aresample=48000,aformat=channel_layouts=stereo,asplit=2[vo][key]")
+fc.append("[0:a]aresample=48000,aformat=channel_layouts=stereo,apad=whole_dur=%.3f,asplit=2[vo][key]" % TOTAL)
 # Müzik: açılışta cızırtıya yer bırakmak için alçak başlar, "Ama" dönüşünde kısa bir nefes (dip), sonda yükselip söner
 dip = S["donus"]
 fc.append(

@@ -29,7 +29,7 @@ export const Hook: React.FC<SceneProps> = ({base, dur}) => {
   return (
     <AbsoluteFill>
       <AbsoluteFill style={{transform: `translateY(${lift}px)`}}>
-        <Plate src={SAC} kind="video" aspect={SAC_ASPECT} top={150} rate={rate} s0={1.0} s1={1.09} origin="50% 62%" feather={24} featherTop={7} filter={GRADE.food} />
+        <Plate src={SAC} kind="video" aspect={SAC_ASPECT} bgSrc="video/sac_bg.mp4" top={150} rate={rate} s0={1.0} s1={1.09} origin="50% 62%" feather={24} featherTop={7} filter={GRADE.food} />
       </AbsoluteFill>
       <AbsoluteFill
         style={{
@@ -115,7 +115,7 @@ export const Malzeme: React.FC<SceneProps> = ({base, dur}) => {
 /* ───────────── 4. Ekmeğin ucu sacdaki yağa ───────────── */
 export const Yag: React.FC<SceneProps> = () => (
   <AbsoluteFill>
-    <Plate src={SAC} kind="video" aspect={SAC_ASPECT} top={190} start={3.6} rate={0.8} s0={1.18} s1={1.32} origin="50% 40%" feather={26} featherTop={6} filter={GRADE.food} />
+    <Plate src={SAC} kind="video" aspect={SAC_ASPECT} bgSrc="video/sac_bg.mp4" top={190} start={3.6} rate={0.8} s0={1.18} s1={1.32} origin="50% 40%" feather={26} featherTop={6} filter={GRADE.food} />
     <Shade top={0.4} bottom={0.55} bottomStart={60} />
     <SourceTag text="GERÇEK GÖRÜNTÜ" at={0} />
   </AbsoluteFill>
@@ -130,7 +130,10 @@ export const Tabla: React.FC<SceneProps> = ({base, dur}) => {
   const blurIn = interpolate(f, [dur - 14, dur], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   return (
     <AbsoluteFill>
-      <Still src={FOTO} objectPosition="22% 62%" s0={1.55} s1={1.72} origin="40% 65%" filter={GRADE.food} blur={blurIn * 18} />
+      <Still src={FOTO} objectPosition="22% 62%" s0={1.55} s1={1.72} origin="40% 65%" filter={GRADE.food} />
+      <AbsoluteFill style={{opacity: blurIn}}>
+        <Still src="img/sucuk_blur.jpg" objectPosition="22% 62%" s0={1.55} s1={1.72} origin="40% 65%" filter={GRADE.food} />
+      </AbsoluteFill>
       <AbsoluteFill style={{background: 'rgba(12,7,4,0.5)'}} />
       <AbsoluteFill style={{background: 'radial-gradient(ellipse 80% 55% at 50% 50%, rgba(12,7,4,0.35) 0%, rgba(12,7,4,0) 70%)'}} />
       {/* Eskiden */}

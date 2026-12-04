@@ -1,4 +1,5 @@
 import React from 'react';
+import {asset} from '../assets';
 import {AbsoluteFill, Img, interpolate, OffthreadVideo, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {ease, GRADE} from './fx';
 
@@ -46,7 +47,7 @@ export const Clip: React.FC<
     <AbsoluteFill style={{overflow: 'hidden', backgroundColor: '#0a0705'}}>
       <AbsoluteFill style={st}>
         <OffthreadVideo
-          src={staticFile(src)}
+          src={asset(src)}
           muted
           trimBefore={Math.round(start * fps)}
           playbackRate={rate}
@@ -67,7 +68,7 @@ export const Still: React.FC<
     <AbsoluteFill style={{overflow: 'hidden', backgroundColor: '#0a0705'}}>
       <AbsoluteFill style={st}>
         <Img
-          src={staticFile(src)}
+          src={asset(src)}
           style={{
             width: '100%',
             height: '100%',
@@ -100,6 +101,8 @@ export const Plate: React.FC<
     feather?: number; // alt kenar yumuşatma (%)
     featherTop?: number;
     bgBrightness?: number;
+    /** önceden bulanıklaştırılmış arka plan dosyası (render hızı için; CSS blur yerine) */
+    bgSrc?: string;
   }
 > = ({
   src,
@@ -114,6 +117,7 @@ export const Plate: React.FC<
   feather = 22,
   featherTop = 0,
   bgBrightness = 0.42,
+  bgSrc,
   ...m
 }) => {
   const {durationInFrames, fps} = useVideoConfig();
@@ -121,21 +125,25 @@ export const Plate: React.FC<
   const h = width / aspect;
   const media = (style: React.CSSProperties) =>
     kind === 'video' ? (
-      <OffthreadVideo src={staticFile(src)} muted trimBefore={Math.round(start * fps)} playbackRate={rate} style={style} />
+      <OffthreadVideo src={asset(src)} muted trimBefore={Math.round(start * fps)} playbackRate={rate} style={style} />
     ) : (
-      <Img src={staticFile(src)} style={style} />
+      <Img src={asset(src)} style={style} />
     );
   const mask = `linear-gradient(180deg, rgba(0,0,0,${featherTop ? 0 : 1}) 0%, #000 ${featherTop}%, #000 ${100 - feather}%, rgba(0,0,0,0) 100%)`;
   return (
     <AbsoluteFill style={{overflow: 'hidden', backgroundColor: '#0a0705'}}>
       {/* atmosfer katmanı */}
       <AbsoluteFill style={{transform: 'scale(1.25)'}}>
-        {media({
-          width: '100%',
-          height: '100%',
-          objectFit: 'cover',
-          filter: `${filter} blur(46px) brightness(${bgBrightness}) saturate(0.9)`,
-        })}
+        {bgSrc ? (
+          kind === 'video' ? (
+            <OffthreadVideo src={asset(bgSrc)} muted trimBefore={Math.round(start * fps)} playbackRate={rate} style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+          ) : (
+            <Img src={asset(bgSrc)} style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+          )
+        ) : (
+          media({width: '100%', height: '100%', objectFit: 'cover', filter: `${filter} blur(46px) saturate(0.9)`})
+        )}
+        <AbsoluteFill style={{backgroundColor: '#0a0705', opacity: 1 - bgBrightness}} />
       </AbsoluteFill>
       {/* keskin plaka */}
       <AbsoluteFill style={st}>

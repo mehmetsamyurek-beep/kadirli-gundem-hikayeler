@@ -1,120 +1,89 @@
 1
-00:00:00,431 --> 00:00:01,631
-Kadirli'de sabah,
+00:00:00,424 --> 00:00:03,505
+Kadirli'de sucuk, sabah
+değil… akşam yenir.
 
 2
-00:00:01,631 --> 00:00:03,551
-sacın cızırtısıyla başlar.
+00:00:03,535 --> 00:00:06,061
+Kadirli'nin unutulmaya
+yüz tutan lezzetleri.
 
 3
-00:00:03,551 --> 00:00:05,391
-Kadirli'nin unutulmaya yüz tutan
+00:00:06,091 --> 00:00:07,727
+Bu tatları hatırlayan kaldı mı?
 
 4
-00:00:05,391 --> 00:00:06,580
-lezzetleri…
+00:00:07,757 --> 00:00:11,012
+Odun kömürüyle kızan sacda,
+sucuk spatulayla parçalanır.
 
 5
-00:00:06,580 --> 00:00:07,871
-Bu tatları hatırlayan kaldı
+00:00:11,042 --> 00:00:14,283
+Yarım ekmeğe konur; üstüne
+domates, sumaklı soğan…
 
 6
-00:00:07,871 --> 00:00:08,511
-mı?
+00:00:14,313 --> 00:00:17,181
+Ve ekmeğin ucu, sacdaki
+sucuk yağına batırılır.
 
 7
-00:00:08,511 --> 00:00:09,791
-Sacda pişen sucuk,
+00:00:17,211 --> 00:00:18,848
+Eskiden tablacılar satardı.
 
 8
-00:00:09,791 --> 00:00:11,031
-yarım ekmeğe konur.
+00:00:18,878 --> 00:00:21,690
+Bugün neredeyse her köşe
+başında bir sucukçu var.
 
 9
-00:00:11,031 --> 00:00:12,271
-Üstüne domates,
+00:00:21,720 --> 00:00:26,368
+Kadirli Sucuk Ekmek, 9 Haziran
+2026'da coğrafi işaretle tescillendi.
 
 10
-00:00:12,271 --> 00:00:13,351
-sumaklı soğan…
+00:00:26,406 --> 00:00:28,758
+Ama her lezzet bu kadar şanslı değil.
 
 11
-00:00:13,351 --> 00:00:14,351
-ve ekmeğin ucu,
-
-12
-00:00:14,351 --> 00:00:16,231
-sacdaki sucuk yağına batırılır.
-
-13
-00:00:16,231 --> 00:00:17,431
-Kadirli Sucuk Ekmek,
-
-14
-00:00:17,431 --> 00:00:19,671
-9 Haziran 2026'da coğrafi
-
-15
-00:00:19,671 --> 00:00:21,231
-işaretle tescillendi.
-
-16
-00:00:21,231 --> 00:00:22,191
-Ama her lezzet bu
-
-17
-00:00:22,191 --> 00:00:23,591
-kadar şanslı değil.
-
-18
-00:00:23,591 --> 00:00:25,631
+00:00:28,788 --> 00:00:30,598
 Düğün sofralarının dövme pilavı…
 
-19
-00:00:25,631 --> 00:00:27,191
-lohusaya yapılan akıt…
+12
+00:00:30,628 --> 00:00:32,091
+Lohusaya yapılan akıt…
 
-20
-00:00:27,191 --> 00:00:28,991
-yayla göçünün doğrambacı…
+13
+00:00:32,121 --> 00:00:33,810
+Yayla göçünün doğrambacı…
 
-21
-00:00:28,991 --> 00:00:30,791
-Araştırmalara göre bu yemekler,
+14
+00:00:33,840 --> 00:00:36,190
+Araştırmalara göre bu
+yemekler, yeni kuşaklara
 
-22
-00:00:30,791 --> 00:00:32,511
-yeni kuşaklara öğretilmediği için
+15
+00:00:36,220 --> 00:00:38,684
+öğretilmediği için yavaş yavaş unutuluyor.
 
-23
-00:00:32,511 --> 00:00:33,991
-yavaş yavaş unutuluyor.
-
-24
-00:00:33,991 --> 00:00:35,991
+16
+00:00:38,714 --> 00:00:40,413
 Araştırmacıların önerisi açık:
 
-25
-00:00:35,991 --> 00:00:37,631
+17
+00:00:40,443 --> 00:00:43,913
 Tarifler yazıya geçirilsin,
+aşçılık okullarında öğretilsin.
 
-26
-00:00:37,631 --> 00:00:39,071
-okullarda öğretilsin.
+18
+00:00:43,943 --> 00:00:46,310
+Çünkü bir kültür… tarifleriyle yaşar.
 
-27
-00:00:39,071 --> 00:00:40,231
-Çünkü bir kültür,
-
-28
-00:00:40,231 --> 00:00:41,551
-tarifleriyle yaşar.
-
-29
-00:00:41,551 --> 00:00:43,231
+19
+00:00:46,340 --> 00:00:49,579
 Peki sizin sofranızda hangi
-
-30
-00:00:43,231 --> 00:00:45,241
 Kadirli lezzeti hâlâ yaşıyor?
 
+20
+00:00:49,609 --> 00:00:52,267
+Yorumlarda bizimle paylaşın.

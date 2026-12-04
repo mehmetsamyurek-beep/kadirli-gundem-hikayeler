@@ -67,7 +67,7 @@ export const Tescil: React.FC<SceneProps> = ({base, dur}) => {
   const out = prog(f, dur - 8, dur, ease.in);
   return (
     <AbsoluteFill>
-      <Still src={FOTO} objectPosition="60% 40%" s0={1.3} s1={1.38} origin="50% 50%" filter={GRADE.food} blur={18} />
+      <Still src="img/sucuk_blur.jpg" objectPosition="60% 40%" s0={1.3} s1={1.38} origin="50% 50%" filter={GRADE.food} />
       <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(0,22,48,0.72) 0%, rgba(10,6,4,0.82) 100%)'}} />
       <Chapter n="02" title="TESCİL" at={4} out={dur - 8} />
       <div style={{position: 'absolute', left: SAFE.left, top: 440, width: 1080 - SAFE.left - SAFE.right, opacity: 1 - out}}>
