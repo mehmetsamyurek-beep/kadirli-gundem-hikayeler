@@ -77,7 +77,7 @@ def baslik_bandi(d, baslik, alt_kenar=None, ust_kenar=None):
         y += lh
 
 
-def overlay_png(kaynak, baslik, path, duzen="yatay"):
+def overlay_png(kaynak, baslik, path, duzen="yatay", kaynak_y=None):
     """duzen='yatay': video ortada bant gibi, başlık üstte (bulanık alanda).
     duzen='dikey' : video ekranın çoğunu kaplıyor; başlık alt bantta (lower-third),
                     üst/alt kenarlarda Instagram yazıları okunsun diye hafif koyu geçiş."""
@@ -96,6 +96,8 @@ def overlay_png(kaynak, baslik, path, duzen="yatay"):
 
     d = ImageDraw.Draw(ov)
     ky = GUVENLI_ALT - 120          # kaynak satırının üstü; en alttaki yazı güvenli çizgide biter
+    if kaynak_y is not None:        # videonun kendi gömülü yazısıyla çakışıyorsa yukarı alınır
+        ky = max(GUVENLI_UST, min(int(kaynak_y), GUVENLI_ALT - 120))
     if baslik:
         if duzen == "dikey":
             baslik_bandi(d, baslik, alt_kenar=ky - 28)
@@ -142,6 +144,8 @@ def main():
     ap.add_argument("--baslik", default="")
     ap.add_argument("--baslangic", type=float, default=0)
     ap.add_argument("--sure", type=float, default=59)
+    ap.add_argument("--kaynak-y", type=int, default=None,
+                    help="Kaynak satırının y konumu (px). Videonun kendi alt yazısı varsa onun üstüne almak için.")
     a = ap.parse_args()
     sure = max(3.5, min(a.sure, 59))
 
@@ -153,7 +157,7 @@ def main():
         # oran  > 1.0  : yatay → ortada bant; yatay düzen (başlık üstte)
         duzen = "dikey" if oran <= 1.0 else "yatay"
         ovp = str(Path(td) / "ov.png")
-        overlay_png(a.kaynak, a.baslik, ovp, duzen)
+        overlay_png(a.kaynak, a.baslik, ovp, duzen, a.kaynak_y)
         if oran <= 0.62:
             fc = (f"[0:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},setsar=1[v1];"
                   f"[v1][1:v]overlay=0:0,format=yuv420p,fps=30[v]")

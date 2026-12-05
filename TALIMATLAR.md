@@ -55,6 +55,7 @@ Bu dosya @kadirligundem Instagram hesabının günlük hikâyelerini hazırlayan
   - **Filigran zorunlu:** beyaz-kırmızı Kadirli Gündem logosu (`assets/Kadirli Gundem logo beyaz.png`, renkli/şehirli olan DEĞİL), küçük (genişliğin ~%46'sı), **%20 opaklık**, güvenli alanın ortasında (script otomatik ekler; kapatılmaz).
   - **Instagram güvenli alanı:** üstten 290 px, alttan 470 px ve sağdan 160 px'e (Reels beğeni/yorum düğmeleri, kullanıcı adı, açıklama, yanıt kutusu) yazı/logo konmaz. Script buna göre yerleştirir; kontrol karesinde bunu da doğrula.
   - Altta küçük "KAYNAK: <site>" ve @kadirligundem (script ekler).
+  - Videonun kendi gömülü alt yazısı varsa `--baslik` verme ve `--kaynak-y <px>` ile kaynak satırını o yazının üstüne al.
   - Düzen otomatik: yatay video → ortada bant, başlık üstte; dikey/4:5/kare → başlık alt bantta, üst-alt kenarda koyu geçiş; 9:16a yakın dikey video ekranı tam doldurur.
 - Kontrol: `ffmpeg -ss 2 -i video.mp4 -frames:v 1 kare.jpg` ile birkaç kare al, Read ile bak (filigran, başlık, ajans logosu olmaması).
 - Paylaşım: commit hash'li raw link ile `create_story` → `params {"video_url": "<raw link>"}`. Bilgisayara da `Hikayeler\YYYY-AA-GG\` altına yazılır. Onaysız paylaşım yine YOK.
