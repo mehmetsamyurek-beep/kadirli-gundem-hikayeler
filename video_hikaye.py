@@ -77,7 +77,7 @@ def baslik_bandi(d, baslik, alt_kenar=None, ust_kenar=None):
         y += lh
 
 
-def overlay_png(kaynak, baslik, path, duzen="yatay", kaynak_y=None):
+def overlay_png(kaynak, baslik, path, duzen="yatay", kaynak_y=None, kaynak_konum="orta"):
     """duzen='yatay': video ortada bant gibi, başlık üstte (bulanık alanda).
     duzen='dikey' : video ekranın çoğunu kaplıyor; başlık alt bantta (lower-third),
                     üst/alt kenarlarda Instagram yazıları okunsun diye hafif koyu geçiş."""
@@ -106,11 +106,23 @@ def overlay_png(kaynak, baslik, path, duzen="yatay", kaynak_y=None):
     fk = font(FONT_SEMI, 30)
     txt = f"KAYNAK: {kaynak.upper()}"
     tw = d.textlength(txt, font=fk)
-    d.rounded_rectangle((cx - tw / 2 - 22, ky - 10, cx + tw / 2 + 22, ky + 46), 18, fill=(0, 0, 0, 150))
-    d.text((cx, ky + 18), txt, font=fk, fill=(255, 255, 255, 235), anchor="mm")
-    fa = font(FONT_BOLD, 32)
-    d.text((cx, ky + 86), "@kadirligundem", font=fa, fill=(255, 255, 255, 240), anchor="mm",
-           stroke_width=2, stroke_fill=(0, 0, 0, 160))
+    if kaynak_konum == "sol":
+        # küçük, sola yaslı (sağdaki Reels düğmelerinden uzak)
+        fk = font(FONT_SEMI, 24)
+        txt = f"Kaynak: {kaynak}"
+        tw = d.textlength(txt, font=fk)
+        x0 = GUVENLI_SOL
+        d.rounded_rectangle((x0, ky, x0 + tw + 28, ky + 40), 14, fill=(0, 0, 0, 130))
+        d.text((x0 + 14, ky + 20), txt, font=fk, fill=(255, 255, 255, 225), anchor="lm")
+        fa = font(FONT_BOLD, 26)
+        d.text((x0 + 4, ky + 66), "@kadirligundem", font=fa, fill=(255, 255, 255, 230), anchor="lm",
+               stroke_width=2, stroke_fill=(0, 0, 0, 160))
+    else:
+        d.rounded_rectangle((cx - tw / 2 - 22, ky - 10, cx + tw / 2 + 22, ky + 46), 18, fill=(0, 0, 0, 150))
+        d.text((cx, ky + 18), txt, font=fk, fill=(255, 255, 255, 235), anchor="mm")
+        fa = font(FONT_BOLD, 32)
+        d.text((cx, ky + 86), "@kadirligundem", font=fa, fill=(255, 255, 255, 240), anchor="mm",
+               stroke_width=2, stroke_fill=(0, 0, 0, 160))
     ov.save(path)
 
 
@@ -130,6 +142,34 @@ def boyut(src):
     return w, h
 
 
+def intro_png(frame_jpg, baslik, kategori, kaynak, path):
+    """Kadirli Gündem açılış kartı: videonun ilk karesi bulanık/koyu arka plan + logo + başlık."""
+    from PIL import ImageFilter, ImageEnhance
+    bg = Image.open(frame_jpg).convert("RGB").resize((W, H))
+    bg = ImageEnhance.Brightness(bg.filter(ImageFilter.GaussianBlur(28))).enhance(0.45).convert("RGBA")
+    gradyan(bg, 900, H, 0, 200)
+    d = ImageDraw.Draw(bg)
+    cx = (GUVENLI_SOL + W - GUVENLI_SAG) // 2
+    logo = Image.open(LOGO).convert("RGBA")
+    lw = 620
+    logo = logo.resize((lw, int(logo.height * lw / logo.width)), Image.LANCZOS)
+    bg.alpha_composite(logo, (cx - lw // 2, 520))
+    ft = font(FONT_BOLD, 30)
+    tw = d.textlength(kategori, font=ft)
+    ty = 760
+    d.rounded_rectangle((cx - tw / 2 - 24, ty, cx + tw / 2 + 24, ty + 54), 12, fill=(200, 16, 26, 255))
+    d.text((cx, ty + 27), kategori, font=ft, fill="white", anchor="mm")
+    fb = font(FONT_BOLD, 64)
+    lines = wrap(d, baslik, fb, W - GUVENLI_SOL - GUVENLI_SAG - 40)[:4]
+    y = 870
+    for ln in lines:
+        d.text((cx, y), ln, font=fb, fill="white", anchor="mt")
+        y += 84
+    fk = font(FONT_SEMI, 26)
+    d.text((cx, y + 30), f"Kaynak: {kaynak}", font=fk, fill=(255, 255, 255, 200), anchor="mt")
+    bg.convert("RGB").save(path, quality=95)
+
+
 def has_audio(src):
     r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "a", "-show_entries", "stream=index",
                         "-of", "json", src], capture_output=True, text=True)
@@ -146,8 +186,15 @@ def main():
     ap.add_argument("--sure", type=float, default=59)
     ap.add_argument("--kaynak-y", type=int, default=None,
                     help="Kaynak satırının y konumu (px). Videonun kendi alt yazısı varsa onun üstüne almak için.")
+    ap.add_argument("--kaynak-konum", choices=["orta", "sol"], default="orta")
+    ap.add_argument("--intro", default="", help="Başına eklenecek Kadirli Gündem açılış kartının başlığı")
+    ap.add_argument("--intro-kategori", default="GÜNDEM")
+    ap.add_argument("--intro-sure", type=float, default=1.8)
     a = ap.parse_args()
-    sure = max(3.5, min(a.sure, 59))
+    sure = max(3.5, min(a.sure, 59 - (a.intro_sure if a.intro else 0)))
+    nihai = a.cikti
+    if a.intro:
+        a.cikti = str(Path(tempfile.gettempdir()) / "vh_ana.mp4")
 
     with tempfile.TemporaryDirectory() as td:
         vw, vh = boyut(a.girdi)
@@ -157,7 +204,7 @@ def main():
         # oran  > 1.0  : yatay → ortada bant; yatay düzen (başlık üstte)
         duzen = "dikey" if oran <= 1.0 else "yatay"
         ovp = str(Path(td) / "ov.png")
-        overlay_png(a.kaynak, a.baslik, ovp, duzen, a.kaynak_y)
+        overlay_png(a.kaynak, a.baslik, ovp, duzen, a.kaynak_y, a.kaynak_konum)
         if oran <= 0.62:
             fc = (f"[0:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},setsar=1[v1];"
                   f"[v1][1:v]overlay=0:0,format=yuv420p,fps=30[v]")
@@ -182,6 +229,24 @@ def main():
         cmd += ["-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-maxrate", "8M", "-bufsize", "16M",
                 "-movflags", "+faststart", a.cikti]
         subprocess.run(cmd, check=True)
+        if a.intro:
+            fr = str(Path(td) / "ilk.jpg"); ip = str(Path(td) / "intro.jpg")
+            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", str(a.baslangic + 0.3), "-i", a.girdi,
+                            "-frames:v", "1", fr], check=True)
+            intro_png(fr, a.intro, a.intro_kategori, a.kaynak, ip)
+            subprocess.run([
+                "ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
+                "-loop", "1", "-t", str(a.intro_sure), "-i", ip,
+                "-f", "lavfi", "-t", str(a.intro_sure), "-i", "anullsrc=r=44100:cl=stereo",
+                "-i", a.cikti,
+                "-filter_complex",
+                "[0:v]fps=30,format=yuv420p,setsar=1,fade=t=out:st=%.2f:d=0.25[iv];"
+                "[2:v]fade=t=in:st=0:d=0.25,setsar=1[mv];"
+                "[2:a]aresample=44100,aformat=channel_layouts=stereo[ma];"
+                "[iv][1:a][mv][ma]concat=n=2:v=1:a=1[v][a]" % (a.intro_sure - 0.25),
+                "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-preset", "veryfast", "-crf", "23",
+                "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", nihai], check=True)
+            a.cikti = nihai
     mb = Path(a.cikti).stat().st_size / 1e6
     print(f"{a.cikti} hazır ({mb:.1f} MB)")
     if mb > 95:
