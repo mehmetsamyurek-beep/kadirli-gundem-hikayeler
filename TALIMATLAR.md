@@ -57,7 +57,7 @@ Bu dosya @kadirligundem Instagram hesabının günlük hikâyelerini hazırlayan
   - Altta küçük "KAYNAK: <site>" ve @kadirligundem (script ekler).
   - Videonun kendi gömülü alt yazısı varsa `--baslik` verme ve `--kaynak-y <px>` ile kaynak satırını o yazının üstüne al.
   - Seçenekler: `--kaynak-konum sol` (küçük, sola yaslı kaynak), `--intro "<başlık>"` (başa 1,8 sn Kadirli Gündem açılış kartı; Reels için önerilir).
-  - **Reels (tüm Reels paylaşımlarında zorunlu):** `--reels` ekle → kullanıcının şablonundan alınan alt kırmızı geçiş + "Kadirli Gündem / Kadirli’den Haberin Olsun!" logosu (assets/reels_alt_sablon.png; logo güvenli çizginin hemen üstünde). Reels için `--intro` da kullan. Paylaşım: `create_video_post` (video_url + caption).
+  - **Reels (tüm Reels paylaşımlarında zorunlu, kullanıcı tercihi):** `python3 video_hikaye.py girdi.mp4 cikti.mp4 --reels --kaynak "<site>" --baslik "<kısa başlık>"` → kullanıcının şablonundan alt kırmızı geçiş, el yazısı "Kadirli Gündem / Kadirli'den Haberin Olsun!" logosu EN ALTTA ORTADA, başlık logonun hemen üstünde ortalı beyaz yazı, "Kaynak: …" SOL EN ALT köşede küçük, filigran tam ortada. Açılış kartı (`--intro`) KULLANILMAZ. Paylaşım: `create_video_post` (video_url + caption).
   - Mümkünse kanal logosu/yazısı olmayan temiz video bul (ör. X/Twitter paylaşımları yt-dlp ile iniyor). `--ek-foto <dosya>` ile sağ alta çerçeveli küçük fotoğraf eklenebilir (fotoğrafı kullanıcı verir).
   - Düzen otomatik: yatay video → ortada bant, başlık üstte; dikey/4:5/kare → başlık alt bantta, üst-alt kenarda koyu geçiş; 9:16a yakın dikey video ekranı tam doldurur.
 - Kontrol: `ffmpeg -ss 2 -i video.mp4 -frames:v 1 kare.jpg` ile birkaç kare al, Read ile bak (filigran, başlık, ajans logosu olmaması).

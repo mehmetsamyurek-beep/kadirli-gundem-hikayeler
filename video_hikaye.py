@@ -84,15 +84,12 @@ def overlay_png(kaynak, baslik, path, duzen="yatay", kaynak_y=None, kaynak_konum
                     üst/alt kenarlarda Instagram yazıları okunsun diye hafif koyu geçiş."""
     ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     if reels:
-        # Kadirli Gündem alt şablonu: logo güvenli çizginin (GUVENLI_ALT) hemen üstünde biter,
-        # altında kalan bölge (Instagram açıklama/kullanıcı adı alanı) aynı kırmızı tonla devam eder.
+        # Kadirli Gündem alt şablonu (kullanıcı tercihi): kırmızı geçiş en altta,
+        # el yazısı logo en altta ortada; başlık logonun üstünde ortalı; kaynak sol en altta.
         band = Image.open(REELS_ALT).convert("RGBA")
-        logo_alt = 659                                  # bant içinde logonun alt kenarı
-        by = GUVENLI_ALT + 10 - logo_alt
+        by = H - band.height
         ov.alpha_composite(band, (0, by))
-        son = (255, 0, 0, 128)                         # şablonun alt kenar rengi
-        alt = Image.new("RGBA", (W, H - (by + band.height)), son)
-        ov.alpha_composite(alt, (0, by + band.height))
+        REELS_LOGO_UST = by + 547                       # bant içinde logonun üst kenarı 547
         gradyan(ov, 0, 330, 110, 0)
     elif duzen == "dikey":
         gradyan(ov, 0, 380, 120, 0)           # üst: profil adı / ilerleme çubuğu okunur
@@ -118,13 +115,25 @@ def overlay_png(kaynak, baslik, path, duzen="yatay", kaynak_y=None, kaynak_konum
     logo.putalpha(logo.getchannel("A").point(lambda v: int(v * FILIGRAN_OPAKLIK)))
     cx = (GUVENLI_SOL + W - GUVENLI_SAG) // 2
     cy = (GUVENLI_UST + GUVENLI_ALT) // 2
+    if reels:
+        cx, cy = W // 2, H // 2                         # Reels: her şey tam ortada
     ov.alpha_composite(logo, (cx - lw // 2, cy - logo.height // 2))
 
     d = ImageDraw.Draw(ov)
     ky = GUVENLI_ALT - 120          # kaynak satırının üstü; en alttaki yazı güvenli çizgide biter
     if kaynak_y is not None:        # videonun kendi gömülü yazısıyla çakışıyorsa yukarı alınır
         ky = max(GUVENLI_UST, min(int(kaynak_y), GUVENLI_ALT - 120))
-    if baslik:
+    if baslik and reels:
+        # Başlık: alttaki logonun hemen üstünde, ortalı, beyaz kalın yazı
+        fb = font(FONT_BOLD, 52)
+        lines = wrap(d, baslik, fb, W - 140)[:3]
+        lh = 66
+        y = REELS_LOGO_UST - 30 - lh * len(lines)
+        for ln in lines:
+            d.text((W // 2, y), ln, font=fb, fill="white", anchor="mt",
+                   stroke_width=3, stroke_fill=(0, 0, 0, 150))
+            y += lh
+    elif baslik:
         if duzen == "dikey":
             baslik_bandi(d, baslik, alt_kenar=ky - 28)
         else:
@@ -136,9 +145,9 @@ def overlay_png(kaynak, baslik, path, duzen="yatay", kaynak_y=None, kaynak_konum
         fk = font(FONT_SEMI, 24)
         txt = f"Kaynak: {kaynak}"
         tw = d.textlength(txt, font=fk)
-        yk = GUVENLI_ALT - 175 if kaynak_y is None else ky
-        d.rounded_rectangle((GUVENLI_SOL, yk, GUVENLI_SOL + tw + 28, yk + 40), 14, fill=(0, 0, 0, 120))
-        d.text((GUVENLI_SOL + 14, yk + 20), txt, font=fk, fill=(255, 255, 255, 235), anchor="lm")
+        yk, xk = H - 62, 28                             # sol en alt köşe
+        d.rounded_rectangle((xk, yk, xk + tw + 28, yk + 40), 14, fill=(0, 0, 0, 110))
+        d.text((xk + 14, yk + 20), txt, font=fk, fill=(255, 255, 255, 235), anchor="lm")
     elif kaynak_konum == "sol":
         # küçük, sola yaslı (sağdaki Reels düğmelerinden uzak)
         fk = font(FONT_SEMI, 24)
