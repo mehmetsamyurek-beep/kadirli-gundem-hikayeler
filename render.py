@@ -189,6 +189,18 @@ body{{background:linear-gradient(175deg,#0B1E3F 0%,#06112A 45%,#03070F 100%);col
 <div class="foot"><b>@kadirligundem</b><div class="loc"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z" fill="#C8101A"/></svg>KADİRLİ, OSMANİYE</div></div>
 </body></html>"""
 
+POST_CSS = '''
+html,body{width:1080px;height:1350px}
+.ph{height:760px}
+.frame{top:190px;left:150px;right:150px}
+.cat{top:690px;left:60px;font-size:24px;padding:10px 22px}
+.body{top:760px;left:60px;right:60px}
+.body h1{font-size:60px}
+.body p{margin-top:20px;font-size:29px;line-height:1.38}
+.src{bottom:165px;left:60px;right:60px;font-size:21px;padding-top:16px}
+.foot{bottom:30px}
+'''
+
 def haber_html(d):
     h = d["haber"]
     foto = h.get("foto")
@@ -224,12 +236,13 @@ body{{background:#001630;color:#fff}}
 .body p{{margin-top:30px;font-weight:500;font-size:34px;line-height:1.42;opacity:.88}}
 .src{{position:absolute;bottom:250px;left:70px;right:70px;display:flex;justify-content:space-between;font-weight:700;font-size:24px;letter-spacing:2px;opacity:.7;border-top:2px solid rgba(255,255,255,.15);padding-top:24px}}
 .foot{{color:#fff;bottom:60px}}
+{POST_CSS if d.get('format') == 'post' else ''}
 </style></head><body>
 {top}<div class="grain"></div>
-<img class="logo" src="{LOGO}" style="width:440px;top:70px">
+<img class="logo" src="{LOGO}" style="width:{'340px;top:40px' if d.get('format') == 'post' else '440px;top:70px'}">
 <div class="cat">{h['kategori']}</div>
 <div class="body"><h1>{h['baslik']}</h1><p>{h['ozet']}</p></div>
-<div class="src"><span>KAYNAK: {h['kaynak'].upper()}</span><span>{d['date_long']}</span></div>
+<div class="src"><span>{('KAYNAK: ' + h['kaynak'].upper()) if h.get('kaynak') else ''}</span><span>{d['date_long']}</span></div>
 <div class="foot"><b>@kadirligundem</b><div class="loc"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z" fill="#C8101A"/></svg>{h.get('konum','KADİRLİ, OSMANİYE')}</div></div>
 </body></html>"""
 
@@ -276,7 +289,8 @@ def main():
     pages = {k: v for k, v in ALL_PAGES.items() if k in DATA or DATA_KEYS.get(k) in DATA}
     with sync_playwright() as p:
         b = p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox"])
-        pg = b.new_page(viewport={"width": 1080, "height": 1920})
+        H = 1350 if DATA.get("format") == "post" else 1920
+        pg = b.new_page(viewport={"width": 1080, "height": H})
         for name, fn in pages.items():
             html = out / f"{name}.html"; html.write_text(fn(DATA), encoding="utf-8")
             pg.goto(html.as_uri()); pg.wait_for_timeout(400)
