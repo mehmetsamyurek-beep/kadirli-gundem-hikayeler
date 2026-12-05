@@ -6,7 +6,8 @@ Kullanım:
 
 Yaptıkları:
 - 1080x1920 (9:16) dikey çerçeve; yatay video bulanık arka plan üzerine ortalanır.
-- Ortaya beyaz-kırmızı (renkli) Kadirli Gündem logosu FİLİGRAN olarak, %20 opaklıkla.
+- Ortaya beyaz-kırmızı Kadirli Gündem logosu (assets/...logo beyaz.png) FİLİGRAN olarak, %20 opaklıkla, genişliğin ~%46'sı.
+- Tüm yazılar Instagram güvenli alanında (GUVENLI_* sabitleri): beğeni/kullanıcı adı/açıklama alanlarına taşmaz.
 - Altta küçük "KAYNAK: <site>" satırı ve @kadirligundem.
 - İsteğe bağlı üstte kısa başlık bandı.
 - Instagram hikâye sınırları: 3–60 sn, MP4 (H.264 + AAC), < 100 MB. Varsayılan en fazla 59 sn.
@@ -16,8 +17,14 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 BASE = Path(__file__).resolve().parent
-LOGO = BASE / "assets" / "Kadirli Gundem logo renkli.png"
+LOGO = BASE / "assets" / "Kadirli Gundem logo beyaz.png"  # beyaz-kırmızı logo
 W, H = 1080, 1920
+# Instagram güvenli alanı (Reels + Hikâye): üstte profil adı/ilerleme çubuğu,
+# altta kullanıcı adı/açıklama/yanıt kutusu, sağda beğeni-yorum-paylaş düğmeleri.
+GUVENLI_UST = 290      # bu çizginin üstüne yazı konmaz
+GUVENLI_ALT = 1450     # bu çizginin altına yazı konmaz (1920-470)
+GUVENLI_SAG = 160      # sağdan bu kadar piksel boş kalır (Reels düğmeleri)
+GUVENLI_SOL = 60
 FILIGRAN_OPAKLIK = 0.20
 FONT_BOLD = "/usr/share/fonts/truetype/google-fonts/Poppins-Bold.ttf"
 FONT_SEMI = "/usr/share/fonts/truetype/google-fonts/Poppins-SemiBold.ttf"
@@ -49,34 +56,39 @@ def overlay_png(kaynak, baslik, path):
     ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     # Filigran: renkli logo, ortada, %20 opaklık
     logo = Image.open(LOGO).convert("RGBA")
-    lw = int(W * 0.80)
+    lw = int(W * 0.46)
     logo = logo.resize((lw, int(logo.height * lw / logo.width)), Image.LANCZOS)
     a = logo.getchannel("A").point(lambda v: int(v * FILIGRAN_OPAKLIK))
     logo.putalpha(a)
-    ov.alpha_composite(logo, ((W - lw) // 2, (H - logo.height) // 2))
+    # güvenli alanın ortasına (sağdaki Reels düğmelerinden uzak)
+    cx = (GUVENLI_SOL + W - GUVENLI_SAG) // 2
+    cy = (GUVENLI_UST + GUVENLI_ALT) // 2
+    ov.alpha_composite(logo, (cx - lw // 2, cy - logo.height // 2))
 
     d = ImageDraw.Draw(ov)
     # Üst başlık bandı (isteğe bağlı)
     if baslik:
-        f = font(FONT_BOLD, 54)
-        lines = wrap(d, baslik.upper(), f, W - 140)[:3]
-        lh = 70
-        bh = 60 + lh * len(lines)
-        d.rounded_rectangle((40, 150, W - 40, 150 + bh), 28, fill=(0, 22, 48, 225))
-        d.rectangle((40, 150 + bh - 8, W - 40, 150 + bh), fill=(200, 16, 26, 255))
-        y = 150 + 28
+        f = font(FONT_BOLD, 48)
+        x0, x1, y0 = GUVENLI_SOL, W - GUVENLI_SAG, GUVENLI_UST
+        lines = wrap(d, baslik.upper(), f, x1 - x0 - 60)[:3]
+        lh = 66
+        bh = 56 + lh * len(lines)
+        d.rounded_rectangle((x0, y0, x1, y0 + bh), 26, fill=(0, 22, 48, 225))
+        d.rectangle((x0, y0 + bh - 8, x1, y0 + bh), fill=(200, 16, 26, 255))
+        y = y0 + 26
         for ln in lines:
-            d.text((W // 2, y), ln, font=f, fill="white", anchor="mt")
+            d.text(((x0 + x1) // 2, y), ln, font=f, fill="white", anchor="mt")
             y += lh
     # Alt: küçük kaynak satırı + hesap adı
     fk = font(FONT_SEMI, 30)
     txt = f"KAYNAK: {kaynak.upper()}"
     tw = d.textlength(txt, font=fk)
-    y0 = H - 230
-    d.rounded_rectangle(((W - tw) / 2 - 22, y0 - 10, (W + tw) / 2 + 22, y0 + 46), 18, fill=(0, 0, 0, 150))
-    d.text((W // 2, y0 + 18), txt, font=fk, fill=(255, 255, 255, 235), anchor="mm")
-    fa = font(FONT_BOLD, 34)
-    d.text((W // 2, y0 + 92), "@kadirligundem", font=fa, fill=(255, 255, 255, 240), anchor="mm",
+    cx = (GUVENLI_SOL + W - GUVENLI_SAG) // 2
+    y0 = GUVENLI_ALT - 120   # en alttaki yazı güvenli çizginin üstünde biter
+    d.rounded_rectangle((cx - tw / 2 - 22, y0 - 10, cx + tw / 2 + 22, y0 + 46), 18, fill=(0, 0, 0, 150))
+    d.text((cx, y0 + 18), txt, font=fk, fill=(255, 255, 255, 235), anchor="mm")
+    fa = font(FONT_BOLD, 32)
+    d.text((cx, y0 + 86), "@kadirligundem", font=fa, fill=(255, 255, 255, 240), anchor="mm",
            stroke_width=2, stroke_fill=(0, 0, 0, 160))
     ov.save(path)
 

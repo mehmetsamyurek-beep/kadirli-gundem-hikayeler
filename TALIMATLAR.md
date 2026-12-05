@@ -52,7 +52,8 @@ Bu dosya @kadirligundem Instagram hesabının günlük hikâyelerini hazırlayan
 - İndirme: `yt-dlp -f "best[ext=mp4]/best" -o girdi.mp4 "<haber linki>"` (yt-dlp yoksa `pip install --break-system-packages yt-dlp`). Sayfada doğrudan .mp4 varsa `curl`. m3u8 için `ffmpeg -i "<m3u8>" -c copy girdi.mp4`. TRT Haber çalışıyor; NTV m3u8 linkleri süreli olduğundan genelde indirilemiyor. İndirilemezse kartla devam et, uğraşma.
 - Hazırlama: `python3 video_hikaye.py girdi.mp4 hikayeler/YYYY-AA-GG/YYYY-AA-GG_video_N.mp4 --kaynak "<Site>" --baslik "<kısa başlık>" [--baslangic SN] [--sure SN]`
   - 1080×1920, H.264/AAC MP4, en fazla 59 sn (Instagram hikâye sınırı 3–60 sn, <100 MB). Uzun videoda haberin özünü veren bölümü `--baslangic` ile seç.
-  - **Filigran zorunlu:** ortada beyaz-kırmızı (renkli) Kadirli Gündem logosu, **%20 opaklık** (script otomatik ekler; kapatılmaz).
+  - **Filigran zorunlu:** beyaz-kırmızı Kadirli Gündem logosu (`assets/Kadirli Gundem logo beyaz.png`, renkli/şehirli olan DEĞİL), küçük (genişliğin ~%46'sı), **%20 opaklık**, güvenli alanın ortasında (script otomatik ekler; kapatılmaz).
+  - **Instagram güvenli alanı:** üstten 290 px, alttan 470 px ve sağdan 160 px'e (Reels beğeni/yorum düğmeleri, kullanıcı adı, açıklama, yanıt kutusu) yazı/logo konmaz. Script buna göre yerleştirir; kontrol karesinde bunu da doğrula.
   - Altta küçük "KAYNAK: <site>" ve @kadirligundem (script ekler).
 - Kontrol: `ffmpeg -ss 2 -i video.mp4 -frames:v 1 kare.jpg` ile birkaç kare al, Read ile bak (filigran, başlık, ajans logosu olmaması).
 - Paylaşım: commit hash'li raw link ile `create_story` → `params {"video_url": "<raw link>"}`. Bilgisayara da `Hikayeler\YYYY-AA-GG\` altına yazılır. Onaysız paylaşım yine YOK.
