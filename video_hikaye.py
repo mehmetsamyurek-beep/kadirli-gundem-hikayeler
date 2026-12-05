@@ -161,7 +161,7 @@ def overlay_png(kaynak, baslik, path, duzen="yatay", kaynak_y=None, kaynak_konum
         lh = 66
         y = REELS_LOGO_UST - 95 - lh * len(lines)        # logonun biraz yukarısında
         if ek_foto:
-            cap = 300
+            cap = 330
             yuvarlak_foto(ov, ek_foto, W // 2, y - 70 - cap // 2 - 20, cap, ek_etiket)
             d = ImageDraw.Draw(ov)
         for ln in lines:
