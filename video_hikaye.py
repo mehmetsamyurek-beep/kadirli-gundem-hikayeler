@@ -52,45 +52,80 @@ def wrap(draw, text, f, maxw):
     return lines
 
 
-def overlay_png(kaynak, baslik, path):
+def gradyan(ov, y0, y1, a0, a1):
+    """y0→y1 arasında siyah dikey geçiş (alfa a0→a1)."""
+    g = Image.new("RGBA", (W, y1 - y0))
+    gd = ImageDraw.Draw(g)
+    for i in range(y1 - y0):
+        a = int(a0 + (a1 - a0) * i / max(1, y1 - y0 - 1))
+        gd.line((0, i, W, i), fill=(0, 0, 0, a))
+    ov.alpha_composite(g, (0, y0))
+
+
+def baslik_bandi(d, baslik, alt_kenar=None, ust_kenar=None):
+    f = font(FONT_BOLD, 48)
+    x0, x1 = GUVENLI_SOL, W - GUVENLI_SAG
+    lines = wrap(d, baslik.upper(), f, x1 - x0 - 60)[:3]
+    lh = 66
+    bh = 56 + lh * len(lines)
+    y0 = ust_kenar if ust_kenar is not None else alt_kenar - bh
+    d.rounded_rectangle((x0, y0, x1, y0 + bh), 26, fill=(0, 22, 48, 225))
+    d.rectangle((x0, y0 + bh - 8, x1, y0 + bh), fill=(200, 16, 26, 255))
+    y = y0 + 26
+    for ln in lines:
+        d.text(((x0 + x1) // 2, y), ln, font=f, fill="white", anchor="mt")
+        y += lh
+
+
+def overlay_png(kaynak, baslik, path, duzen="yatay"):
+    """duzen='yatay': video ortada bant gibi, başlık üstte (bulanık alanda).
+    duzen='dikey' : video ekranın çoğunu kaplıyor; başlık alt bantta (lower-third),
+                    üst/alt kenarlarda Instagram yazıları okunsun diye hafif koyu geçiş."""
     ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    # Filigran: renkli logo, ortada, %20 opaklık
+    if duzen == "dikey":
+        gradyan(ov, 0, 380, 120, 0)           # üst: profil adı / ilerleme çubuğu okunur
+        gradyan(ov, 1050, H, 0, 185)          # alt: başlık, kaynak, kullanıcı adı, açıklama
+    # Filigran: beyaz-kırmızı logo, %20 opaklık, güvenli alanın ortasında
     logo = Image.open(LOGO).convert("RGBA")
     lw = int(W * 0.46)
     logo = logo.resize((lw, int(logo.height * lw / logo.width)), Image.LANCZOS)
-    a = logo.getchannel("A").point(lambda v: int(v * FILIGRAN_OPAKLIK))
-    logo.putalpha(a)
-    # güvenli alanın ortasına (sağdaki Reels düğmelerinden uzak)
+    logo.putalpha(logo.getchannel("A").point(lambda v: int(v * FILIGRAN_OPAKLIK)))
     cx = (GUVENLI_SOL + W - GUVENLI_SAG) // 2
     cy = (GUVENLI_UST + GUVENLI_ALT) // 2
     ov.alpha_composite(logo, (cx - lw // 2, cy - logo.height // 2))
 
     d = ImageDraw.Draw(ov)
-    # Üst başlık bandı (isteğe bağlı)
+    ky = GUVENLI_ALT - 120          # kaynak satırının üstü; en alttaki yazı güvenli çizgide biter
     if baslik:
-        f = font(FONT_BOLD, 48)
-        x0, x1, y0 = GUVENLI_SOL, W - GUVENLI_SAG, GUVENLI_UST
-        lines = wrap(d, baslik.upper(), f, x1 - x0 - 60)[:3]
-        lh = 66
-        bh = 56 + lh * len(lines)
-        d.rounded_rectangle((x0, y0, x1, y0 + bh), 26, fill=(0, 22, 48, 225))
-        d.rectangle((x0, y0 + bh - 8, x1, y0 + bh), fill=(200, 16, 26, 255))
-        y = y0 + 26
-        for ln in lines:
-            d.text(((x0 + x1) // 2, y), ln, font=f, fill="white", anchor="mt")
-            y += lh
-    # Alt: küçük kaynak satırı + hesap adı
+        if duzen == "dikey":
+            baslik_bandi(d, baslik, alt_kenar=ky - 28)
+        else:
+            baslik_bandi(d, baslik, ust_kenar=GUVENLI_UST)
     fk = font(FONT_SEMI, 30)
     txt = f"KAYNAK: {kaynak.upper()}"
     tw = d.textlength(txt, font=fk)
-    cx = (GUVENLI_SOL + W - GUVENLI_SAG) // 2
-    y0 = GUVENLI_ALT - 120   # en alttaki yazı güvenli çizginin üstünde biter
-    d.rounded_rectangle((cx - tw / 2 - 22, y0 - 10, cx + tw / 2 + 22, y0 + 46), 18, fill=(0, 0, 0, 150))
-    d.text((cx, y0 + 18), txt, font=fk, fill=(255, 255, 255, 235), anchor="mm")
+    d.rounded_rectangle((cx - tw / 2 - 22, ky - 10, cx + tw / 2 + 22, ky + 46), 18, fill=(0, 0, 0, 150))
+    d.text((cx, ky + 18), txt, font=fk, fill=(255, 255, 255, 235), anchor="mm")
     fa = font(FONT_BOLD, 32)
-    d.text((cx, y0 + 86), "@kadirligundem", font=fa, fill=(255, 255, 255, 240), anchor="mm",
+    d.text((cx, ky + 86), "@kadirligundem", font=fa, fill=(255, 255, 255, 240), anchor="mm",
            stroke_width=2, stroke_fill=(0, 0, 0, 160))
     ov.save(path)
+
+
+def boyut(src):
+    """Görüntülenen genişlik/yükseklik (telefon videolarındaki 90° döndürme dahil)."""
+    r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
+                        "stream=width,height:stream_side_data=rotation:stream_tags=rotate",
+                        "-of", "json", src], capture_output=True, text=True)
+    st = json.loads(r.stdout)["streams"][0]
+    w, h = st["width"], st["height"]
+    rot = 0
+    for sd in st.get("side_data_list", []):
+        rot = sd.get("rotation", rot) or rot
+    rot = int(st.get("tags", {}).get("rotate", rot) or 0)
+    if abs(rot) % 180 == 90:
+        w, h = h, w
+    return w, h
 
 
 def has_audio(src):
@@ -111,14 +146,25 @@ def main():
     sure = max(3.5, min(a.sure, 59))
 
     with tempfile.TemporaryDirectory() as td:
+        vw, vh = boyut(a.girdi)
+        oran = vw / vh
+        # oran <= 0.62 : 9:16'ya yakın dikey → ekranı tam doldurur (kenarlardan çok az kırpılır)
+        # oran <= 1.0  : 4:5, 3:4, kare → tam gösterilir, boşluk bulanık arka plan; dikey düzen
+        # oran  > 1.0  : yatay → ortada bant; yatay düzen (başlık üstte)
+        duzen = "dikey" if oran <= 1.0 else "yatay"
         ovp = str(Path(td) / "ov.png")
-        overlay_png(a.kaynak, a.baslik, ovp)
-        fc = (
-            f"[0:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},boxblur=30:3,eq=brightness=-0.12[bg];"
-            f"[0:v]scale={W}:{H}:force_original_aspect_ratio=decrease[fg];"
-            f"[bg][fg]overlay=(W-w)/2:(H-h)/2[v1];"
-            f"[v1][1:v]overlay=0:0,format=yuv420p,fps=30[v]"
-        )
+        overlay_png(a.kaynak, a.baslik, ovp, duzen)
+        if oran <= 0.62:
+            fc = (f"[0:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},setsar=1[v1];"
+                  f"[v1][1:v]overlay=0:0,format=yuv420p,fps=30[v]")
+        else:
+            fc = (
+                f"[0:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},boxblur=30:3,eq=brightness=-0.12[bg];"
+                f"[0:v]scale={W}:{H}:force_original_aspect_ratio=decrease[fg];"
+                f"[bg][fg]overlay=(W-w)/2:(H-h)/2,setsar=1[v1];"
+                f"[v1][1:v]overlay=0:0,format=yuv420p,fps=30[v]"
+            )
+        print(f"Kaynak video {vw}x{vh} (oran {oran:.2f}) → {duzen} düzen")
         cmd = ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
                "-ss", str(a.baslangic), "-t", str(sure), "-i", a.girdi, "-i", ovp,
                "-filter_complex", fc, "-map", "[v]"]
