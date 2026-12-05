@@ -1,0 +1,49 @@
+{
+  "slug": "2026-12-05",
+  "date_long": "5 ARALIK 2026 · CUMARTESİ",
+  "style": {
+    "weather_top": "#4a6488",
+    "weather_glow": "rgba(160,190,230,.30)",
+    "fx_glow": "rgba(233,196,106,.26)"
+  },
+  "weather": {
+    "hi": 17,
+    "lo": 7,
+    "rain": 0,
+    "wind": 7,
+    "icon": "cloudy",
+    "cond": "Bulutlu",
+    "cond_note": "Yağış beklenmiyor, yarın sağanak geliyor",
+    "next": [
+      {"day": "PAZAR", "icon": "rain", "hi": 14, "lo": 7},
+      {"day": "PAZARTESİ", "icon": "rain", "hi": 11, "lo": 4},
+      {"day": "SALI", "icon": "clear", "hi": 9, "lo": 0}
+    ]
+  },
+  "pharmacy": {
+    "from": "Cumartesi akşam",
+    "to": "Pazar sabah",
+    "list": [
+      {
+        "name": "Olcar Eczanesi",
+        "address": "Sumbas Yolu 9 Nolu Sağlık Ocağı Yanı Tel 0328 718 66 99 Kadirli / Osmaniye",
+        "phone": "0 (328) 718-66-99"
+      },
+      {
+        "name": "Türkan Eczanesi",
+        "address": "Şehit Mustafa Yağız Mahallesi, Arslantaş Caddesi No:117/A Kadirli / Osmaniye<br><span style=\"font-size:24px;color:#4A5A75\">→ Karatepe Yolu üzeri, Halet Çamlıbel İlkokulu ve 5 Nolu Sağlık Ocağı karşısı</span>",
+        "phone": "0 (328) 717-27-26"
+      }
+    ]
+  },
+  "fx": {
+    "time": "SABAH VERİLERİ",
+    "items": [
+      {"sym": "$", "name": "Dolar", "sub": "USD / TL", "val": "50,99", "gold": false},
+      {"sym": "€", "name": "Euro", "sub": "EUR / TL", "val": "55,27", "gold": false},
+      {"sym": "£", "name": "Sterlin", "sub": "GBP / TL", "val": "66,29", "gold": false},
+      {"sym": "Au", "name": "Gram Altın", "sub": "24 AYAR", "val": "6.208", "gold": true},
+      {"sym": "¼", "name": "Çeyrek Altın", "sub": "SERBEST PİYASA", "val": "10.436", "gold": true}
+    ]
+  }
+}

@@ -79,8 +79,48 @@ body{{background:radial-gradient(120% 70% at 85% 8%,{wtop} 0%,#0a2a5e 38%,#00163
 <div class="foot"><b>@kadirligundem</b><div class="loc"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z" fill="#C8101A"/></svg>KADİRLİ, OSMANİYE</div></div>
 </body></html>"""
 
+PIN_SVG = '<svg width="30" height="30" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z" fill="#C8101A"/></svg>'
+PHONE_SVG = '<svg width="40" height="40" viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="#FF3B45"/></svg>'
+
+def pharmacy_multi_body(p):
+    items = "".join(f"""<div class="ph-item">
+  <h3>{x['name']}</h3>
+  <div class="row2"><div class="ic2">{PIN_SVG}</div><div>{x['address']}</div></div>
+  <div class="phone2">{PHONE_SVG}{x['phone']}</div>
+</div>""" for x in p["list"])
+    return f"""<div class="card multi">
+ <div class="lbl">BU GECE AÇIK · {len(p['list'])} ECZANE</div>
+ {items}
+ <div class="time"><span>Başlangıç: <b>{p['from']}</b></span><span>Bitiş: <b>{p['to']}</b></span></div>
+</div>"""
+
+MULTI_CSS = """
+.badge{top:370px;width:140px;height:140px;border-radius:38px}
+.badge svg{width:84px;height:84px}
+.title{top:545px}
+.title h1{font-size:84px}
+.title p{margin-top:16px}
+.card.multi{top:820px;padding:44px 50px 38px}
+.ph-item{padding:22px 0 24px;border-bottom:2px dashed #E3E8F0}
+.ph-item:last-of-type{border-bottom:0}
+.ph-item h3{font-weight:900;font-size:58px;letter-spacing:-1px;line-height:1.05;margin-bottom:14px}
+.row2{display:flex;gap:18px;align-items:flex-start;font-size:27px;font-weight:600;line-height:1.32;margin-bottom:16px}
+.ic2{flex:0 0 50px;height:50px;border-radius:16px;background:#EEF2F8;display:flex;align-items:center;justify-content:center}
+.phone2{display:inline-flex;align-items:center;gap:16px;background:#001630;color:#fff;border-radius:24px;padding:16px 28px;font-weight:900;font-size:42px;letter-spacing:1px}
+.card.multi .time{margin-top:18px}
+"""
+
 def pharmacy_html(d):
     p = d["pharmacy"]
+    multi = "list" in p
+    extra_css = MULTI_CSS if multi else ""
+    card_html = pharmacy_multi_body(p) if multi else f"""<div class="card">
+ <div class="lbl">BU GECE AÇIK</div>
+ <h2>{p['name']}</h2>
+ <div class="row"><div class="ic"><svg width="34" height="34" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z" fill="#C8101A"/></svg></div><div>{p['address']}</div></div>
+ <div class="phone"><svg width="52" height="52" viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="#FF3B45"/></svg>{p['phone']}</div>
+ <div class="time"><span>Başlangıç: <b>{p['from']}</b></span><span>Bitiş: <b>{p['to']}</b></span></div>
+</div>"""
     return f"""<html><head><style>{COMMON_CSS}
 body{{background:#F3F5F9;color:#001630}}
 .red{{position:absolute;inset:0 0 auto 0;height:1060px;background:linear-gradient(160deg,#E0141F 0%,#B80000 60%,#8E0008 100%);clip-path:polygon(0 0,100% 0,100% 82%,0 100%)}}
@@ -102,18 +142,12 @@ body{{background:#F3F5F9;color:#001630}}
 .time b{{color:#001630;font-weight:900}}
 .note{{position:absolute;top:1668px;left:110px;right:110px;text-align:center;font-weight:600;font-size:25px;color:#6B7890}}
 .foot{{color:#001630;bottom:52px}} .foot span{{opacity:.55}}
-</style></head><body>
+{extra_css}</style></head><body>
 <div class="red"></div><div class="cross c1"></div><div class="cross c2"></div><div class="grain"></div>
 <img class="logo" src="{LOGO}">
 <div class="badge"><svg width="100" height="100" viewBox="0 0 100 100"><rect x="34" y="6" width="32" height="88" rx="9" fill="#C8101A"/><rect x="6" y="34" width="88" height="32" rx="9" fill="#C8101A"/></svg></div>
 <div class="title"><h1>NÖBETÇİ<br>ECZANE</h1><p>{d['date_long']}</p></div>
-<div class="card">
- <div class="lbl">BU GECE AÇIK</div>
- <h2>{p['name']}</h2>
- <div class="row"><div class="ic"><svg width="34" height="34" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z" fill="#C8101A"/></svg></div><div>{p['address']}</div></div>
- <div class="phone"><svg width="52" height="52" viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="#FF3B45"/></svg>{p['phone']}</div>
- <div class="time"><span>Başlangıç: <b>{p['from']}</b></span><span>Bitiş: <b>{p['to']}</b></span></div>
-</div>
+{card_html}
 <div class="note">Gitmeden önce eczaneyi arayarak açık olduğunu teyit etmeniz önerilir.</div>
 <div class="foot"><b>@kadirligundem</b><div class="loc"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z" fill="#C8101A"/></svg>KADİRLİ, OSMANİYE</div></div>
 </body></html>"""
