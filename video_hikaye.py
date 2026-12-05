@@ -78,7 +78,36 @@ def baslik_bandi(d, baslik, alt_kenar=None, ust_kenar=None):
         y += lh
 
 
-def overlay_png(kaynak, baslik, path, duzen="yatay", kaynak_y=None, kaynak_konum="orta", reels=False, ek_foto=None):
+def yuvarlak_foto(ov, foto, cx, cy, cap, etiket=""):
+    """Dikkat çekici yuvarlak fotoğraf: gölge + kırmızı halka + beyaz iç halka, altında isim etiketi."""
+    from PIL import ImageFilter
+    f = Image.open(foto).convert("RGBA")
+    k = min(f.width, f.height)
+    f = f.crop(((f.width - k) // 2, 0, (f.width - k) // 2 + k, k)).resize((cap, cap), Image.LANCZOS)
+    m = Image.new("L", (cap, cap), 0); ImageDraw.Draw(m).ellipse((0, 0, cap - 1, cap - 1), fill=255)
+    f.putalpha(m)
+    halka = 14; beyaz = 6
+    D = cap + 2 * (halka + beyaz)
+    golge = Image.new("RGBA", (D + 80, D + 80), (0, 0, 0, 0))
+    ImageDraw.Draw(golge).ellipse((40, 52, 40 + D, 52 + D), fill=(0, 0, 0, 150))
+    golge = golge.filter(ImageFilter.GaussianBlur(18))
+    ov.alpha_composite(golge, (cx - D // 2 - 40, cy - D // 2 - 40))
+    hd = ImageDraw.Draw(ov)
+    hd.ellipse((cx - D // 2, cy - D // 2, cx + D // 2, cy + D // 2), fill=(200, 16, 26, 255))
+    r2 = cap // 2 + beyaz
+    hd.ellipse((cx - r2, cy - r2, cx + r2, cy + r2), fill=(255, 255, 255, 255))
+    ov.alpha_composite(f, (cx - cap // 2, cy - cap // 2))
+    if etiket:
+        fe = font(FONT_BOLD, 34)
+        tw = hd.textlength(etiket, font=fe)
+        ey = cy + D // 2 - 30
+        hd.rounded_rectangle((cx - tw / 2 - 26, ey, cx + tw / 2 + 26, ey + 56), 28, fill=(200, 16, 26, 255),
+                             outline=(255, 255, 255, 255), width=4)
+        hd.text((cx, ey + 28), etiket, font=fe, fill="white", anchor="mm")
+
+
+def overlay_png(kaynak, baslik, path, duzen="yatay", kaynak_y=None, kaynak_konum="orta", reels=False, ek_foto=None,
+                ek_etiket=""):
     """duzen='yatay': video ortada bant gibi, başlık üstte (bulanık alanda).
     duzen='dikey' : video ekranın çoğunu kaplıyor; başlık alt bantta (lower-third),
                     üst/alt kenarlarda Instagram yazıları okunsun diye hafif koyu geçiş."""
@@ -94,7 +123,9 @@ def overlay_png(kaynak, baslik, path, duzen="yatay", kaynak_y=None, kaynak_konum
     elif duzen == "dikey":
         gradyan(ov, 0, 380, 120, 0)           # üst: profil adı / ilerleme çubuğu okunur
         gradyan(ov, 1050, H, 0, 185)          # alt: başlık, kaynak, kullanıcı adı, açıklama
-    if ek_foto:
+    if ek_foto and reels:
+        pass  # Reels'te yuvarlak fotoğraf başlığın üstüne, aşağıda çizilir
+    elif ek_foto:
         # Haberdeki kişinin küçük fotoğrafı (sağ alt, Reels düğmelerinin solunda), beyaz çerçeveli
         fw, fh = 300, 360
         fx, fy = W - GUVENLI_SAG - fw - 10, (GUVENLI_ALT - 300) - fh
@@ -128,7 +159,11 @@ def overlay_png(kaynak, baslik, path, duzen="yatay", kaynak_y=None, kaynak_konum
         fb = font(FONT_BOLD, 52)
         lines = wrap(d, baslik, fb, W - 140)[:3]
         lh = 66
-        y = REELS_LOGO_UST - 30 - lh * len(lines)
+        y = REELS_LOGO_UST - 95 - lh * len(lines)        # logonun biraz yukarısında
+        if ek_foto:
+            cap = 300
+            yuvarlak_foto(ov, ek_foto, W // 2, y - 70 - cap // 2 - 20, cap, ek_etiket)
+            d = ImageDraw.Draw(ov)
         for ln in lines:
             d.text((W // 2, y), ln, font=fb, fill="white", anchor="mt",
                    stroke_width=3, stroke_fill=(0, 0, 0, 150))
@@ -233,7 +268,8 @@ def main():
     ap.add_argument("--intro-kategori", default="GÜNDEM")
     ap.add_argument("--intro-sure", type=float, default=1.8)
     ap.add_argument("--reels", action="store_true", help="Kadirli Gündem Reels alt şablonunu kullan (tüm Reels'lerde)")
-    ap.add_argument("--ek-foto", default=None, help="Sağ altta küçük çerçeveli fotoğraf (jpg/png)")
+    ap.add_argument("--ek-foto", default=None, help="Fotoğraf (Reels'te başlığın üstünde yuvarlak, diğerlerinde sağ altta)")
+    ap.add_argument("--ek-etiket", default="", help="Yuvarlak fotoğrafın altındaki isim etiketi")
     a = ap.parse_args()
     sure = max(3.5, min(a.sure, 59 - (a.intro_sure if a.intro else 0)))
     nihai = a.cikti
@@ -248,7 +284,7 @@ def main():
         # oran  > 1.0  : yatay → ortada bant; yatay düzen (başlık üstte)
         duzen = "dikey" if oran <= 1.0 else "yatay"
         ovp = str(Path(td) / "ov.png")
-        overlay_png(a.kaynak, a.baslik, ovp, duzen, a.kaynak_y, a.kaynak_konum, a.reels, a.ek_foto)
+        overlay_png(a.kaynak, a.baslik, ovp, duzen, a.kaynak_y, a.kaynak_konum, a.reels, a.ek_foto, a.ek_etiket)
         if oran <= 0.62:
             fc = (f"[0:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},setsar=1[v1];"
                   f"[v1][1:v]overlay=0:0,format=yuv420p,fps=30[v]")
