@@ -18,6 +18,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 BASE = Path(__file__).resolve().parent
 LOGO = BASE / "assets" / "Kadirli Gundem logo beyaz.png"  # beyaz-kırmızı logo
+REELS_ALT = BASE / "assets" / "reels_alt_sablon.png"   # kullanıcının şablonundan alt kırmızı geçiş + el yazısı logo
 W, H = 1080, 1920
 # Instagram güvenli alanı (Reels + Hikâye): üstte profil adı/ilerleme çubuğu,
 # altta kullanıcı adı/açıklama/yanıt kutusu, sağda beğeni-yorum-paylaş düğmeleri.
@@ -77,14 +78,39 @@ def baslik_bandi(d, baslik, alt_kenar=None, ust_kenar=None):
         y += lh
 
 
-def overlay_png(kaynak, baslik, path, duzen="yatay", kaynak_y=None, kaynak_konum="orta"):
+def overlay_png(kaynak, baslik, path, duzen="yatay", kaynak_y=None, kaynak_konum="orta", reels=False, ek_foto=None):
     """duzen='yatay': video ortada bant gibi, başlık üstte (bulanık alanda).
     duzen='dikey' : video ekranın çoğunu kaplıyor; başlık alt bantta (lower-third),
                     üst/alt kenarlarda Instagram yazıları okunsun diye hafif koyu geçiş."""
     ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    if duzen == "dikey":
+    if reels:
+        # Kadirli Gündem alt şablonu: logo güvenli çizginin (GUVENLI_ALT) hemen üstünde biter,
+        # altında kalan bölge (Instagram açıklama/kullanıcı adı alanı) aynı kırmızı tonla devam eder.
+        band = Image.open(REELS_ALT).convert("RGBA")
+        logo_alt = 659                                  # bant içinde logonun alt kenarı
+        by = GUVENLI_ALT + 10 - logo_alt
+        ov.alpha_composite(band, (0, by))
+        son = (255, 0, 0, 128)                         # şablonun alt kenar rengi
+        alt = Image.new("RGBA", (W, H - (by + band.height)), son)
+        ov.alpha_composite(alt, (0, by + band.height))
+        gradyan(ov, 0, 330, 110, 0)
+    elif duzen == "dikey":
         gradyan(ov, 0, 380, 120, 0)           # üst: profil adı / ilerleme çubuğu okunur
         gradyan(ov, 1050, H, 0, 185)          # alt: başlık, kaynak, kullanıcı adı, açıklama
+    if ek_foto:
+        # Haberdeki kişinin küçük fotoğrafı (sağ alt, Reels düğmelerinin solunda), beyaz çerçeveli
+        fw, fh = 300, 360
+        fx, fy = W - GUVENLI_SAG - fw - 10, (GUVENLI_ALT - 300) - fh
+        f = Image.open(ek_foto).convert("RGBA")
+        r = max(fw / f.width, fh / f.height)
+        f = f.resize((round(f.width * r), round(f.height * r)), Image.LANCZOS)
+        f = f.crop(((f.width - fw) // 2, (f.height - fh) // 2, (f.width - fw) // 2 + fw, (f.height - fh) // 2 + fh))
+        m = Image.new("L", (fw, fh), 0); ImageDraw.Draw(m).rounded_rectangle((0, 0, fw, fh), 26, fill=255)
+        cer = Image.new("RGBA", (fw + 12, fh + 12), (0, 0, 0, 0))
+        ImageDraw.Draw(cer).rounded_rectangle((0, 0, fw + 11, fh + 11), 32, fill=(255, 255, 255, 255))
+        ov.alpha_composite(cer, (fx - 6, fy - 6))
+        f.putalpha(m)
+        ov.alpha_composite(f, (fx, fy))
     # Filigran: beyaz-kırmızı logo, %20 opaklık, güvenli alanın ortasında
     logo = Image.open(LOGO).convert("RGBA")
     lw = int(W * 0.46)
@@ -106,7 +132,14 @@ def overlay_png(kaynak, baslik, path, duzen="yatay", kaynak_y=None, kaynak_konum
     fk = font(FONT_SEMI, 30)
     txt = f"KAYNAK: {kaynak.upper()}"
     tw = d.textlength(txt, font=fk)
-    if kaynak_konum == "sol":
+    if reels:
+        fk = font(FONT_SEMI, 24)
+        txt = f"Kaynak: {kaynak}"
+        tw = d.textlength(txt, font=fk)
+        yk = GUVENLI_ALT - 175 if kaynak_y is None else ky
+        d.rounded_rectangle((GUVENLI_SOL, yk, GUVENLI_SOL + tw + 28, yk + 40), 14, fill=(0, 0, 0, 120))
+        d.text((GUVENLI_SOL + 14, yk + 20), txt, font=fk, fill=(255, 255, 255, 235), anchor="lm")
+    elif kaynak_konum == "sol":
         # küçük, sola yaslı (sağdaki Reels düğmelerinden uzak)
         fk = font(FONT_SEMI, 24)
         txt = f"Kaynak: {kaynak}"
@@ -190,6 +223,8 @@ def main():
     ap.add_argument("--intro", default="", help="Başına eklenecek Kadirli Gündem açılış kartının başlığı")
     ap.add_argument("--intro-kategori", default="GÜNDEM")
     ap.add_argument("--intro-sure", type=float, default=1.8)
+    ap.add_argument("--reels", action="store_true", help="Kadirli Gündem Reels alt şablonunu kullan (tüm Reels'lerde)")
+    ap.add_argument("--ek-foto", default=None, help="Sağ altta küçük çerçeveli fotoğraf (jpg/png)")
     a = ap.parse_args()
     sure = max(3.5, min(a.sure, 59 - (a.intro_sure if a.intro else 0)))
     nihai = a.cikti
@@ -204,7 +239,7 @@ def main():
         # oran  > 1.0  : yatay → ortada bant; yatay düzen (başlık üstte)
         duzen = "dikey" if oran <= 1.0 else "yatay"
         ovp = str(Path(td) / "ov.png")
-        overlay_png(a.kaynak, a.baslik, ovp, duzen, a.kaynak_y, a.kaynak_konum)
+        overlay_png(a.kaynak, a.baslik, ovp, duzen, a.kaynak_y, a.kaynak_konum, a.reels, a.ek_foto)
         if oran <= 0.62:
             fc = (f"[0:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},setsar=1[v1];"
                   f"[v1][1:v]overlay=0:0,format=yuv420p,fps=30[v]")
