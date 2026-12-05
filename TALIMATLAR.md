@@ -38,3 +38,21 @@ Bu dosya @kadirligundem Instagram hesabının günlük hikâyelerini hazırlayan
 - Başlık ve özet **kendi cümlelerinle**, kısa (başlık ≤ 12 kelime, özet 2–3 cümle). Haber metni kopyalanmaz. Kesinleşmemiş iddia, isim, suçlama yazma; şüpheli/hassas haberlerde (ölüm, çocuk, suç) isim verme, kaynakta ne yazıyorsa onunla sınırlı kal.
 - Haber JSON örneği: `{"slug":"2026-12-03","tag":"_haber_1","date_long":"3 ARALIK 2026 · PERŞEMBE","haber":{"kategori":"GÜNDEM","baslik":"...","ozet":"...","kaynak":"Hasret Gazetesi","foto":"/yerel/yol/foto.jpg" ya da null,"konum":"KADİRLİ, OSMANİYE"}}` (Osmaniye merkezli haberde konum "OSMANİYE" olabilir.)
 - **Yeni haber yoksa hiçbir şey yazma, bildirim gönderme** – oturumu sessizce bitir.
+
+## Türkiye geneli son dakika (5 Aralık 2026'da eklendi)
+- Her saatlik taramada yerel sitelere ek olarak `kaynaklar.json` → `ulusal_siteler` listesindeki son dakika sayfaları da taranır.
+- Seçim: son ~1 saatte yayınlanmış, Türkiye genelini ilgilendiren önemli son dakika haberleri (deprem, büyük kaza/afet, ekonomi kararları – asgari ücret, faiz, zam –, önemli siyasi/resmî açıklamalar, büyük spor sonuçları). Magazin, "ne zaman/hangi kanalda" tipi SEO yazıları, tahmin/iddia haberleri alınmaz.
+- Adet: yerelden en fazla 3 + ulusaldan en fazla 2 haber. Kadirli/Osmaniye haberleri her zaman önce gelir. Aynı olay birden çok sitede varsa tek hikâye.
+- Kartta kategori "SON DAKİKA", konum "TÜRKİYE". Başlık/özet yine kendi cümlelerinle; kaynak alttaki küçük "KAYNAK:" satırında.
+- Görsel/video kullanımı: kullanıcı ulusal sitelerin fotoğraf ve videolarının kullanılmasına karar verdi, telif sorumluluğunu üstlendi. Ancak görselin/videonun altında, açıklamasında, dosya adında ya da videonun içinde İHA, DHA, AA (Anadolu Ajansı) ibaresi/logosu varsa KULLANILMAZ (kullanıcı aksini söyleyene kadar).
+- Linkler de `durum/gonderilen_haberler.json`'a eklenir (yerel haberlerle aynı dosya).
+
+## Video hikâyeler (yerel ve ulusal)
+- Haber sayfasında video varsa ve indirilebiliyorsa video hikâye yapılır; yoksa normal fotoğraflı/fotoğrafsız kart.
+- İndirme: `yt-dlp -f "best[ext=mp4]/best" -o girdi.mp4 "<haber linki>"` (yt-dlp yoksa `pip install --break-system-packages yt-dlp`). Sayfada doğrudan .mp4 varsa `curl`. m3u8 için `ffmpeg -i "<m3u8>" -c copy girdi.mp4`. TRT Haber çalışıyor; NTV m3u8 linkleri süreli olduğundan genelde indirilemiyor. İndirilemezse kartla devam et, uğraşma.
+- Hazırlama: `python3 video_hikaye.py girdi.mp4 hikayeler/YYYY-AA-GG/YYYY-AA-GG_video_N.mp4 --kaynak "<Site>" --baslik "<kısa başlık>" [--baslangic SN] [--sure SN]`
+  - 1080×1920, H.264/AAC MP4, en fazla 59 sn (Instagram hikâye sınırı 3–60 sn, <100 MB). Uzun videoda haberin özünü veren bölümü `--baslangic` ile seç.
+  - **Filigran zorunlu:** ortada beyaz-kırmızı (renkli) Kadirli Gündem logosu, **%20 opaklık** (script otomatik ekler; kapatılmaz).
+  - Altta küçük "KAYNAK: <site>" ve @kadirligundem (script ekler).
+- Kontrol: `ffmpeg -ss 2 -i video.mp4 -frames:v 1 kare.jpg` ile birkaç kare al, Read ile bak (filigran, başlık, ajans logosu olmaması).
+- Paylaşım: commit hash'li raw link ile `create_story` → `params {"video_url": "<raw link>"}`. Bilgisayara da `Hikayeler\YYYY-AA-GG\` altına yazılır. Onaysız paylaşım yine YOK.

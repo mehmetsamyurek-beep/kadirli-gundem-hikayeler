@@ -1,12 +1,69 @@
 {
   "aciklama": "Kullanıcının görsel kullanım izni olan yerel haber siteleri. Saatlik taramada hepsi taranır.",
   "izinli_siteler": [
-    {"ad": "Hasret Gazetesi", "url": "https://www.hasretgazetesi.com.tr"},
-    {"ad": "Sabır Gazetesi", "url": "https://www.sabirgazetesi.com", "son_dakika": "https://www.sabirgazetesi.com/sondakika-haberleri"},
-    {"ad": "Haber Osmaniye", "url": "https://www.haberosmaniye.com"},
-    {"ad": "Sıla Gazetesi", "url": "https://www.silagazetesi.com.tr", "not": "Kadirli merkezli"},
-    {"ad": "Başak Gazetesi", "url": "https://www.basakgazetesi.com", "osmaniye": "https://basakgazetesi.com/haber/kategori/osmaniye-5"},
-    {"ad": "Medya Gazete", "url": "https://www.medyagazete.com"}
+    {
+      "ad": "Hasret Gazetesi",
+      "url": "https://www.hasretgazetesi.com.tr"
+    },
+    {
+      "ad": "Sabır Gazetesi",
+      "url": "https://www.sabirgazetesi.com",
+      "son_dakika": "https://www.sabirgazetesi.com/sondakika-haberleri"
+    },
+    {
+      "ad": "Haber Osmaniye",
+      "url": "https://www.haberosmaniye.com"
+    },
+    {
+      "ad": "Sıla Gazetesi",
+      "url": "https://www.silagazetesi.com.tr",
+      "not": "Kadirli merkezli"
+    },
+    {
+      "ad": "Başak Gazetesi",
+      "url": "https://www.basakgazetesi.com",
+      "osmaniye": "https://basakgazetesi.com/haber/kategori/osmaniye-5"
+    },
+    {
+      "ad": "Medya Gazete",
+      "url": "https://www.medyagazete.com"
+    }
   ],
-  "gorsel_yasak_ajanslar": ["İHA", "DHA", "AA", "Anadolu Ajansı", "İhlas Haber Ajansı", "Demirören Haber Ajansı"]
+  "gorsel_yasak_ajanslar": [
+    "İHA",
+    "DHA",
+    "AA",
+    "Anadolu Ajansı",
+    "İhlas Haber Ajansı",
+    "Demirören Haber Ajansı"
+  ],
+  "ulusal_siteler": [
+    {
+      "ad": "TRT Haber",
+      "url": "https://www.trthaber.com/son-dakika-haberleri/",
+      "video": "yt-dlp ile indirilebiliyor"
+    },
+    {
+      "ad": "NTV",
+      "url": "https://www.ntv.com.tr/son-dakika",
+      "video": "m3u8 linkleri süreli, genelde indirilemiyor"
+    },
+    {
+      "ad": "CNN Türk",
+      "url": "https://www.cnnturk.com/son-dakika-haberleri"
+    },
+    {
+      "ad": "Habertürk",
+      "url": "https://www.haberturk.com/son-dakika-haberleri"
+    },
+    {
+      "ad": "Hürriyet",
+      "url": "https://www.hurriyet.com.tr/son-dakika-haberleri/"
+    },
+    {
+      "ad": "Sözcü",
+      "url": "https://www.sozcu.com.tr/son-dakika"
+    }
+  ],
+  "ulusal_aciklama": "Türkiye geneli son dakika kaynakları. Fotoğraf/video kullanımı kullanıcının kararı ve sorumluluğundadır (5 Aralık 2026). Ajans (İHA/DHA/AA) ibareli görsel/video yasağı burada da geçerli."
 }
