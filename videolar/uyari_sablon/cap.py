@@ -12,7 +12,7 @@ with sync_playwright() as p:
     else:
         ff = subprocess.Popen(["ffmpeg","-y","-loglevel","error","-f","image2pipe","-framerate","30","-c:v","mjpeg","-i","-",
             "-c:v","libx264","-preset","veryfast","-crf","18","-pix_fmt","yuv420p","-r","30",str(D/"video_tmp.mp4")], stdin=subprocess.PIPE)
-        for i in range(810):
+        for i in range(780):
             pg.evaluate(f"render({i/30})")
             ff.stdin.write(pg.screenshot(type="jpeg", quality=92))
         ff.stdin.close(); ff.wait(); print("rc", ff.returncode)
