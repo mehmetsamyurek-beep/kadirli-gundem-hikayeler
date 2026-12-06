@@ -7,7 +7,7 @@ with sync_playwright() as p:
     pg = b.new_page(viewport={"width":1080,"height":1920})
     pg.goto((D/"index.html").as_uri()); pg.wait_for_timeout(800)
     if mode == "test":
-        for t in [2.5,7,12,17,22.5,28]:
+        for t in [0,2.0]:
             pg.evaluate(f"render({t})"); pg.screenshot(path=str(D/f"test_{t}.jpg"), type="jpeg", quality=80)
     else:
         ff = subprocess.Popen(["ffmpeg","-y","-loglevel","error","-f","image2pipe","-framerate","30","-c:v","mjpeg","-i","-",

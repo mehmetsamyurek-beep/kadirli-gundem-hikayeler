@@ -32,7 +32,8 @@ body{font-family:'Montserrat',sans-serif;color:#fff;position:relative;-webkit-fo
 <!-- Sahne 1: Dikkat -->
 <div class="abs center s" id="s1a" style="top:760px"><div class="big" style="font-size:230px;color:#FFC531;text-shadow:0 0 90px rgba(255,197,49,.6)">⚠</div></div>
 <div class="abs center s big" id="s1b" style="top:1020px;font-size:150px">DİKKAT</div>
-<div class="abs center s" id="s1c" style="top:1200px;font-weight:800;font-size:44px;letter-spacing:12px;color:#FFC531">KADİRLİ</div>
+<div class="abs center s big" id="s1c" style="top:1195px;font-size:96px;color:#FFC531;text-shadow:0 0 60px rgba(255,197,49,.5)">KADİRLİ!</div>
+<div class="abs center s" id="s1d" style="top:1335px"><span class="chip" style="font-size:46px;padding:18px 36px;background:#E5141F;color:#fff;box-shadow:0 0 80px rgba(229,20,31,.7)">FIRTINA GELİYOR!</span></div>
 
 <!-- Sahne 2: sarı kod + ikon -->
 <div class="abs center s" id="s2a" style="top:620px"><span class="chip" style="font-size:52px;padding:22px 44px">SARI KODLU UYARI</span></div>
@@ -66,8 +67,8 @@ body{font-family:'Montserrat',sans-serif;color:#fff;position:relative;-webkit-fo
 <div class="abs rk s" id="k3" style="top:910px">🌳 Ağaç ve direk devrilmesi</div>
 <div class="abs center s" id="s6a" style="top:1090px;font-weight:900;font-size:64px;line-height:1.15">Tedbirli olun,<br><span style="color:#FFC531">güvende kalın.</span></div>
 
-<div class="abs center s" id="src" style="top:1300px;font-weight:600;font-size:26px;opacity:.7">Kaynak: Meteoroloji Genel Müdürlüğü</div>
-<div class="abs foot s" id="foot" style="top:1380px"><div style="font-weight:900;font-size:34px;letter-spacing:2px;margin-bottom:16px">@kadirligundem</div><div class="loc"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z" fill="#C8101A"/></svg>KADİRLİ, OSMANİYE</div></div>
+<div class="abs center s" id="src" style="top:1465px;font-weight:600;font-size:26px;opacity:.7">Kaynak: Meteoroloji Genel Müdürlüğü</div>
+<div class="abs foot s" id="foot" style="top:1525px"><div style="font-weight:900;font-size:34px;letter-spacing:2px;margin-bottom:16px">@kadirligundem</div><div class="loc"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z" fill="#C8101A"/></svg>KADİRLİ, OSMANİYE</div></div>
 <div class="abs prog" id="prog"></div>
 
 <script>
@@ -94,14 +95,14 @@ function show(id,a,b,kind='up',dur=.5){const e=$(id);window.__T.push(t=>{let o=0
 window.__T=[];
 $('s2b').dataset.base='translate(-50%,-50%)';$('r1').dataset.base='translate(-50%,-50%)';$('r2').dataset.base='translate(-50%,-50%)';
 ['k1','k2','k3'].forEach(k=>$(k).dataset.base='translateX(-50%)');$('logo').dataset.base='translateX(-50%)';
-show('logo',.2,29.6,'fade',.8);
-show('s1a',.3,4.0,'pop',.5);show('s1b',.8,4.0,'slam');show('s1c',1.4,4.0,'up');
+show('logo',-0.3,29.6,'fade',.3);
+show('s1a',-0.25,4.0,'pop',.25);show('s1b',-0.3,4.0,'slam');show('s1c',0.6,4.0,'slam');show('s1d',1.4,4.0,'pop',.35);
 show('s2a',4.4,9.0,'pop',.5);show('s2b',4.8,9.0,'pop',.6);
-show('s3a',9.4,14.2,'slam');show('s3b',9.9,14.2,'slam');show('s3c',10.4,14.2,'slam');show('s3d',11.2,14.2,'up');
-show('s4h',14.6,19.4,'up');show('s4a',14.9,19.4,'left');show('s4b',15.4,19.4,'right');show('s4c',16.3,19.4,'up');
+show('s3a',9.45,14.2,'slam');show('s3b',10.05,14.2,'slam');show('s3c',10.8,14.2,'slam');show('s3d',11.8,14.2,'up');
+show('s4h',14.5,19.5,'up');show('s4a',15.6,19.5,'left');show('s4b',17.2,19.5,'right');show('s4c',18.2,19.5,'up');
 show('s5h',19.8,24.6,'up');show('s5a',20.0,24.6,'pop',.5);show('s5b',20.6,24.6,'up');show('s5c',21.4,24.6,'up');
-show('s6h',25.0,30,'up');show('k1',25.3,30,'pop',.45);show('k2',25.7,30,'pop',.45);show('k3',26.1,30,'pop',.45);show('s6a',27.0,30,'up');
-show('src',1.0,30,'fade',.8);show('foot',1.0,30,'fade',.8);
+show('s6h',24.9,30,'up');show('k2',25.2,30,'pop',.4);show('k3',26.4,30,'pop',.4);show('k1',27.0,30,'pop',.4);show('s6a',27.8,30,'up');
+show('src',-0.5,30,'fade',.5);show('foot',-0.5,30,'fade',.5);
 window.render=function(t){
  __T.forEach(f=>f(t));
  // çizgiler (fırtınada hızlanır)
@@ -117,12 +118,12 @@ window.render=function(t){
  // ikon sallanma
  if(t>4.8&&t<9.4){$('s2b').style.transform+=` rotate(${Math.sin(t*6)*3}deg)`}
  // sayaç
- const c=Math.round(70*eo((t-20.0)/1.6));$('cnt').textContent=c>=70?'50-70':c;
+ const c=Math.round(70*eo((t-20.6)/1.9));$('cnt').textContent=t>=22.6?'50-70':c;
  // sahne geçiş flaşları
  // ilerleme çubuğu
  $('prog').style.width=(t/30*100)+'%';
  // shake on DİKKAT
- document.body.style.transform=(t>0.8&&t<1.1)?`translate(${Math.sin(t*90)*10}px,0)`:'';
+ document.body.style.transform=((t>0.05&&t<0.35)||(t>0.6&&t<0.85))?`translate(${Math.sin(t*90)*10}px,0)`:'';
 };
 render(0);
 </script>
