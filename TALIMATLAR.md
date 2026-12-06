@@ -44,27 +44,27 @@ Bu dosya @kadirligundem Instagram hesabının günlük hikâyelerini hazırlayan
 - Seçim: son ~1 saatte yayınlanmış, Türkiye genelini ilgilendiren önemli son dakika haberleri (deprem, büyük kaza/afet, ekonomi kararları – asgari ücret, faiz, zam –, önemli siyasi/resmî açıklamalar, büyük spor sonuçları). Magazin, "ne zaman/hangi kanalda" tipi SEO yazıları, tahmin/iddia haberleri alınmaz.
 - Adet: yerelden en fazla 3 + ulusaldan en fazla 2 haber. Kadirli/Osmaniye haberleri her zaman önce gelir. Aynı olay birden çok sitede varsa tek hikâye.
 - Kartta kategori "SON DAKİKA", konum "TÜRKİYE". Başlık/özet yine kendi cümlelerinle; kaynak alttaki küçük "KAYNAK:" satırında.
-- Görsel/video kullanımı: kullanıcı ulusal sitelerin fotoğraf ve videolarının kullanılmasına karar verdi, telif sorumluluğunu üstlendi. Ancak görselin/videonun altında, açıklamasında, dosya adında ya da videonun içinde İHA, DHA, AA (Anadolu Ajansı) ibaresi/logosu varsa KULLANILMAZ (kullanıcı aksini söyleyene kadar).
+- Görsel/video kullanımı: kullanıcı ulusal sitelerin fotoğraf ve videolarının kullanılmasına karar verdi, telif sorumluluğunu üstlendi. FOTOĞRAFTA İHA, DHA, AA (Anadolu Ajansı) ibaresi/logosu varsa o fotoğraf KULLANILMAZ. VİDEODA ise kural 6 Aralık 2026'da değişti: ajans/kanal/başka sayfa logosu varsa video atılmaz, logo KIRPILARAK kullanılır (aşağıdaki "Video hikâyeler" bölümü). Görev isteminde geçen eski "ajans logolu videoyu kullanma" ve "altta KAYNAK: satırı" ifadelerinin yerine bu dosya geçerlidir.
 - Linkler de `durum/gonderilen_haberler.json`'a eklenir (yerel haberlerle aynı dosya).
 
-## Video hikâyeler (yerel ve ulusal)
+## Video hikâyeler (yerel ve ulusal) – KULLANICI ŞABLONU ZORUNLU (6 Aralık 2026)
+- **Tüm videolar (hikâye, Reels ve kullanıcının ayrıca istediği her video haber) tek düzende hazırlanır:** `--reels` düzeni. Kullanıcının gönderdiği şablon (`assets/reels_sablon_orijinal.png`, alttaki kırmızı geçiş + el yazısı "Kadirli Gündem / Kadirli'den Haberin Olsun!" logosu = `assets/reels_alt_sablon.png`) EN ALTA yerleşir, başlık logonun hemen üstünde ortalı beyaz yazı, ortada %20 opak Kadirli Gündem filigranı. Örnek: `videolar/2026-12-05/` altındaki Barış Özbay Reels'i (v7).
+- **Kaynak YAZILMAZ:** videoda "Kaynak: …" / "KAYNAK:" satırı, site adı veya kanal adı kesinlikle olmaz. `--kaynak` verilmez.
+- **Logolar kırpılır:** kaynak videoda kanal logosu (NTV, CNN Türk, TRT vb.), ajans logosu (DHA, AA, İHA) veya başka bir sayfanın/hesabın logosu ya da kullanıcı adı varsa video atılmaz; `--kirp "sol,ust,sag,alt"` (oran, 0–0.4) ile logonun olduğu kenar kesilir. Önce bir kare al, logonun yerini gör, kırpma oranını seç; sonra kontrol karesinde logonun TAMAMEN gittiğini doğrula. Logo ekranın ortasındaysa (kırpınca görüntü bozuluyorsa) videoyu kullanma, kartla devam et ve onay mesajında belirt.
 - Haber sayfasında video varsa ve indirilebiliyorsa video hikâye yapılır; yoksa normal fotoğraflı/fotoğrafsız kart.
-- **Video denemesi zorunlu (6 Aralık 2026, kullanıcı isteği):**
+- **Video denemesi zorunlu:**
   - Her taramanın başında `which yt-dlp || pip install --break-system-packages yt-dlp` çalıştır.
   - Seçilen HER haber için (yerel ve ulusal) videoyu gerçekten dene: sayfada `og:video`, `<video>`, `.mp4`, `.m3u8` ve gömülü oynatıcı ara, ardından `yt-dlp` ile haber linkini dene. Sadece fotoğrafa bakıp geçme.
   - Ulusal haberde aynı olay TRT Haber'de varsa önce TRT Haber sayfasını dene (video en kolay oradan iniyor). Seçilen sitede video yoksa veya inmiyorsa aynı olayı diğer ulusal sitelerde ara ve onları da dene.
-  - Maç özeti gibi yayın hakkı olan görüntüler ve kanal logolu videolar kullanılmaz.
-  - Onay mesajında her haber için "Video: hazırlandı / yok / indirilemedi (sebep) / ajans logolu" satırını yaz.
-- İndirme: `yt-dlp -f "best[ext=mp4]/best" -o girdi.mp4 "<haber linki>"` (yt-dlp yoksa `pip install --break-system-packages yt-dlp`). Sayfada doğrudan .mp4 varsa `curl`. m3u8 için `ffmpeg -i "<m3u8>" -c copy girdi.mp4`. TRT Haber çalışıyor; NTV m3u8 linkleri süreli olduğundan genelde indirilemiyor. İndirilemezse kartla devam et, uğraşma.
-- Hazırlama: `python3 video_hikaye.py girdi.mp4 hikayeler/YYYY-AA-GG/YYYY-AA-GG_video_N.mp4 --kaynak "<Site>" --baslik "<kısa başlık>" [--baslangic SN] [--sure SN]`
-  - 1080×1920, H.264/AAC MP4, en fazla 59 sn (Instagram hikâye sınırı 3–60 sn, <100 MB). Uzun videoda haberin özünü veren bölümü `--baslangic` ile seç.
-  - **Filigran zorunlu:** beyaz-kırmızı Kadirli Gündem logosu (`assets/Kadirli Gundem logo beyaz.png`, renkli/şehirli olan DEĞİL), küçük (genişliğin ~%46'sı), **%20 opaklık**, güvenli alanın ortasında (script otomatik ekler; kapatılmaz).
-  - **Instagram güvenli alanı:** üstten 290 px, alttan 470 px ve sağdan 160 px'e (Reels beğeni/yorum düğmeleri, kullanıcı adı, açıklama, yanıt kutusu) yazı/logo konmaz. Script buna göre yerleştirir; kontrol karesinde bunu da doğrula.
-  - Altta küçük "KAYNAK: <site>" ve @kadirligundem (script ekler).
-  - Videonun kendi gömülü alt yazısı varsa `--baslik` verme ve `--kaynak-y <px>` ile kaynak satırını o yazının üstüne al.
-  - Seçenekler: `--kaynak-konum sol` (küçük, sola yaslı kaynak), `--intro "<başlık>"` (başa 1,8 sn Kadirli Gündem açılış kartı; Reels için önerilir).
-  - **Reels (tüm Reels paylaşımlarında zorunlu, kullanıcı tercihi):** `python3 video_hikaye.py girdi.mp4 cikti.mp4 --reels --kaynak "<site>" --baslik "<kısa başlık>"` → kullanıcının şablonundan alt kırmızı geçiş, el yazısı "Kadirli Gündem / Kadirli'den Haberin Olsun!" logosu EN ALTTA ORTADA, başlık logonun hemen üstünde ortalı beyaz yazı, "Kaynak: …" SOL EN ALT köşede küçük, filigran tam ortada. Açılış kartı (`--intro`) KULLANILMAZ. Kişi haberlerinde kullanıcı fotoğraf verirse `--ek-foto <dosya>` → başlığın üstünde kırmızı halkalı yuvarlak fotoğraf (isim etiketi YOK; daireyi yüz+sakal/saç dolduracak şekilde sıkı kırp, keskinleştir) (tüm video boyunca); fotoğraftaki kanal/ajans logoları kırpılarak çıkarılır. Paylaşım: `create_video_post` (video_url + caption).
-  - Mümkünse kanal logosu/yazısı olmayan temiz video bul (ör. X/Twitter paylaşımları yt-dlp ile iniyor). `--ek-foto <dosya>` ile sağ alta çerçeveli küçük fotoğraf eklenebilir (fotoğrafı kullanıcı verir).
-  - Düzen otomatik: yatay video → ortada bant, başlık üstte; dikey/4:5/kare → başlık alt bantta, üst-alt kenarda koyu geçiş; 9:16a yakın dikey video ekranı tam doldurur.
+  - Maç özeti gibi yayın hakkı olan görüntüler kullanılmaz.
+  - Onay mesajında her haber için "Video: hazırlandı (kırpıldıysa hangi logo) / yok / indirilemedi (sebep)" satırını yaz.
+- İndirme: `yt-dlp -f "best[ext=mp4]/best" -o girdi.mp4 "<haber linki>"`. Sayfada doğrudan .mp4 varsa `curl`. m3u8 için `ffmpeg -i "<m3u8>" -c copy girdi.mp4`. TRT Haber çalışıyor; NTV m3u8 linkleri süreli olduğundan genelde indirilemiyor. İndirilemezse kartla devam et.
+- Hazırlama: `python3 video_hikaye.py girdi.mp4 hikayeler/YYYY-AA-GG/YYYY-AA-GG_video_N.mp4 --reels --baslik "<kısa başlık>" [--kirp "0,0.12,0,0"] [--baslangic SN] [--sure SN] [--ek-foto <dosya>]`
+  - 1080×1920, H.264/AAC MP4, en fazla 59 sn (Instagram 3–60 sn, <100 MB). Uzun videoda haberin özünü veren bölümü `--baslangic` ile seç.
+  - Filigran zorunlu ve kapatılmaz (script ekler, tam ortada, %20 opaklık).
+  - Açılış kartı (`--intro`) KULLANILMAZ.
+  - Kişi haberlerinde kullanıcı fotoğraf verirse `--ek-foto <dosya>` → başlığın üstünde kırmızı halkalı yuvarlak fotoğraf (isim etiketi YOK; daireyi yüz+saç/sakal dolduracak şekilde sıkı kırp); fotoğraftaki logolar da kırpılır.
+  - Videonun kendi gömülü alt yazısı başlıkla çakışıyorsa `--baslik` verme.
+  - Mümkünse logosuz temiz video bul (ör. X/Twitter paylaşımları yt-dlp ile iniyor).
 - Kontrol: `ffmpeg -ss 2 -i video.mp4 -frames:v 1 kare.jpg` ile birkaç kare al, Read ile bak (filigran, başlık, ajans logosu olmaması).
-- Paylaşım: commit hash'li raw link ile `create_story` → `params {"video_url": "<raw link>"}`. Bilgisayara da `Hikayeler\YYYY-AA-GG\` altına yazılır. Onaysız paylaşım yine YOK.
+- Paylaşım: commit hash'li raw link ile `create_story` → `params {"video_url": "<raw link>"}`. Reels için `create_video_post` (video_url + caption). Bilgisayara da `Hikayeler\YYYY-AA-GG\` altına yazılır. Onaysız paylaşım yine YOK.

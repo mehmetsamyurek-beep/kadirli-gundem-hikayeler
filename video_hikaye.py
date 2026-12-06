@@ -173,6 +173,9 @@ def overlay_png(kaynak, baslik, path, duzen="yatay", kaynak_y=None, kaynak_konum
             baslik_bandi(d, baslik, alt_kenar=ky - 28)
         else:
             baslik_bandi(d, baslik, ust_kenar=GUVENLI_UST)
+    if not kaynak:                  # kullanıcı tercihi (6 Ara 2026): videolarda kaynak yazısı yok
+        ov.save(path)
+        return
     fk = font(FONT_SEMI, 30)
     txt = f"KAYNAK: {kaynak.upper()}"
     tw = d.textlength(txt, font=fk)
@@ -257,7 +260,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("girdi")
     ap.add_argument("cikti")
-    ap.add_argument("--kaynak", required=True)
+    ap.add_argument("--kaynak", default="", help="Boş bırakılır: videolarda kaynak yazısı YOK (kullanıcı tercihi)")
     ap.add_argument("--baslik", default="")
     ap.add_argument("--baslangic", type=float, default=0)
     ap.add_argument("--sure", type=float, default=59)
@@ -269,6 +272,8 @@ def main():
     ap.add_argument("--intro-sure", type=float, default=1.8)
     ap.add_argument("--reels", action="store_true", help="Kadirli Gündem Reels alt şablonunu kullan (tüm Reels'lerde)")
     ap.add_argument("--ek-foto", default=None, help="Fotoğraf (Reels'te başlığın üstünde yuvarlak, diğerlerinde sağ altta)")
+    ap.add_argument("--kirp", default="", help="Kanal/ajans/sayfa logosunu atmak için kaynak videodan kırpma: "
+                    "'sol,ust,sag,alt' oranları (0-0.4), ör. '0,0.12,0,0' üstten %%12 keser")
     ap.add_argument("--ek-etiket", default="", help="Yuvarlak fotoğrafın altındaki isim etiketi")
     a = ap.parse_args()
     sure = max(3.5, min(a.sure, 59 - (a.intro_sure if a.intro else 0)))
@@ -278,6 +283,12 @@ def main():
 
     with tempfile.TemporaryDirectory() as td:
         vw, vh = boyut(a.girdi)
+        kirp = ""
+        if a.kirp:
+            ks, ku, kg, ka = [float(x) for x in a.kirp.split(",")]
+            cw, ch = int(vw * (1 - ks - kg)) // 2 * 2, int(vh * (1 - ku - ka)) // 2 * 2
+            kirp = f"crop={cw}:{ch}:{int(vw * ks)}:{int(vh * ku)},"
+            vw, vh = cw, ch
         oran = vw / vh
         # oran <= 0.62 : 9:16'ya yakın dikey → ekranı tam doldurur (kenarlardan çok az kırpılır)
         # oran <= 1.0  : 4:5, 3:4, kare → tam gösterilir, boşluk bulanık arka plan; dikey düzen
@@ -286,12 +297,13 @@ def main():
         ovp = str(Path(td) / "ov.png")
         overlay_png(a.kaynak, a.baslik, ovp, duzen, a.kaynak_y, a.kaynak_konum, a.reels, a.ek_foto, a.ek_etiket)
         if oran <= 0.62:
-            fc = (f"[0:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},setsar=1[v1];"
+            fc = (f"[0:v]{kirp}scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},setsar=1[v1];"
                   f"[v1][1:v]overlay=0:0,format=yuv420p,fps=30[v]")
         else:
             fc = (
-                f"[0:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},boxblur=30:3,eq=brightness=-0.12[bg];"
-                f"[0:v]scale={W}:{H}:force_original_aspect_ratio=decrease[fg];"
+                f"[0:v]{kirp}split[k1][k2];"
+                f"[k1]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},boxblur=30:3,eq=brightness=-0.12[bg];"
+                f"[k2]scale={W}:{H}:force_original_aspect_ratio=decrease[fg];"
                 f"[bg][fg]overlay=(W-w)/2:(H-h)/2,setsar=1[v1];"
                 f"[v1][1:v]overlay=0:0,format=yuv420p,fps=30[v]"
             )
