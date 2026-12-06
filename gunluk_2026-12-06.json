@@ -1,0 +1,49 @@
+{
+  "slug": "2026-12-06",
+  "date_long": "6 ARALIK 2026 · PAZAR",
+  "style": {
+    "weather_top": "#34506e",
+    "weather_glow": "rgba(90,176,255,.32)",
+    "fx_glow": "rgba(46,170,160,.30)"
+  },
+  "weather": {
+    "hi": 14,
+    "lo": 8,
+    "rain": 98,
+    "wind": 16,
+    "icon": "rain",
+    "cond": "Yağmurlu",
+    "cond_note": "Gün boyu yağış bekleniyor, şemsiyenizi unutmayın",
+    "next": [
+      {"day": "PAZARTESİ", "icon": "rain", "hi": 11, "lo": 4},
+      {"day": "SALI", "icon": "partly", "hi": 9, "lo": 1},
+      {"day": "ÇARŞAMBA", "icon": "clear", "hi": 9, "lo": -1}
+    ]
+  },
+  "pharmacy": {
+    "from": "Pazar akşam",
+    "to": "Pazartesi sabah",
+    "list": [
+      {
+        "name": "Deva Eczanesi",
+        "address": "7 Mart Mahallesi, Andırın Caddesi, 451Sk No15 3 Nolu Sağlık Ocağı Karşısı Tel 0 328 718 42 59 Kadirli / Osmaniye",
+        "phone": "0 (328) 718-42-59"
+      },
+      {
+        "name": "Merve Eczanesi",
+        "address": "Cemalpaşa Mahallesi, Adliyenin 1 Km Yukarısı 15 Temmuz Şehitler Aile Sağlığı Merkezi Karşısı Tel 0328 718 66 77 Kadirli / Osmaniye",
+        "phone": "0 (328) 718-66-77"
+      }
+    ]
+  },
+  "fx": {
+    "time": "SABAH VERİLERİ",
+    "items": [
+      {"sym": "$", "name": "Dolar", "sub": "USD / TL", "val": "50,99", "gold": false},
+      {"sym": "€", "name": "Euro", "sub": "EUR / TL", "val": "55,27", "gold": false},
+      {"sym": "£", "name": "Sterlin", "sub": "GBP / TL", "val": "66,29", "gold": false},
+      {"sym": "Au", "name": "Gram Altın", "sub": "24 AYAR", "val": "6.208", "gold": true},
+      {"sym": "¼", "name": "Çeyrek Altın", "sub": "SERBEST PİYASA", "val": "10.437", "gold": true}
+    ]
+  }
+}
