@@ -1,0 +1,18 @@
+{
+  "slug": "2026-12-06",
+  "date_long": "6 ARALIK 2026 · PAZAR",
+  "uyari": {
+    "seviye": "sari",
+    "ikon": "wind",
+    "hadise": "KUVVETLİ RÜZGÂR<br>VE FIRTINA",
+    "alt": "METEOROLOJİ'DEN KADİRLİ'YE UYARI",
+    "bilgiler": [
+      ["Başlangıç", "7 Aralık Pazartesi 06.00"],
+      ["Bitiş", "8 Aralık Salı 23.00"],
+      ["Rüzgâr", "Kuzeyden, 50-70 km/sa"],
+      ["Kapsam", "Kadirli ve Sumbas"]
+    ],
+    "riskler": ["Ulaşımda aksama", "Çatı uçması", "Ağaç ve direk devrilmesi"],
+    "not": "Kaynak: Meteoroloji Genel Müdürlüğü. Dikkatli ve tedbirli olun; çatı, tabela ve ağaç altlarından uzak durun."
+  }
+}

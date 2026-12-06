@@ -26,6 +26,16 @@ Bu dosya @kadirligundem Instagram hesabının günlük hikâyelerini hazırlayan
 ## Hava durumu
 - Kadirli (37.3697, 36.0961). Kaynak: `mcp__widgets__weather_fetch` aracı (yoksa güvenilir bir hava sitesi). Bugünün en yüksek/en düşük, yağış ihtimali, rüzgâr ve sonraki 3 gün. Sayılar yuvarlanır.
 
+## Meteorolojik uyarı (sarı / turuncu / kırmızı) – 6 Aralık 2026'da eklendi
+- Kullanıcı isteği: Kadirli için MGM uyarısı varsa **uyarı hikâyesi** yapılır. Bu kontrol **her görevde** yapılır: sabah günlük hikâye görevinde VE her saatlik haber taramasında.
+- Kaynak YALNIZCA Meteoroloji Genel Müdürlüğü. Yöntem: yerleşik tarayıcıda `https://www.mgm.gov.tr/` aç, `javascript_tool` ile
+  `await fetch('https://servis.mgm.gov.tr/web/meteoalarm/today').then(r=>r.json())` ve `.../tomorrow` oku (buluttan curl çalışmıyor).
+  Kayıtlarda `towns.yellow / towns.orange / towns.red` listesinde **98007 (Kadirli)** geçen uyarıları al (98004 = Sumbas; diğer Osmaniye ilçeleri 980xx). Seviye = Kadirli'nin bulunduğu renk. `begin`/`end` UTC'dir → +3 saat ekleyip Türkiye saatiyle yaz. Hadise türü `weather.<renk>` (wind, rain, snow, thunderstorm, fog, cold, hot …). Ayrıntı/metin için mgm.gov.tr ana sayfasındaki ilgili "UYARI" bülteni (uyari-goster.aspx?sN=…) okunabilir.
+- `durum/gonderilen_uyarilar.json` içindeki `alertNo` daha önce hikâye yapıldıysa tekrar yapılmaz (uyarı güncellenip seviye yükselirse yeni hikâye yapılır).
+- Kart: `{"slug":"YYYY-AA-GG","tag":"_<alertNo>" (gerekirse),"date_long":"…","uyari":{"seviye":"sari|turuncu|kirmizi","ikon":"wind|rain|snow|storm|fog|cold","hadise":"KUVVETLİ RÜZGÂR<br>VE FIRTINA","alt":"METEOROLOJİ'DEN KADİRLİ'YE UYARI","bilgiler":[["Başlangıç","…"],["Bitiş","…"],["Rüzgâr/Yağış","değer"],["Kapsam","Kadirli …"]],"riskler":[…],"not":"Kaynak: Meteoroloji Genel Müdürlüğü. …"}}` → `python3 render.py <dosya>` → `out/<slug>_uyari<tag>.jpg`. Örnek: `uyari_2026-12-06.json`.
+- Diğer hikâyelerle aynı akış: Read ile kontrol, `hikayeler/YYYY-AA-GG/` commit+push, masaüstüne yaz, kullanıcıya gönder, **onay olmadan paylaşma**. Paylaşılınca alertNo'yu `durum/gonderilen_uyarilar.json`'a ekle ve push et.
+- Kadirli için uyarı yoksa hiçbir şey yazma/bildirme. Sabah görevinde hava kartının `cond_note` satırında da kısaca uyarıdan söz edilebilir.
+
 ## Döviz & altın
 - Dolar, Euro, Sterlin, Gram altın, Çeyrek altın – serbest piyasa **satış**. Aynı günün sabah verisi; en az iki kaynağın birbirini tuttuğunu kontrol et. Kartta saat notu ("SABAH VERİLERİ").
 

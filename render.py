@@ -279,7 +279,51 @@ body{{background:#0b0b10;color:#fff}}
 <div class="foot"><b>@kadirligundem</b><div class="loc"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z" fill="#C8101A"/></svg>KADİRLİ, OSMANİYE</div></div>
 </body></html>"""
 
-ALL_PAGES = {"deprem": deprem_html, "hava": weather_html, "eczane": pharmacy_html, "doviz": fx_html, "haber": haber_html}
+UYARI_RENK = {"sari": ("#FFC531", "#1a1300", "SARI KODLU UYARI"),
+              "turuncu": ("#FF8A1F", "#1a0a00", "TURUNCU KODLU UYARI"),
+              "kirmizi": ("#E5141F", "#ffffff", "KIRMIZI KODLU UYARI")}
+UYARI_IKON = {
+ "wind": '<svg viewBox="0 0 120 120" width="230" height="230"><g fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"><path d="M10 46h62a14 14 0 1 0-14-14"/><path d="M10 66h86a14 14 0 1 1-14 14"/><path d="M10 86h44"/></g></svg>',
+ "rain": '<svg viewBox="0 0 120 120" width="230" height="230"><path d="M30 78h52a20 20 0 0 0 0-40 28 28 0 0 0-53-6A22 22 0 0 0 30 78z" fill="#fff"/><g stroke="#5AB0FF" stroke-width="7" stroke-linecap="round"><path d="M42 90l-6 14"/><path d="M62 90l-6 14"/><path d="M82 90l-6 14"/></g></svg>',
+ "snow": '<svg viewBox="0 0 120 120" width="230" height="230"><path d="M30 74h52a20 20 0 0 0 0-40 28 28 0 0 0-53-6A22 22 0 0 0 30 74z" fill="#fff"/><g fill="#BFE3FF"><circle cx="40" cy="94" r="6"/><circle cx="60" cy="104" r="6"/><circle cx="80" cy="94" r="6"/></g></svg>',
+ "storm": '<svg viewBox="0 0 120 120" width="230" height="230"><path d="M30 74h52a20 20 0 0 0 0-40 28 28 0 0 0-53-6A22 22 0 0 0 30 74z" fill="#fff"/><path d="M64 70 L50 92 H62 L54 112 L76 86 H64 L72 70 Z" fill="#FFC531"/></svg>',
+ "fog": '<svg viewBox="0 0 120 120" width="230" height="230"><g stroke="#fff" stroke-width="9" stroke-linecap="round"><path d="M16 40h88"/><path d="M26 60h68"/><path d="M16 80h88"/></g></svg>',
+ "cold": '<svg viewBox="0 0 120 120" width="230" height="230"><g stroke="#fff" stroke-width="8" stroke-linecap="round"><path d="M60 12v96"/><path d="M18 36l84 48"/><path d="M18 84l84-48"/></g></svg>'}
+
+def uyari_html(d):
+    u = d["uyari"]
+    acc, ink, lbl = UYARI_RENK[u.get("seviye", "sari")]
+    rows = "".join(f'<div class="kv"><span>{k}</span><b>{v}</b></div>' for k, v in u["bilgiler"])
+    risks = "".join(f'<div class="rk">{r}</div>' for r in u.get("riskler", []))
+    return f"""<html><head><style>{COMMON_CSS}
+body{{background:#001630;color:#fff}}
+.bg{{position:absolute;inset:0;background:radial-gradient(75% 40% at 50% 30%,{acc}55,transparent 70%),linear-gradient(180deg,#0a2547,#001630 55%,#000d1f)}}
+.bar{{position:absolute;left:0;right:0;height:16px;background:repeating-linear-gradient(45deg,{acc} 0 34px,#001630 34px 68px)}}
+.b1{{top:0}} .b2{{bottom:0}}
+.sd{{position:absolute;top:330px;left:50%;transform:translateX(-50%);white-space:nowrap;background:{acc};color:{ink};padding:16px 38px;border-radius:16px;font-weight:900;font-size:36px;letter-spacing:6px;box-shadow:0 0 70px {acc}99}}
+.ikw{{position:absolute;top:440px;left:50%;transform:translateX(-50%);width:300px;height:300px;border-radius:50%;background:rgba(255,255,255,.06);border:3px solid {acc}aa;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 22px rgba(255,255,255,.03)}}
+.hd{{position:absolute;top:790px;left:60px;right:60px;text-align:center;font-weight:900;font-size:78px;line-height:1.04;letter-spacing:-1px}}
+.hd small{{display:block;font-size:34px;font-weight:700;color:{acc};letter-spacing:3px;margin-top:20px}}
+.box{{position:absolute;top:1060px;left:60px;right:60px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:30px;padding:10px 40px}}
+.kv{{display:flex;justify-content:space-between;gap:30px;padding:20px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:31px}}
+.kv:last-child{{border:0}} .kv span{{opacity:.7;font-weight:600;white-space:nowrap}} .kv b{{font-weight:800;text-align:right}}
+.risks{{position:absolute;top:{u.get('risk_top',1480)}px;left:60px;right:60px;display:flex;flex-wrap:wrap;gap:14px;justify-content:center}}
+.rk{{background:{acc}22;border:2px solid {acc}88;color:#fff;border-radius:40px;padding:12px 26px;font-weight:700;font-size:26px}}
+.note{{position:absolute;top:{u.get('note_top',1620)}px;left:90px;right:90px;text-align:center;font-size:25px;font-weight:600;opacity:.75;line-height:1.4}}
+.foot{{color:#fff;bottom:60px}}
+</style></head><body>
+<div class="bg"></div><div class="bar b1"></div><div class="bar b2"></div><div class="grain"></div>
+<img class="logo" src="{LOGO}" style="width:460px;top:90px">
+<div class="sd">⚠ {lbl}</div>
+<div class="ikw">{UYARI_IKON.get(u.get('ikon','wind'),'')}</div>
+<div class="hd">{u['hadise']}<small>{u['alt']}</small></div>
+<div class="box">{rows}</div>
+<div class="risks">{risks}</div>
+<div class="note">{u['not']}</div>
+<div class="foot"><b>@kadirligundem</b><div class="loc"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z" fill="#C8101A"/></svg>KADİRLİ, OSMANİYE</div></div>
+</body></html>"""
+
+ALL_PAGES = {"uyari": uyari_html, "deprem": deprem_html,"hava": weather_html, "eczane": pharmacy_html, "doviz": fx_html, "haber": haber_html}
 
 def main():
     global DATA
