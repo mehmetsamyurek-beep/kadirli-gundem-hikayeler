@@ -49,6 +49,12 @@ Bu dosya @kadirligundem Instagram hesabının günlük hikâyelerini hazırlayan
 
 ## Video hikâyeler (yerel ve ulusal)
 - Haber sayfasında video varsa ve indirilebiliyorsa video hikâye yapılır; yoksa normal fotoğraflı/fotoğrafsız kart.
+- **Video denemesi zorunlu (6 Aralık 2026, kullanıcı isteği):**
+  - Her taramanın başında `which yt-dlp || pip install --break-system-packages yt-dlp` çalıştır.
+  - Seçilen HER haber için (yerel ve ulusal) videoyu gerçekten dene: sayfada `og:video`, `<video>`, `.mp4`, `.m3u8` ve gömülü oynatıcı ara, ardından `yt-dlp` ile haber linkini dene. Sadece fotoğrafa bakıp geçme.
+  - Ulusal haberde aynı olay TRT Haber'de varsa önce TRT Haber sayfasını dene (video en kolay oradan iniyor). Seçilen sitede video yoksa veya inmiyorsa aynı olayı diğer ulusal sitelerde ara ve onları da dene.
+  - Maç özeti gibi yayın hakkı olan görüntüler ve kanal logolu videolar kullanılmaz.
+  - Onay mesajında her haber için "Video: hazırlandı / yok / indirilemedi (sebep) / ajans logolu" satırını yaz.
 - İndirme: `yt-dlp -f "best[ext=mp4]/best" -o girdi.mp4 "<haber linki>"` (yt-dlp yoksa `pip install --break-system-packages yt-dlp`). Sayfada doğrudan .mp4 varsa `curl`. m3u8 için `ffmpeg -i "<m3u8>" -c copy girdi.mp4`. TRT Haber çalışıyor; NTV m3u8 linkleri süreli olduğundan genelde indirilemiyor. İndirilemezse kartla devam et, uğraşma.
 - Hazırlama: `python3 video_hikaye.py girdi.mp4 hikayeler/YYYY-AA-GG/YYYY-AA-GG_video_N.mp4 --kaynak "<Site>" --baslik "<kısa başlık>" [--baslangic SN] [--sure SN]`
   - 1080×1920, H.264/AAC MP4, en fazla 59 sn (Instagram hikâye sınırı 3–60 sn, <100 MB). Uzun videoda haberin özünü veren bölümü `--baslangic` ile seç.
