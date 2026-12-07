@@ -4,13 +4,13 @@
  "begenilen_paylasimlar": [
   {
    "kod": "DgnuPABsr6z",
-   "kontrol": "2026-12-07T10:15+03:00",
+   "kontrol": "2026-12-07T11:15+03:00",
    "begeni": 0
   },
   {
    "kod": "Dgovh7lKm-c",
-   "kontrol": "2026-12-07T10:15+03:00",
-   "begeni": 1
+   "kontrol": "2026-12-07T11:15+03:00",
+   "begeni": 2
   }
  ],
  "oturum_uyarisi": null
