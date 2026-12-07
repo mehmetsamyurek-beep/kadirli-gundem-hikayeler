@@ -4,12 +4,12 @@
  "begenilen_paylasimlar": [
   {
    "kod": "DgnuPABsr6z",
-   "kontrol": "2026-12-07T16:20+03:00",
+   "kontrol": "2026-12-07T17:20+03:00",
    "begeni": 0
   },
   {
    "kod": "Dgovh7lKm-c",
-   "kontrol": "2026-12-07T16:20+03:00",
+   "kontrol": "2026-12-07T17:20+03:00",
    "begeni": 3
   },
   {
@@ -17,6 +17,17 @@
    "kontrol": "2026-12-07T16:20+03:00",
    "begeni": 0,
    "not": "reklam - atlandi"
+  },
+  {
+   "kod": "DgpjRBTjD_W",
+   "kontrol": "2026-12-07T17:20+03:00",
+   "begeni": 0
+  },
+  {
+   "kod": "DgpX8_uMZja",
+   "kontrol": "2026-12-07T17:20+03:00",
+   "begeni": 0,
+   "not": "isletme ortak paylasim (ucan.muhasebeci) - atlandi"
   }
  ],
  "oturum_uyarisi": null
