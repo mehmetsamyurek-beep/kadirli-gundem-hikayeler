@@ -1,1 +1,12 @@
-{"yanitlanan_mesajlar": [], "bildirilen": [], "begenilen_paylasimlar": [], "oturum_uyarisi": null}
+{
+ "yanitlanan_mesajlar": [],
+ "bildirilen": [],
+ "begenilen_paylasimlar": [
+  {
+   "kod": "DgnuPABsr6z",
+   "kontrol": "2026-12-07T06:15+03:00",
+   "begeni": 0
+  }
+ ],
+ "oturum_uyarisi": null
+}
