@@ -1,0 +1,40 @@
+{
+  "slug": "2026-12-07",
+  "date_long": "7 ARALIK 2026 · PAZARTESİ",
+  "style": {
+    "weather_top": "#3d5a80",
+    "weather_glow": "rgba(120,210,235,.30)",
+    "fx_glow": "rgba(150,110,230,.30)"
+  },
+  "weather": {
+    "hi": 11,
+    "lo": 4,
+    "rain": 100,
+    "wind": 17,
+    "icon": "rain",
+    "cond": "Yağmurlu ve rüzgârlı",
+    "cond_note": "Meteoroloji'nin sarı kodlu rüzgâr uyarısı sürüyor",
+    "next": [
+      {"day": "SALI", "icon": "clear", "hi": 8, "lo": 1},
+      {"day": "ÇARŞAMBA", "icon": "cloudy", "hi": 9, "lo": 0},
+      {"day": "PERŞEMBE", "icon": "cloudy", "hi": 13, "lo": 1}
+    ]
+  },
+  "pharmacy": {
+    "name": "Şifa Eczanesi",
+    "address": "İlçe Tarım Civarı<br>1 Nolu Sağlık Ocağı Karşısı<br>Kadirli / Osmanıye",
+    "phone": "0 (328) 718-34-21",
+    "from": "Pazartesi akşam",
+    "to": "Salı sabah"
+  },
+  "fx": {
+    "time": "SABAH VERİLERİ",
+    "items": [
+      {"sym": "$", "name": "Dolar", "sub": "USD / TL", "val": "51,03", "gold": false},
+      {"sym": "€", "name": "Euro", "sub": "EUR / TL", "val": "55,32", "gold": false},
+      {"sym": "£", "name": "Sterlin", "sub": "GBP / TL", "val": "66,39", "gold": false},
+      {"sym": "Au", "name": "Gram Altın", "sub": "24 AYAR", "val": "6.183", "gold": true},
+      {"sym": "¼", "name": "Çeyrek Altın", "sub": "SERBEST PİYASA", "val": "10.295", "gold": true}
+    ]
+  }
+}
