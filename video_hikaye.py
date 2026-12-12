@@ -5,7 +5,8 @@ Kullanım:
   python3 video_hikaye.py <girdi_video> <cikti.mp4> --kaynak "NTV" [--baslik "Kısa başlık"] [--baslangic 0] [--sure 59]
 
 Yaptıkları:
-- 1080x1920 (9:16) dikey çerçeve; yatay video bulanık arka plan üzerine ortalanır.
+- 1080x1920 (9:16) dikey çerçeve; video HER ZAMAN ekranı tam dolduracak şekilde Reels formatında kırpılır
+  (yatay/kare video da; bulanık arka plan YOK – kullanıcı kuralı 12 Aralık 2026). Kırpma yeri --odak ile seçilir.
 - Ortaya beyaz-kırmızı Kadirli Gündem logosu (assets/...logo beyaz.png) FİLİGRAN olarak, %20 opaklıkla, genişliğin ~%46'sı.
 - Tüm yazılar Instagram güvenli alanında (GUVENLI_* sabitleri): beğeni/kullanıcı adı/açıklama alanlarına taşmaz.
 - Altta küçük "KAYNAK: <site>" satırı ve @kadirligundem.
@@ -263,6 +264,7 @@ def main():
     ap.add_argument("--kaynak", default="", help="Boş bırakılır: videolarda kaynak yazısı YOK (kullanıcı tercihi)")
     ap.add_argument("--baslik", default="")
     ap.add_argument("--baslangic", type=float, default=0)
+    ap.add_argument("--odak", type=float, default=0.5, help="Yatay videoda dikey kırpmanın yatay konumu: 0=sol, 0.5=orta, 1=sağ")
     ap.add_argument("--sure", type=float, default=59)
     ap.add_argument("--kaynak-y", type=int, default=None,
                     help="Kaynak satırının y konumu (px). Videonun kendi alt yazısı varsa onun üstüne almak için.")
@@ -290,23 +292,15 @@ def main():
             kirp = f"crop={cw}:{ch}:{int(vw * ks)}:{int(vh * ku)},"
             vw, vh = cw, ch
         oran = vw / vh
-        # oran <= 0.62 : 9:16'ya yakın dikey → ekranı tam doldurur (kenarlardan çok az kırpılır)
-        # oran <= 1.0  : 4:5, 3:4, kare → tam gösterilir, boşluk bulanık arka plan; dikey düzen
-        # oran  > 1.0  : yatay → ortada bant; yatay düzen (başlık üstte)
-        duzen = "dikey" if oran <= 1.0 else "yatay"
+        # KURAL (12 Aralık 2026): video asla yatay/bantlı gösterilmez. Her oranda 9:16'ya
+        # tam dolduracak şekilde kırpılır; yatay kırpmanın yeri --odak (0=sol, 0.5=orta, 1=sağ).
+        duzen = "dikey"
         ovp = str(Path(td) / "ov.png")
         overlay_png(a.kaynak, a.baslik, ovp, duzen, a.kaynak_y, a.kaynak_konum, a.reels, a.ek_foto, a.ek_etiket)
-        if oran <= 0.62:
-            fc = (f"[0:v]{kirp}scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},setsar=1[v1];"
-                  f"[v1][1:v]overlay=0:0,format=yuv420p,fps=30[v]")
-        else:
-            fc = (
-                f"[0:v]{kirp}split[k1][k2];"
-                f"[k1]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},boxblur=30:3,eq=brightness=-0.12[bg];"
-                f"[k2]scale={W}:{H}:force_original_aspect_ratio=decrease[fg];"
-                f"[bg][fg]overlay=(W-w)/2:(H-h)/2,setsar=1[v1];"
-                f"[v1][1:v]overlay=0:0,format=yuv420p,fps=30[v]"
-            )
+        od = min(max(a.odak, 0.0), 1.0)
+        fc = (f"[0:v]{kirp}scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,"
+              f"crop={W}:{H}:(iw-{W})*{od}:(ih-{H})/2,setsar=1[v1];"
+              f"[v1][1:v]overlay=0:0,format=yuv420p,fps=30[v]")
         print(f"Kaynak video {vw}x{vh} (oran {oran:.2f}) → {duzen} düzen")
         cmd = ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
                "-ss", str(a.baslangic), "-t", str(sure), "-i", a.girdi, "-i", ovp,
