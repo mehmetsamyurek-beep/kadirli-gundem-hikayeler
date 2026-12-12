@@ -1915,5 +1915,45 @@
     "baslik": "Osmaniye’de 8 okuldan 45 sporcu mindere çıktı",
     "yayin": "2026-12-10T09:22+03:00",
     "islendi": "2026-12-10T09:49+03:00"
+  },
+  {
+    "link": "https://www.medyagazete.com/haber/vali-serdengecti-kadirlinin-kamu-yatirimlarini-acikladi",
+    "baslik": "Kadirli’nin 2026 yatırım listesi açıklandı",
+    "yayin": "2026-12-12T14:50+03:00",
+    "islendi": "2026-12-12T15:30+03:00"
+  },
+  {
+    "link": "https://www.hasretgazetesi.com.tr/osmaniye-il-ozel-idaresinden-5-ilcede-kar-ve-buzlanma-mesaisi",
+    "baslik": "Kadirli dahil 5 ilçede karla mücadele sürüyor",
+    "yayin": "2026-12-12T14:58+03:00",
+    "islendi": "2026-12-12T15:30+03:00",
+    "diger_linkler": [
+      "https://www.medyagazete.com/haber/kadirlide-kar-esareti-surucu-son-anda-kurtarildi"
+    ]
+  },
+  {
+    "link": "https://www.hasretgazetesi.com.tr/osmaniye-il-emniyet-mudurlugunde-gorevli-polis-memuru-vefat-etti",
+    "baslik": "Osmaniye Emniyeti’nin acı kaybı",
+    "yayin": "2026-12-12T13:59+03:00",
+    "islendi": "2026-12-12T15:30+03:00",
+    "diger_linkler": [
+      "https://www.medyagazete.com/haber/osmaniye-emniyetinde-gorevli-polis-memurundan-aci-haber"
+    ]
+  },
+  {
+    "link": "https://www.hurriyet.com.tr/gundem/sultangazide-kamyon-yayalara-carpti-3-kisi-hayatini-kaybetti-43411659",
+    "baslik": "İstanbul’da kamyon yayalara çarptı: 3 ölü (ulusal)",
+    "yayin": "2026-12-12T15:16+03:00",
+    "islendi": "2026-12-12T15:30+03:00"
+  },
+  {
+    "link": "https://www.hurriyet.com.tr/gundem/haydarpasa-gari-13-yil-sonra-yeniden-tren-sesiyle-bulustu-43411575",
+    "baslik": "Haydarpaşa Garı’nda 13 yıl sonra tren sesi (ulusal)",
+    "yayin": "2026-12-12T14:22+03:00",
+    "islendi": "2026-12-12T15:30+03:00",
+    "diger_linkler": [
+      "https://www.cnnturk.com/turkiye/haydarpasa-gari-13-yil-sonra-yeniden-tren-sesiyle-bulustu-3506041",
+      "https://www.ntv.com.tr/turkiye/galeri-haydarpasa-garinda-13-yil-sonra-ilk-tren-sesi-1755179"
+    ]
   }
 ]
