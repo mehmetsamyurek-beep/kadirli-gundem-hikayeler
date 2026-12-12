@@ -506,8 +506,11 @@ def main():
     ap.add_argument("--intro-kategori", default="GÜNDEM")
     ap.add_argument("--intro-sure", type=float, default=1.8)
     ap.add_argument("--reels", action="store_true", help="Reels/hikâye şablonu (varsayılan: kurumsal)")
-    ap.add_argument("--sablon", choices=["kurumsal", "klasik"], default="kurumsal",
-                    help="kurumsal: 12 Ara 2026 kurumsal alt bant (VARSAYILAN); klasik: eski kırmızı geçişli şablon")
+    ap.add_argument("--sablon", choices=["panel", "kurumsal", "klasik"], default="panel",
+                    help="panel: VARSAYILAN (12 Ara 2026) – video üstte, altta kristal desenli kırmızı haber paneli; "
+                         "kurumsal / klasik: eski şablonlar, yalnızca kullanıcı isterse")
+    ap.add_argument("--ozet", default="", help="panel şablonunda başlığın altındaki 2–3 cümlelik kısa özet")
+    ap.add_argument("--desen", default="kristal", help="panel deseni (kullanıcı seçimi: kristal)")
     ap.add_argument("--kategori", default="SON DAKİKA")
     ap.add_argument("--tarih", default="", help="Boşsa bugünün tarihi, ör. 12 ARALIK 2026")
     ap.add_argument("--ek-foto", default=None, help="Fotoğraf (Reels'te başlığın üstünde yuvarlak, diğerlerinde sağ altta)")
@@ -533,13 +536,29 @@ def main():
         # tam dolduracak şekilde kırpılır; yatay kırpmanın yeri --odak (0=sol, 0.5=orta, 1=sağ).
         duzen = "dikey"
         ovp = str(Path(td) / "ov.png")
-        if a.sablon == "kurumsal":
+        if a.sablon == "panel":
+            import panel_sablon as _ps
+            _ps.panel_png(a.baslik, a.ozet, a.kategori, ovp, a.desen)
+            ov = Image.open(ovp).convert("RGBA")
+            fl = Image.open(LOGO).convert("RGBA")          # filigran: video alanının ortasında %20
+            fw = int(W * 0.46)
+            fl = fl.resize((fw, int(fl.height * fw / fl.width)), Image.LANCZOS)
+            fl.putalpha(fl.getchannel("A").point(lambda v: int(v * FILIGRAN_OPAKLIK)))
+            alt = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+            alt.alpha_composite(fl, (W // 2 - fw // 2, _ps.PANEL_Y // 2 + 60 - fl.height // 2))
+            alt.alpha_composite(ov)
+            alt.save(ovp)
+        elif a.sablon == "kurumsal":
             kurumsal_overlay(a.baslik, ovp, a.kategori, a.tarih, a.ek_foto)
         else:
             overlay_png(a.kaynak, a.baslik, ovp, duzen, a.kaynak_y, a.kaynak_konum, a.reels, a.ek_foto, a.ek_etiket)
         od = min(max(a.odak, 0.0), 1.0)
-        fc = (f"[0:v]{kirp}scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,"
-              f"crop={W}:{H}:(iw-{W})*{od}:(ih-{H})/2,setsar=1[v1];"
+        VH = H
+        if a.sablon == "panel":
+            import panel_sablon as _ps
+            VH = _ps.PANEL_Y + 20 if (_ps.PANEL_Y + 20) % 2 == 0 else _ps.PANEL_Y + 21
+        fc = (f"[0:v]{kirp}scale={W}:{VH}:force_original_aspect_ratio=increase:flags=lanczos,"
+              f"crop={W}:{VH}:(iw-{W})*{od}:(ih-{VH})/2,pad={W}:{H}:0:0:black,setsar=1[v1];"
               f"[v1][1:v]overlay=0:0,format=yuv420p,fps=30[v]")
         print(f"Kaynak video {vw}x{vh} (oran {oran:.2f}) → {duzen} düzen")
         cmd = ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
