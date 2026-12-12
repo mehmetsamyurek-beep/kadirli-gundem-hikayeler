@@ -107,6 +107,84 @@ def yuvarlak_foto(ov, foto, cx, cy, cap, etiket=""):
         hd.text((cx, ey + 28), etiket, font=fe, fill="white", anchor="mm")
 
 
+AYLAR = ["OCAK", "ŞUBAT", "MART", "NİSAN", "MAYIS", "HAZİRAN", "TEMMUZ", "AĞUSTOS", "EYLÜL", "EKİM", "KASIM", "ARALIK"]
+LACIVERT = (8, 24, 52)
+KIRMIZI = (200, 16, 26)
+
+
+def kurumsal_overlay(baslik, path, kategori="SON DAKİKA", tarih="", ek_foto=None):
+    """Kurumsal haber şablonu (12 Aralık 2026): üstte sol köşede logo + canlı çizgi,
+    altta haber kanalı tarzı alt bant: kırmızı kategori etiketi + tarih, beyaz panelde lacivert
+    başlık (solda kırmızı şerit), altında lacivert imza şeridi. Ortada %20 filigran."""
+    import datetime
+    ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    gradyan(ov, 0, 460, 150, 0)
+    gradyan(ov, 1150, H, 0, 215)
+    d = ImageDraw.Draw(ov)
+    # Üst logo (beyaz-kırmızı), sol üst güvenli alanın başında
+    logo = Image.open(LOGO).convert("RGBA")
+    logo = logo.crop(logo.getbbox())
+    lw = 330
+    logo = logo.resize((lw, int(logo.height * lw / logo.width)), Image.LANCZOS)
+    lx, ly = GUVENLI_SOL, GUVENLI_UST - 10
+    ov.alpha_composite(logo, (lx, ly))
+    d.rectangle((lx, ly + logo.height + 14, lx + 60, ly + logo.height + 19), fill=KIRMIZI + (255,))
+    d.rectangle((lx + 66, ly + logo.height + 14, lx + lw, ly + logo.height + 19), fill=(255, 255, 255, 170))
+    # Filigran: tam ortada, %20
+    fl = Image.open(LOGO).convert("RGBA")
+    fw = int(W * 0.46)
+    fl = fl.resize((fw, int(fl.height * fw / fl.width)), Image.LANCZOS)
+    fl.putalpha(fl.getchannel("A").point(lambda v: int(v * FILIGRAN_OPAKLIK)))
+    ov.alpha_composite(fl, (W // 2 - fw // 2, H // 2 - fl.height // 2))
+    d = ImageDraw.Draw(ov)
+    # Alt bant
+    x0, x1 = GUVENLI_SOL - 10, W - GUVENLI_SAG + 40
+    fb = font(FONT_BOLD, 50)
+    lines = wrap(d, baslik, fb, x1 - x0 - 90)[:3] if baslik else []
+    lh = 64
+    imza_h = 58
+    panel_h = (44 + lh * len(lines)) if lines else 0
+    alt = GUVENLI_ALT + 40                       # imza şeridinin alt kenarı
+    imza_y = alt - imza_h
+    panel_y = imza_y - panel_h
+    etiket_h = 62
+    etiket_y = panel_y - etiket_h
+    # kategori etiketi (kırmızı, eğik kenarlı) + tarih (lacivert)
+    fk = font(FONT_BOLD, 32)
+    kt = kategori.upper()
+    kw = d.textlength(kt, font=fk) + 56
+    d.polygon([(x0, etiket_y), (x0 + kw + 18, etiket_y), (x0 + kw, etiket_y + etiket_h), (x0, etiket_y + etiket_h)],
+              fill=KIRMIZI + (255,))
+    d.text((x0 + 28, etiket_y + etiket_h // 2), kt, font=fk, fill="white", anchor="lm")
+    if not tarih:
+        n = datetime.date.today()
+        tarih = f"{n.day} {AYLAR[n.month - 1]} {n.year}"
+    ft = font(FONT_SEMI, 28)
+    tw = d.textlength(tarih, font=ft) + 60
+    tx = x0 + kw + 6
+    d.polygon([(tx + 12, etiket_y), (tx + tw + 18, etiket_y), (tx + tw, etiket_y + etiket_h), (tx - 6, etiket_y + etiket_h)],
+              fill=LACIVERT + (245,))
+    d.text((tx + 36, etiket_y + etiket_h // 2), tarih, font=ft, fill="white", anchor="lm")
+    # başlık paneli: beyaz, solda kırmızı şerit, lacivert yazı
+    if lines:
+        d.rectangle((x0, panel_y, x1, panel_y + panel_h), fill=(255, 255, 255, 246))
+        d.rectangle((x0, panel_y, x0 + 14, panel_y + panel_h), fill=KIRMIZI + (255,))
+        y = panel_y + 22
+        for ln in lines:
+            d.text((x0 + 44, y), ln, font=fb, fill=LACIVERT, anchor="lt")
+            y += lh
+    # imza şeridi
+    d.rectangle((x0, imza_y, x1, alt), fill=LACIVERT + (250,))
+    fi = font(FONT_SEMI, 27)
+    d.text((x0 + 44, imza_y + imza_h // 2), "KADİRLİ GÜNDEM  ·  HABER", font=fi,
+           fill=(255, 255, 255, 235), anchor="lm")
+    fa = font(FONT_BOLD, 27)
+    d.text((x1 - 24, imza_y + imza_h // 2), "@kadirligundem", font=fa, fill=(255, 255, 255, 255), anchor="rm")
+    if ek_foto:
+        yuvarlak_foto(ov, ek_foto, W // 2, etiket_y - 60 - 190, 330)
+    ov.save(path)
+
+
 def overlay_png(kaynak, baslik, path, duzen="yatay", kaynak_y=None, kaynak_konum="orta", reels=False, ek_foto=None,
                 ek_etiket=""):
     """duzen='yatay': video ortada bant gibi, başlık üstte (bulanık alanda).
@@ -272,7 +350,11 @@ def main():
     ap.add_argument("--intro", default="", help="Başına eklenecek Kadirli Gündem açılış kartının başlığı")
     ap.add_argument("--intro-kategori", default="GÜNDEM")
     ap.add_argument("--intro-sure", type=float, default=1.8)
-    ap.add_argument("--reels", action="store_true", help="Kadirli Gündem Reels alt şablonunu kullan (tüm Reels'lerde)")
+    ap.add_argument("--reels", action="store_true", help="Reels/hikâye şablonu (varsayılan: kurumsal)")
+    ap.add_argument("--sablon", choices=["kurumsal", "klasik"], default="kurumsal",
+                    help="kurumsal: 12 Ara 2026 kurumsal alt bant (VARSAYILAN); klasik: eski kırmızı geçişli şablon")
+    ap.add_argument("--kategori", default="SON DAKİKA")
+    ap.add_argument("--tarih", default="", help="Boşsa bugünün tarihi, ör. 12 ARALIK 2026")
     ap.add_argument("--ek-foto", default=None, help="Fotoğraf (Reels'te başlığın üstünde yuvarlak, diğerlerinde sağ altta)")
     ap.add_argument("--kirp", default="", help="Kanal/ajans/sayfa logosunu atmak için kaynak videodan kırpma: "
                     "'sol,ust,sag,alt' oranları (0-0.4), ör. '0,0.12,0,0' üstten %%12 keser")
@@ -296,7 +378,10 @@ def main():
         # tam dolduracak şekilde kırpılır; yatay kırpmanın yeri --odak (0=sol, 0.5=orta, 1=sağ).
         duzen = "dikey"
         ovp = str(Path(td) / "ov.png")
-        overlay_png(a.kaynak, a.baslik, ovp, duzen, a.kaynak_y, a.kaynak_konum, a.reels, a.ek_foto, a.ek_etiket)
+        if a.sablon == "kurumsal":
+            kurumsal_overlay(a.baslik, ovp, a.kategori, a.tarih, a.ek_foto)
+        else:
+            overlay_png(a.kaynak, a.baslik, ovp, duzen, a.kaynak_y, a.kaynak_konum, a.reels, a.ek_foto, a.ek_etiket)
         od = min(max(a.odak, 0.0), 1.0)
         fc = (f"[0:v]{kirp}scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,"
               f"crop={W}:{H}:(iw-{W})*{od}:(ih-{H})/2,setsar=1[v1];"
