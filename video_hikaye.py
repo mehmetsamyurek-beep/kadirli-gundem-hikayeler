@@ -158,6 +158,33 @@ def panel_deseni(pz, ph, desen):
         alt = Image.new("RGBA", (W, ph), (0, 0, 0, 0))
         ImageDraw.Draw(alt).rectangle((0, ph - 360, W, ph), fill=(0, 0, 0, 70))
         pz.alpha_composite(alt.filter(F.GaussianBlur(120)))
+    elif desen == "kose":
+        # yayın grafiği tarzı keskin geometrik yüzeyler (sağ tarafta üst üste bindirilmiş eğik bloklar)
+        k = Image.new("RGBA", (W, ph), (0, 0, 0, 0)); kd = ImageDraw.Draw(k)
+        kd.polygon([(W * 0.62, 0), (W, 0), (W, ph), (W * 0.30, ph)], fill=(0, 0, 0, 38))
+        kd.polygon([(W * 0.80, 0), (W, 0), (W, ph), (W * 0.52, ph)], fill=(0, 0, 0, 34))
+        kd.polygon([(W * 0.93, 0), (W, 0), (W, ph * 0.55)], fill=(255, 255, 255, 20))
+        kd.line([(W * 0.62, 0), (W * 0.30, ph)], fill=(255, 255, 255, 34), width=3)
+        pz.alpha_composite(k)
+    elif desen == "izgara":
+        # ince kare ızgara (kurumsal teknik görünüm), alt-sağa doğru belirginleşir
+        k = Image.new("RGBA", (W, ph), (0, 0, 0, 0)); kd = ImageDraw.Draw(k)
+        ara = 54
+        for xx in range(0, W + ara, ara):
+            kd.line([(xx, 0), (xx, ph)], fill=(255, 255, 255, 30), width=1)
+        for yy in range(0, ph + ara, ara):
+            kd.line([(0, yy), (W, yy)], fill=(255, 255, 255, 30), width=1)
+        maske = Image.new("L", (W, ph), 0); md = ImageDraw.Draw(maske)
+        for i in range(ph):
+            md.line((0, i, W, i), fill=int(90 + 165 * i / ph))
+        bos = Image.new("RGBA", (W, ph), (0, 0, 0, 0))
+        pz.alpha_composite(Image.composite(k, bos, maske))
+    elif desen == "sade":
+        # düz koyu geçiş + logonun altında koyu alt şerit ve üstünde ince ayraç çizgisi
+        k = Image.new("RGBA", (W, ph), (0, 0, 0, 0)); kd = ImageDraw.Draw(k)
+        kd.rectangle((0, ph - 300, W, ph), fill=(60, 0, 6, 120))
+        kd.rectangle((120, ph - 300, W - 120, ph - 298), fill=(255, 255, 255, 70))
+        pz.alpha_composite(k)
     elif desen == "yazi":
         # büyük, çok silik "GÜNDEM" yazısı sağdan taşarak
         k = Image.new("RGBA", (W, ph), (0, 0, 0, 0)); kd = ImageDraw.Draw(k)
