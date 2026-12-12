@@ -131,13 +131,25 @@ def panel_overlay(baslik, path, kategori="SON DAKİKA", ozet=""):
         t = i / (ph - 1)
         c = tuple(int(ORTA_KIRMIZI[k] * (1 - t) + KOYU_KIRMIZI[k] * t) for k in range(3))
         pd.line((0, i, W, i), fill=c + (255,))
-    # hafif geometrik desen (iç içe açılı çizgiler)
+    # desen (12 Ara 2026): sağ alt köşeden yayılan noktalı yarım ton (halftone) + sol üstte yumuşak ışık
+    from PIL import ImageFilter as _IF2
+    isik = Image.new("RGBA", (W, ph), (0, 0, 0, 0))
+    ImageDraw.Draw(isik).ellipse((-420, -380, 640, 420), fill=(255, 90, 90, 60))
+    isik = isik.filter(_IF2.GaussianBlur(120))
+    pz.alpha_composite(isik)
     desen = Image.new("RGBA", (W, ph), (0, 0, 0, 0))
     dd = ImageDraw.Draw(desen)
-    for x in range(-ph, W + ph, 120):
-        for k in range(0, 3):
-            o = k * 26
-            dd.line([(x + o, 0), (x + ph // 2 + o, ph // 2), (x + o, ph)], fill=(255, 255, 255, 10), width=14)
+    ara = 26
+    kx, ky0 = W + 40, ph + 40
+    mx = 760.0
+    for yy in range(0, ph + ara, ara):
+        for xx in range(0, W + ara, ara):
+            uz = ((kx - xx) ** 2 + (ky0 - yy) ** 2) ** 0.5
+            t = 1 - uz / mx
+            if t <= 0:
+                continue
+            r = 1.5 + 8.5 * t
+            dd.ellipse((xx - r, yy - r, xx + r, yy + r), fill=(0, 0, 0, int(28 + 30 * t)))
     pz.alpha_composite(desen)
     ov.alpha_composite(pz, (0, PANEL_Y))
     d = ImageDraw.Draw(ov)
