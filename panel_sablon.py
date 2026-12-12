@@ -36,7 +36,55 @@ def _halkalar():
     return "".join(c)
 
 
-def html_sablon(baslik, ozet, kategori, logo_uri):
+def _desen_svg(desen, ph):
+    import math, random
+    rnd = random.Random(7)
+    if desen == "halka":
+        return f'{_desen_svg(desen, ph)}'
+    if desen == "altigen":
+        r = 46; hw = r * math.sqrt(3); out = []
+        for row in range(-1, int(ph / (1.5 * r)) + 2):
+            for col in range(-1, int(W / hw) + 2):
+                cx = col * hw + (hw / 2 if row % 2 else 0); cy = row * 1.5 * r
+                pts = " ".join(f"{cx + r * math.cos(math.radians(60 * k - 30)):.1f},{cy + r * math.sin(math.radians(60 * k - 30)):.1f}" for k in range(6))
+                out.append(f'<polygon points="{pts}"/>')
+        return (f'<svg class="h" width="{W}" height="{ph}"><defs><radialGradient id="m" cx="100%" cy="100%" r="95%">'
+                f'<stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>'
+                f'<mask id="mm"><rect width="100%" height="100%" fill="url(#m)"/></mask></defs>'
+                f'<g mask="url(#mm)" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="2">{"".join(out)}</g></svg>')
+    if desen == "kristal":
+        cols, rows = 7, 6
+        dx, dy = W / (cols - 1), ph / (rows - 1)
+        P = [[(c * dx + (rnd.uniform(-.35, .35) * dx if 0 < c < cols - 1 else 0),
+               r * dy + (rnd.uniform(-.35, .35) * dy if 0 < r < rows - 1 else 0)) for c in range(cols)] for r in range(rows)]
+        tri = []
+        for r in range(rows - 1):
+            for c in range(cols - 1):
+                a, b, cc, d = P[r][c], P[r][c + 1], P[r + 1][c], P[r + 1][c + 1]
+                for t in ((a, b, d), (a, d, cc)):
+                    cxm = sum(x for x, _ in t) / 3; cym = sum(y for _, y in t) / 3
+                    k = (cxm / W) * 0.6 + (1 - cym / ph) * 0.4
+                    renk = "255,255,255" if rnd.random() < .5 else "0,0,0"
+                    op = 0.015 + 0.06 * k * rnd.uniform(.4, 1)
+                    pts = " ".join(f"{x:.1f},{y:.1f}" for x, y in t)
+                    tri.append(f'<polygon points="{pts}" fill="rgba({renk},{op:.3f})" stroke="rgba(255,255,255,.05)" stroke-width="1"/>')
+        return f'<svg class="h" width="{W}" height="{ph}">{"".join(tri)}</svg>'
+    if desen == "ipek":
+        yol = []
+        for i in range(34):
+            t = i / 33
+            y0 = ph * (0.35 + 0.55 * t); y1 = ph * (0.05 + 0.5 * t)
+            d = (f"M -50 {y0:.0f} C {W*0.30:.0f} {y0 - 260 + 120*math.sin(i/4):.0f}, {W*0.55:.0f} {y1 + 300:.0f}, "
+                 f"{W + 60} {y1:.0f}")
+            op = 0.12 + 0.22 * math.sin(math.pi * t)
+            yol.append(f'<path d="{d}" fill="none" stroke="url(#g)" stroke-opacity="{op:.3f}" stroke-width="2.5"/>')
+        return (f'<svg class="h" width="{W}" height="{ph}"><defs><linearGradient id="g" x1="0" x2="1">'
+                f'<stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".55" stop-color="#fff"/>'
+                f'<stop offset="1" stop-color="#ffb3bb"/></linearGradient></defs>{"".join(yol)}</svg>')
+    return ""
+
+
+def html_sablon(baslik, ozet, kategori, logo_uri, desen="ipek"):
     e = html.escape
     ph = H - PANEL_Y
     return f"""<!doctype html><html><head><meta charset="utf-8"><style>
@@ -70,7 +118,7 @@ p{{font-family:'Inter',M,sans-serif;font-weight:500;font-size:37px;line-height:1
 </style></head><body>
 <div class="ustgolge"></div><div class="gecis"></div>
 <div class="panel"><div class="isik"></div><div class="doku"></div>
-<svg class="h" width="{W}" height="{ph}">{_halkalar()}</svg>
+{_desen_svg(desen, ph)}
 <svg class="grain" width="{W}" height="{ph}"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .6 0"/></filter><rect width="100%" height="100%" filter="url(#n)"/></svg>
 <div class="alt"></div></div>
 <div class="ust-cizgi"></div>
@@ -80,11 +128,11 @@ p{{font-family:'Inter',M,sans-serif;font-weight:500;font-size:37px;line-height:1
 </body></html>"""
 
 
-def panel_png(baslik, ozet, kategori, cikti):
+def panel_png(baslik, ozet, kategori, cikti, desen="ipek"):
     from playwright.sync_api import sync_playwright
     with tempfile.TemporaryDirectory() as td:
         lp = Path(td) / "logo.png"; _ters_logo(lp)
-        hp = Path(td) / "p.html"; hp.write_text(html_sablon(baslik, ozet, kategori, lp.as_uri()), encoding="utf-8")
+        hp = Path(td) / "p.html"; hp.write_text(html_sablon(baslik, ozet, kategori, lp.as_uri(), desen), encoding="utf-8")
         with sync_playwright() as p:
             b = p.chromium.launch()
             pg = b.new_page(viewport={"width": W, "height": H})
