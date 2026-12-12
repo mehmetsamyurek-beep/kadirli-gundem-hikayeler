@@ -112,6 +112,108 @@ LACIVERT = (8, 24, 52)
 KIRMIZI = (200, 16, 26)
 
 
+PANEL_Y = 1060          # panel şablonunda videonun bittiği / kırmızı panelin başladığı yer
+KOYU_KIRMIZI = (122, 8, 16)
+ORTA_KIRMIZI = (168, 14, 24)
+
+
+def panel_overlay(baslik, path, kategori="SON DAKİKA", ozet=""):
+    """Panel şablonu (12 Aralık 2026, kullanıcı örneği): video üstte (0–PANEL_Y), altta desenli koyu
+    kırmızı panel: sol üstte eğik kategori etiketi, büyük beyaz başlık, açık renkli kısa özet,
+    en altta beğen/paylaş/kaydet ikonları. Videonun solunda dikey marka yazısı, ortada %20 filigran."""
+    import math
+    ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    # panel zemini: dikey geçiş
+    ph = H - PANEL_Y
+    pz = Image.new("RGBA", (W, ph))
+    pd = ImageDraw.Draw(pz)
+    for i in range(ph):
+        t = i / (ph - 1)
+        c = tuple(int(ORTA_KIRMIZI[k] * (1 - t) + KOYU_KIRMIZI[k] * t) for k in range(3))
+        pd.line((0, i, W, i), fill=c + (255,))
+    # hafif geometrik desen (iç içe açılı çizgiler)
+    desen = Image.new("RGBA", (W, ph), (0, 0, 0, 0))
+    dd = ImageDraw.Draw(desen)
+    for x in range(-ph, W + ph, 120):
+        for k in range(0, 3):
+            o = k * 26
+            dd.line([(x + o, 0), (x + ph // 2 + o, ph // 2), (x + o, ph)], fill=(255, 255, 255, 10), width=14)
+    pz.alpha_composite(desen)
+    ov.alpha_composite(pz, (0, PANEL_Y))
+    d = ImageDraw.Draw(ov)
+    d.rectangle((0, PANEL_Y - 6, W, PANEL_Y + 2), fill=(235, 60, 60, 255))
+    # videonun altına doğru hafif koyulaşma (geçiş yumuşasın)
+    gradyan(ov, PANEL_Y - 220, PANEL_Y - 6, 0, 120)
+    gradyan(ov, 0, 330, 110, 0)
+    d = ImageDraw.Draw(ov)
+    # kategori etiketi (beyaz zemin, kırmızı yazı, eğik sağ kenar)
+    fk = font(FONT_BOLD, 40)
+    kt = kategori.upper()
+    kx, ky, kh = 120, PANEL_Y - 40, 74
+    kw = d.textlength(kt, font=fk) + 60
+    d.polygon([(kx, ky), (kx + kw + 26, ky), (kx + kw, ky + kh), (kx, ky + kh)], fill=(255, 255, 255, 255))
+    d.text((kx + 30, ky + kh // 2), kt, font=fk, fill=KOYU_KIRMIZI, anchor="lm")
+    # başlık
+    x0, x1 = 120, W - 90
+    fb = font(FONT_BOLD, 76)
+    lines = wrap(d, baslik, fb, x1 - x0)[:3] if baslik else []
+    y = ky + kh + 50
+    for ln in lines:
+        d.text((x0, y), ln, font=fb, fill="white", anchor="lt")
+        y += 90
+    # özet
+    if ozet:
+        fo = font(FONT_SEMI, 40)
+        y += 22
+        for ln in wrap(d, ozet, fo, x1 - x0)[:4]:
+            d.text((x0, y), ln, font=fo, fill=(255, 225, 225, 235), anchor="lt")
+            y += 56
+    # alt ikon satırı: beğen / paylaş / kaydet
+    fi = font(FONT_SEMI, 36)
+    iy = H - 200                  # Instagram yanıt kutusunun üstünde kalsın
+    ogeler = [("kalp", "beğen"), ("ucak", "paylaş"), ("kayit", "kaydet")]
+    gen = [52 + 14 + d.textlength(t, font=fi) for _, t in ogeler]
+    toplam = sum(gen) + 50 * (len(ogeler) - 1)
+    x = (W - toplam) / 2
+    for (ik, t), g in zip(ogeler, gen):
+        cx, cy = x + 26, iy
+        if ik == "kalp":
+            r = 13
+            d.ellipse((cx - 2 * r, cy - 14 - r, cx, cy - 14 + r), fill="white")
+            d.ellipse((cx, cy - 14 - r, cx + 2 * r, cy - 14 + r), fill="white")
+            d.polygon([(cx - 2 * r + 1, cy - 8), (cx + 2 * r - 1, cy - 8), (cx, cy + 22)], fill="white")
+        elif ik == "ucak":
+            d.polygon([(cx - 26, cy - 22), (cx + 26, cy - 22), (cx, cy + 26)], fill="white")
+        else:
+            d.polygon([(cx - 18, cy - 24), (cx + 18, cy - 24), (cx + 18, cy + 26), (cx, cy + 12), (cx - 18, cy + 26)],
+                      fill="white")
+        d.text((x + 66, iy), t, font=fi, fill="white", anchor="lm")
+        x += g + 50
+    # videonun solunda dikey marka yazısı: logo + hashtag + ince beyaz çizgi (sağdan sola okunur, 90° döndürülür)
+    lg = Image.open(LOGO).convert("RGBA"); lg = lg.crop(lg.getbbox())
+    lw = 300; lg = lg.resize((lw, int(lg.height * lw / lg.width)), Image.LANCZOS)
+    fh = font(FONT_BOLD, 30)
+    hz = "#kadirlidenhaberinolsun"
+    tw = int(ImageDraw.Draw(ov).textlength(hz, font=fh))
+    gw = max(lw, tw) + 160
+    dik = Image.new("RGBA", (gw, lg.height + 56), (0, 0, 0, 0))
+    dkd = ImageDraw.Draw(dik)
+    dik.alpha_composite(lg, (0, 0))
+    dkd.text((0, lg.height + 10), hz, font=fh, fill=(255, 255, 255, 235), anchor="lt",
+             stroke_width=2, stroke_fill=(0, 0, 0, 110))
+    dkd.rectangle((lw + 24, lg.height // 2 - 4, gw, lg.height // 2 + 4), fill=(255, 255, 255, 235))
+    dk = dik.rotate(90, expand=True)
+    ov.alpha_composite(dk, (36, PANEL_Y - 70 - dk.height))
+    dd = ImageDraw.Draw(ov)
+    # filigran: video alanının ortasında %20
+    fl = Image.open(LOGO).convert("RGBA")
+    fw = int(W * 0.46)
+    fl = fl.resize((fw, int(fl.height * fw / fl.width)), Image.LANCZOS)
+    fl.putalpha(fl.getchannel("A").point(lambda v: int(v * FILIGRAN_OPAKLIK)))
+    ov.alpha_composite(fl, (W // 2 - fw // 2, PANEL_Y // 2 + 60 - fl.height // 2))
+    ov.save(path)
+
+
 def kurumsal_overlay(baslik, path, kategori="SON DAKİKA", tarih="", ek_foto=None):
     """Kurumsal haber şablonu (12 Aralık 2026): üstte sol köşede logo + canlı çizgi,
     altta haber kanalı tarzı alt bant: kırmızı kategori etiketi + tarih, beyaz panelde lacivert
