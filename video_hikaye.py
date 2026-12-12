@@ -117,7 +117,57 @@ KOYU_KIRMIZI = (122, 8, 16)
 ORTA_KIRMIZI = (168, 14, 24)
 
 
-def panel_overlay(baslik, path, kategori="SON DAKİKA", ozet=""):
+def panel_deseni(pz, ph, desen):
+    """Kırmızı panelin dokusu. nokta | dalga | serit | yazi | sade"""
+    import math
+    from PIL import ImageFilter as F
+    d = ImageDraw.Draw(pz)
+    if desen == "nokta":
+        isik = Image.new("RGBA", (W, ph), (0, 0, 0, 0))
+        ImageDraw.Draw(isik).ellipse((-420, -380, 640, 420), fill=(255, 90, 90, 60))
+        pz.alpha_composite(isik.filter(F.GaussianBlur(120)))
+        k = Image.new("RGBA", (W, ph), (0, 0, 0, 0)); kd = ImageDraw.Draw(k)
+        for yy in range(0, ph + 26, 26):
+            for xx in range(0, W + 26, 26):
+                t = 1 - math.hypot(W + 40 - xx, ph + 40 - yy) / 760
+                if t > 0:
+                    r = 1.5 + 8.5 * t
+                    kd.ellipse((xx - r, yy - r, xx + r, yy + r), fill=(0, 0, 0, int(28 + 30 * t)))
+        pz.alpha_composite(k)
+    elif desen == "dalga":
+        # akışkan ince kontur çizgileri (topografik), sağ tarafta yoğun
+        k = Image.new("RGBA", (W, ph), (0, 0, 0, 0)); kd = ImageDraw.Draw(k)
+        for i in range(22):
+            pts = []
+            for xx in range(-20, W + 40, 12):
+                y = (ph * 0.15 + i * 34 + 70 * math.sin(xx / 210 + i * 0.35)
+                     + 40 * math.sin(xx / 95 - i * 0.6) - 0.25 * xx)
+                pts.append((xx, y + 180))
+            a = int(30 + 45 * (i / 21))
+            kd.line(pts, fill=(255, 255, 255, a), width=3)
+        pz.alpha_composite(k)
+        isik = Image.new("RGBA", (W, ph), (0, 0, 0, 0))
+        ImageDraw.Draw(isik).ellipse((-500, -400, 600, 360), fill=(255, 80, 80, 55))
+        pz.alpha_composite(isik.filter(F.GaussianBlur(130)))
+    elif desen == "serit":
+        # geniş, yumuşak diyagonal ışık şeritleri (hız hissi)
+        k = Image.new("RGBA", (W, ph), (0, 0, 0, 0)); kd = ImageDraw.Draw(k)
+        for x0, gen, a in ((520, 140, 26), (720, 60, 20), (860, 220, 16), (1180, 90, 22)):
+            kd.polygon([(x0, 0), (x0 + gen, 0), (x0 + gen - 520, ph), (x0 - 520, ph)], fill=(255, 255, 255, a))
+        pz.alpha_composite(k.filter(F.GaussianBlur(6)))
+        alt = Image.new("RGBA", (W, ph), (0, 0, 0, 0))
+        ImageDraw.Draw(alt).rectangle((0, ph - 360, W, ph), fill=(0, 0, 0, 70))
+        pz.alpha_composite(alt.filter(F.GaussianBlur(120)))
+    elif desen == "yazi":
+        # büyük, çok silik "GÜNDEM" yazısı sağdan taşarak
+        k = Image.new("RGBA", (W, ph), (0, 0, 0, 0)); kd = ImageDraw.Draw(k)
+        f = font(FONT_BOLD, 230)
+        kd.text((W - 30, ph - 260), "GÜNDEM", font=f, fill=(0, 0, 0, 0), anchor="rs",
+                stroke_width=3, stroke_fill=(255, 255, 255, 34))
+        pz.alpha_composite(k)
+
+
+def panel_overlay(baslik, path, kategori="SON DAKİKA", ozet="", desen="dalga"):
     """Panel şablonu (12 Aralık 2026, kullanıcı örneği): video üstte (0–PANEL_Y), altta desenli koyu
     kırmızı panel: sol üstte eğik kategori etiketi, büyük beyaz başlık, açık renkli kısa özet,
     en altta beğen/paylaş/kaydet ikonları. Videonun solunda dikey marka yazısı, ortada %20 filigran."""
@@ -131,26 +181,7 @@ def panel_overlay(baslik, path, kategori="SON DAKİKA", ozet=""):
         t = i / (ph - 1)
         c = tuple(int(ORTA_KIRMIZI[k] * (1 - t) + KOYU_KIRMIZI[k] * t) for k in range(3))
         pd.line((0, i, W, i), fill=c + (255,))
-    # desen (12 Ara 2026): sağ alt köşeden yayılan noktalı yarım ton (halftone) + sol üstte yumuşak ışık
-    from PIL import ImageFilter as _IF2
-    isik = Image.new("RGBA", (W, ph), (0, 0, 0, 0))
-    ImageDraw.Draw(isik).ellipse((-420, -380, 640, 420), fill=(255, 90, 90, 60))
-    isik = isik.filter(_IF2.GaussianBlur(120))
-    pz.alpha_composite(isik)
-    desen = Image.new("RGBA", (W, ph), (0, 0, 0, 0))
-    dd = ImageDraw.Draw(desen)
-    ara = 26
-    kx, ky0 = W + 40, ph + 40
-    mx = 760.0
-    for yy in range(0, ph + ara, ara):
-        for xx in range(0, W + ara, ara):
-            uz = ((kx - xx) ** 2 + (ky0 - yy) ** 2) ** 0.5
-            t = 1 - uz / mx
-            if t <= 0:
-                continue
-            r = 1.5 + 8.5 * t
-            dd.ellipse((xx - r, yy - r, xx + r, yy + r), fill=(0, 0, 0, int(28 + 30 * t)))
-    pz.alpha_composite(desen)
+    panel_deseni(pz, ph, desen)
     ov.alpha_composite(pz, (0, PANEL_Y))
     d = ImageDraw.Draw(ov)
     d.rectangle((0, PANEL_Y - 6, W, PANEL_Y + 2), fill=(235, 60, 60, 255))
