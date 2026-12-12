@@ -65,5 +65,19 @@
       "url": "https://www.sozcu.com.tr/son-dakika"
     }
   ],
-  "ulusal_aciklama": "Türkiye geneli son dakika kaynakları. Fotoğraf/video kullanımı kullanıcının kararı ve sorumluluğundadır (5 Aralık 2026). Ajans (İHA/DHA/AA) ibareli görsel/video yasağı burada da geçerli."
+  "ulusal_aciklama": "Türkiye geneli son dakika kaynakları. Fotoğraf/video kullanımı kullanıcının kararı ve sorumluluğundadır (5 Aralık 2026). Ajans (İHA/DHA/AA) ibareli görsel/video yasağı burada da geçerli.",
+  "kesinti_kaynaklari": {
+    "aciklama": "Elektrik/su kesintisi yalnızca buradan ve yalnızca KADİRLİ için (13 Aralık 2026). Haber sitelerinden kesinti haberi alınmaz.",
+    "elektrik": {
+      "ad": "Toroslar EDAŞ",
+      "url": "https://online.toroslaredas.com.tr/elektrik-kesintisi-sorgulama",
+      "ilce": "Kadirli",
+      "yontem": "yerleşik tarayıcı (JS/captcha)"
+    },
+    "su": {
+      "ad": "Kadirli Belediyesi",
+      "url": "https://www.kadirli.bel.tr",
+      "yontem": "yerleşik tarayıcı (buluttan erişim engelli)"
+    }
+  }
 }

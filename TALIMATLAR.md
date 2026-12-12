@@ -49,6 +49,12 @@ Bu dosya @kadirligundem Instagram hesabının günlük hikâyelerini hazırlayan
 - Haber JSON örneği: `{"slug":"2026-12-03","tag":"_haber_1","date_long":"3 ARALIK 2026 · PERŞEMBE","haber":{"kategori":"GÜNDEM","baslik":"...","ozet":"...","kaynak":"Hasret Gazetesi","foto":"/yerel/yol/foto.jpg" ya da null,"konum":"KADİRLİ, OSMANİYE"}}` (Osmaniye merkezli haberde konum "OSMANİYE" olabilir.)
 - **Yeni haber yoksa hiçbir şey yazma, bildirim gönderme** – oturumu sessizce bitir.
 
+## Elektrik ve su kesintileri – YALNIZCA KADİRLİ (13 Aralık 2026, kullanıcı kuralı)
+- Haber sitelerinden (Sabır, Hasret, Medya Gazete vb. dahil HİÇBİR siteden) elektrik/su kesintisi haberi ALINMAZ. Osmaniye merkez veya diğer ilçelerin kesintileri hiç paylaşılmaz; kullanıcıyı yalnızca **Kadirli** ilgilendirir.
+- Elektrik kesintisi yalnızca Toroslar EDAŞ'tan bakılır: https://online.toroslaredas.com.tr/elektrik-kesintisi-sorgulama (il Osmaniye → ilçe **Kadirli**, "Planlanan" ve "Şu Anda"). Sayfa verisi JavaScript/captcha ile geliyor, bulut curl'üyle okunamıyor → kullanıcının bilgisayarındaki yerleşik tarayıcıyla (mcp__remote-devices__Claude_Browser__*, önce built-in-browser skill'i) aç.
+- Su kesintisi yalnızca Kadirli Belediyesi'nden bakılır: https://www.kadirli.bel.tr (duyurular/haberler). Bulut ortamından erişilemiyor (ağ engeli) → yerleşik tarayıcıyla aç.
+- Güncel tut: her saatlik taramada bu iki kaynağa bak. Kadirli için YENİ (daha önce gönderilmemiş) bir kesinti duyurusu varsa kart hazırla (kategori "DUYURU", konum "KADİRLİ, OSMANİYE", fotoğrafsız; tarih, saat aralığı ve etkilenen mahalleleri kendi cümlelerinle kısaca yaz, KAYNAK: Toroslar EDAŞ / Kadirli Belediyesi). Gönderilen kesintiyi `durum/gonderilen_haberler.json`'a tarih+bölge+kaynak bilgisiyle (link olarak sorgu sayfası + "#kadirli-YYYY-AA-GG-<bölge>") ekle ki tekrar gönderilmesin. Kadirli'de yeni kesinti yoksa bu konuda hiçbir şey yazma.
+
 ## Türkiye geneli son dakika (5 Aralık 2026'da eklendi)
 - Her saatlik taramada yerel sitelere ek olarak `kaynaklar.json` → `ulusal_siteler` listesindeki son dakika sayfaları da taranır.
 - Seçim: son ~1 saatte yayınlanmış, Türkiye genelini ilgilendiren önemli son dakika haberleri (deprem, büyük kaza/afet, ekonomi kararları – asgari ücret, faiz, zam –, önemli siyasi/resmî açıklamalar, büyük spor sonuçları). Magazin, "ne zaman/hangi kanalda" tipi SEO yazıları, tahmin/iddia haberleri alınmaz.
