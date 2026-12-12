@@ -171,10 +171,20 @@ def panel_overlay(baslik, path, kategori="SON DAKİKA", ozet=""):
     # en altta ortalı Kadirli Gündem logosu (Instagram yanıt kutusunun üstünde)
     lg = Image.open(LOGO).convert("RGBA"); lg = lg.crop(lg.getchannel("A").point(lambda v: 255 if v > 60 else 0).getbbox())
     lw = 430; lg = lg.resize((lw, int(lg.height * lw / lg.width)), Image.LANCZOS)
-    # kırmızı panel üstünde logonun kırmızı kutusu kaybolmasın diye koyu, yuvarlak köşeli zemin
+    # kırmızı panelde kutusuz, ters renk logo: "GÜNDEM" kutusu beyaz, içindeki harfler panelin kırmızısı görünür
+    import numpy as _np
+    a = _np.array(lg).astype(_np.int32)
+    r, g, b, al = a[..., 0], a[..., 1], a[..., 2], a[..., 3]
+    kirmizi = (r > 120) & (g < 90) & (b < 90) & (al > 40)
+    kolon = _np.where(kirmizi.any(axis=0))[0]
+    kutu_x = int(kolon.min()) if len(kolon) else lg.width
+    sag = _np.zeros(al.shape, bool); sag[:, kutu_x:] = True
+    beyazp = (r > 200) & (g > 200) & (b > 200)
+    yeni = a.copy()
+    yeni[kirmizi] = [255, 255, 255, 255]
+    yeni[sag & beyazp & (al > 0)] = [0, 0, 0, 0]
+    lg = Image.fromarray(yeni.astype(_np.uint8), "RGBA")
     px, py = W // 2 - lw // 2, H - 200 - lg.height // 2
-    ImageDraw.Draw(ov).rounded_rectangle((px - 26, py - 18, px + lw + 26, py + lg.height + 18), 14,
-                                         fill=(40, 0, 6, 120))
     ov.alpha_composite(lg, (px, py))
     # videonun solunda dikey hashtag + ince beyaz çizgi (90° döndürülür)
     fh = font(FONT_BOLD, 32)
@@ -190,30 +200,32 @@ def panel_overlay(baslik, path, kategori="SON DAKİKA", ozet=""):
     sol_ust = sol_alt - dk.height
     ov.alpha_composite(dk, (48, sol_ust))
     d = ImageDraw.Draw(ov)
-    # sağ tarafta, soldaki yazının tam karşısında: dikey beğen / paylaş / kaydet
-    fi = font(FONT_BOLD, 30)
+    # sağ tarafta, soldaki yazının karşısında: küçük, toplu, dikey beğen / paylaş / kaydet
+    fi = font(FONT_SEMI, 22)
     ogeler = [("kalp", "beğen"), ("ucak", "paylaş"), ("kayit", "kaydet")]
-    cx = W - 82
-    adim = (sol_alt - sol_ust) / len(ogeler)
+    cx = W - 66
+    adim = 108
+    orta = (sol_ust + sol_alt) // 2
+    y0 = orta - adim * len(ogeler) // 2
     golge = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     gd = ImageDraw.Draw(golge)
     for i, (ik, t) in enumerate(ogeler):
-        cy = int(sol_ust + adim * i + adim / 2) - 22
-        for dr, fill in ((gd, (0, 0, 0, 120)), (d, "white")):
-            o = 3 if dr is gd else 0
+        cy = y0 + adim * i + 30
+        for dr, fill in ((gd, (0, 0, 0, 140)), (d, "white")):
+            o = 2 if dr is gd else 0
             if ik == "kalp":
-                r = 18
-                dr.ellipse((cx - 2 * r + o, cy - 18 - r + o, cx + o, cy - 18 + r + o), fill=fill)
-                dr.ellipse((cx + o, cy - 18 - r + o, cx + 2 * r + o, cy - 18 + r + o), fill=fill)
-                dr.polygon([(cx - 2 * r + 1 + o, cy - 10 + o), (cx + 2 * r - 1 + o, cy - 10 + o), (cx + o, cy + 30 + o)], fill=fill)
+                r = 12
+                dr.ellipse((cx - 2 * r + o, cy - 12 - r + o, cx + o, cy - 12 + r + o), fill=fill)
+                dr.ellipse((cx + o, cy - 12 - r + o, cx + 2 * r + o, cy - 12 + r + o), fill=fill)
+                dr.polygon([(cx - 2 * r + 1 + o, cy - 7 + o), (cx + 2 * r - 1 + o, cy - 7 + o), (cx + o, cy + 20 + o)], fill=fill)
             elif ik == "ucak":
-                dr.polygon([(cx - 34 + o, cy - 30 + o), (cx + 34 + o, cy - 30 + o), (cx + o, cy + 32 + o)], fill=fill)
+                dr.polygon([(cx - 22 + o, cy - 20 + o), (cx + 22 + o, cy - 20 + o), (cx + o, cy + 21 + o)], fill=fill)
             else:
-                dr.polygon([(cx - 24 + o, cy - 32 + o), (cx + 24 + o, cy - 32 + o), (cx + 24 + o, cy + 34 + o),
-                            (cx + o, cy + 16 + o), (cx - 24 + o, cy + 34 + o)], fill=fill)
-        d.text((cx, cy + 64), t, font=fi, fill="white", anchor="mm", stroke_width=2, stroke_fill=(0, 0, 0, 130))
+                dr.polygon([(cx - 16 + o, cy - 22 + o), (cx + 16 + o, cy - 22 + o), (cx + 16 + o, cy + 22 + o),
+                            (cx + o, cy + 10 + o), (cx - 16 + o, cy + 22 + o)], fill=fill)
+        d.text((cx, cy + 44), t, font=fi, fill="white", anchor="mm", stroke_width=2, stroke_fill=(0, 0, 0, 130))
     from PIL import ImageFilter
-    golge = golge.filter(ImageFilter.GaussianBlur(4))
+    golge = golge.filter(ImageFilter.GaussianBlur(3))
     alt = Image.new("RGBA", (W, H), (0, 0, 0, 0)); alt.alpha_composite(golge); alt.alpha_composite(ov)
     ov = alt
     dd = ImageDraw.Draw(ov)
