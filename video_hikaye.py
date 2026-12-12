@@ -186,48 +186,7 @@ def panel_overlay(baslik, path, kategori="SON DAKİKA", ozet=""):
     lg = Image.fromarray(yeni.astype(_np.uint8), "RGBA")
     px, py = W // 2 - lw // 2, H - 200 - lg.height // 2
     ov.alpha_composite(lg, (px, py))
-    # videonun solunda dikey hashtag + ince beyaz çizgi (90° döndürülür)
-    fh = font(FONT_BOLD, 32)
-    hz = "#kadirlidenhaberinolsun"
-    tw = int(ImageDraw.Draw(ov).textlength(hz, font=fh))
-    gw = tw + 200
-    dik = Image.new("RGBA", (gw, 50), (0, 0, 0, 0))
-    dkd = ImageDraw.Draw(dik)
-    dkd.text((0, 25), hz, font=fh, fill=(255, 255, 255, 240), anchor="lm", stroke_width=2, stroke_fill=(0, 0, 0, 120))
-    dkd.rectangle((tw + 24, 21, gw, 28), fill=(255, 255, 255, 235))
-    dk = dik.rotate(90, expand=True)
-    sol_alt = PANEL_Y - 70
-    sol_ust = sol_alt - dk.height
-    ov.alpha_composite(dk, (48, sol_ust))
-    d = ImageDraw.Draw(ov)
-    # sağ tarafta, soldaki yazının karşısında: küçük, toplu, dikey beğen / paylaş / kaydet
-    fi = font(FONT_SEMI, 22)
-    ogeler = [("kalp", "beğen"), ("ucak", "paylaş"), ("kayit", "kaydet")]
-    cx = W - 66
-    adim = 108
-    orta = (sol_ust + sol_alt) // 2
-    y0 = orta - adim * len(ogeler) // 2
-    golge = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    gd = ImageDraw.Draw(golge)
-    for i, (ik, t) in enumerate(ogeler):
-        cy = y0 + adim * i + 30
-        for dr, fill in ((gd, (0, 0, 0, 140)), (d, "white")):
-            o = 2 if dr is gd else 0
-            if ik == "kalp":
-                r = 12
-                dr.ellipse((cx - 2 * r + o, cy - 12 - r + o, cx + o, cy - 12 + r + o), fill=fill)
-                dr.ellipse((cx + o, cy - 12 - r + o, cx + 2 * r + o, cy - 12 + r + o), fill=fill)
-                dr.polygon([(cx - 2 * r + 1 + o, cy - 7 + o), (cx + 2 * r - 1 + o, cy - 7 + o), (cx + o, cy + 20 + o)], fill=fill)
-            elif ik == "ucak":
-                dr.polygon([(cx - 22 + o, cy - 20 + o), (cx + 22 + o, cy - 20 + o), (cx + o, cy + 21 + o)], fill=fill)
-            else:
-                dr.polygon([(cx - 16 + o, cy - 22 + o), (cx + 16 + o, cy - 22 + o), (cx + 16 + o, cy + 22 + o),
-                            (cx + o, cy + 10 + o), (cx - 16 + o, cy + 22 + o)], fill=fill)
-        d.text((cx, cy + 44), t, font=fi, fill="white", anchor="mm", stroke_width=2, stroke_fill=(0, 0, 0, 130))
-    from PIL import ImageFilter
-    golge = golge.filter(ImageFilter.GaussianBlur(3))
-    alt = Image.new("RGBA", (W, H), (0, 0, 0, 0)); alt.alpha_composite(golge); alt.alpha_composite(ov)
-    ov = alt
+    # (12 Ara 2026: soldaki hashtag/çizgi ve sağdaki beğen-paylaş-kaydet kullanıcı isteğiyle kaldırıldı)
     dd = ImageDraw.Draw(ov)
     # filigran: video alanının ortasında %20
     fl = Image.open(LOGO).convert("RGBA")
