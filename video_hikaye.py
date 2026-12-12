@@ -511,6 +511,8 @@ def main():
                          "kurumsal / klasik: eski şablonlar, yalnızca kullanıcı isterse")
     ap.add_argument("--ozet", default="", help="panel şablonunda başlığın altındaki 2–3 cümlelik kısa özet")
     ap.add_argument("--desen", default="kristal", help="panel deseni (kullanıcı seçimi: kristal)")
+    ap.add_argument("--bicim", default="dikey", choices=["dikey", "34", "yatay"],
+                    help="dikey 1080x1920 (hikâye/Reels), 34 = 3:4 1080x1440, yatay = 1920x1080")
     ap.add_argument("--kategori", default="SON DAKİKA")
     ap.add_argument("--tarih", default="", help="Boşsa bugünün tarihi, ör. 12 ARALIK 2026")
     ap.add_argument("--ek-foto", default=None, help="Fotoğraf (Reels'te başlığın üstünde yuvarlak, diğerlerinde sağ altta)")
@@ -538,27 +540,25 @@ def main():
         ovp = str(Path(td) / "ov.png")
         if a.sablon == "panel":
             import panel_sablon as _ps
-            _ps.panel_png(a.baslik, a.ozet, a.kategori, ovp, a.desen)
-            ov = Image.open(ovp).convert("RGBA")
-            fl = Image.open(LOGO).convert("RGBA")          # filigran: video alanının ortasında %20
-            fw = int(W * 0.46)
-            fl = fl.resize((fw, int(fl.height * fw / fl.width)), Image.LANCZOS)
-            fl.putalpha(fl.getchannel("A").point(lambda v: int(v * FILIGRAN_OPAKLIK)))
-            alt = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-            alt.alpha_composite(fl, (W // 2 - fw // 2, _ps.PANEL_Y // 2 + 60 - fl.height // 2))
-            alt.alpha_composite(ov)
-            alt.save(ovp)
+            _ps.panel_png(a.baslik, a.ozet, a.kategori, ovp, a.desen, a.bicim)   # filigran dahil
         elif a.sablon == "kurumsal":
             kurumsal_overlay(a.baslik, ovp, a.kategori, a.tarih, a.ek_foto)
         else:
             overlay_png(a.kaynak, a.baslik, ovp, duzen, a.kaynak_y, a.kaynak_konum, a.reels, a.ek_foto, a.ek_etiket)
         od = min(max(a.odak, 0.0), 1.0)
-        VH = H
         if a.sablon == "panel":
             import panel_sablon as _ps
-            VH = _ps.PANEL_Y + 20 if (_ps.PANEL_Y + 20) % 2 == 0 else _ps.PANEL_Y + 21
-        fc = (f"[0:v]{kirp}scale={W}:{VH}:force_original_aspect_ratio=increase:flags=lanczos,"
-              f"crop={W}:{VH}:(iw-{W})*{od}:(ih-{VH})/2,pad={W}:{H}:0:0:black,setsar=1[v1];"
+            _b = _ps.BICIMLER[a.bicim]
+            OW, OH = _b["W"], _b["H"]
+            mx, my, mw, mh = _b["medya"]
+            mw, mh = mw // 2 * 2, (mh + 20) // 2 * 2 if _b["yon"] == "alt" else mh
+            mw2 = mw + 20 if _b["yon"] == "sag" else mw
+            fc = (f"[0:v]{kirp}scale={mw2}:{mh}:force_original_aspect_ratio=increase:flags=lanczos,"
+                  f"crop={mw2}:{mh}:(iw-{mw2})*{od}:(ih-{mh})/2,pad={OW}:{OH}:{mx}:{my}:black,setsar=1[v1];"
+                  f"[v1][1:v]overlay=0:0,format=yuv420p,fps=30[v]")
+        else:
+            fc = (f"[0:v]{kirp}scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,"
+                  f"crop={W}:{H}:(iw-{W})*{od}:(ih-{H})/2,setsar=1[v1];"
               f"[v1][1:v]overlay=0:0,format=yuv420p,fps=30[v]")
         print(f"Kaynak video {vw}x{vh} (oran {oran:.2f}) → {duzen} düzen")
         cmd = ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
