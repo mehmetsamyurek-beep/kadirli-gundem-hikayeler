@@ -168,42 +168,54 @@ def panel_overlay(baslik, path, kategori="SON DAKİKA", ozet=""):
         for ln in wrap(d, ozet, fo, x1 - x0)[:4]:
             d.text((x0, y), ln, font=fo, fill=(255, 225, 225, 235), anchor="lt")
             y += 56
-    # alt ikon satırı: beğen / paylaş / kaydet
-    fi = font(FONT_SEMI, 36)
-    iy = H - 200                  # Instagram yanıt kutusunun üstünde kalsın
-    ogeler = [("kalp", "beğen"), ("ucak", "paylaş"), ("kayit", "kaydet")]
-    gen = [52 + 14 + d.textlength(t, font=fi) for _, t in ogeler]
-    toplam = sum(gen) + 50 * (len(ogeler) - 1)
-    x = (W - toplam) / 2
-    for (ik, t), g in zip(ogeler, gen):
-        cx, cy = x + 26, iy
-        if ik == "kalp":
-            r = 13
-            d.ellipse((cx - 2 * r, cy - 14 - r, cx, cy - 14 + r), fill="white")
-            d.ellipse((cx, cy - 14 - r, cx + 2 * r, cy - 14 + r), fill="white")
-            d.polygon([(cx - 2 * r + 1, cy - 8), (cx + 2 * r - 1, cy - 8), (cx, cy + 22)], fill="white")
-        elif ik == "ucak":
-            d.polygon([(cx - 26, cy - 22), (cx + 26, cy - 22), (cx, cy + 26)], fill="white")
-        else:
-            d.polygon([(cx - 18, cy - 24), (cx + 18, cy - 24), (cx + 18, cy + 26), (cx, cy + 12), (cx - 18, cy + 26)],
-                      fill="white")
-        d.text((x + 66, iy), t, font=fi, fill="white", anchor="lm")
-        x += g + 50
-    # videonun solunda dikey marka yazısı: logo + hashtag + ince beyaz çizgi (sağdan sola okunur, 90° döndürülür)
-    lg = Image.open(LOGO).convert("RGBA"); lg = lg.crop(lg.getbbox())
-    lw = 300; lg = lg.resize((lw, int(lg.height * lw / lg.width)), Image.LANCZOS)
-    fh = font(FONT_BOLD, 30)
+    # en altta ortalı Kadirli Gündem logosu (Instagram yanıt kutusunun üstünde)
+    lg = Image.open(LOGO).convert("RGBA"); lg = lg.crop(lg.getchannel("A").point(lambda v: 255 if v > 60 else 0).getbbox())
+    lw = 430; lg = lg.resize((lw, int(lg.height * lw / lg.width)), Image.LANCZOS)
+    # kırmızı panel üstünde logonun kırmızı kutusu kaybolmasın diye koyu, yuvarlak köşeli zemin
+    px, py = W // 2 - lw // 2, H - 200 - lg.height // 2
+    ImageDraw.Draw(ov).rounded_rectangle((px - 26, py - 18, px + lw + 26, py + lg.height + 18), 14,
+                                         fill=(40, 0, 6, 120))
+    ov.alpha_composite(lg, (px, py))
+    # videonun solunda dikey hashtag + ince beyaz çizgi (90° döndürülür)
+    fh = font(FONT_BOLD, 32)
     hz = "#kadirlidenhaberinolsun"
     tw = int(ImageDraw.Draw(ov).textlength(hz, font=fh))
-    gw = max(lw, tw) + 160
-    dik = Image.new("RGBA", (gw, lg.height + 56), (0, 0, 0, 0))
+    gw = tw + 200
+    dik = Image.new("RGBA", (gw, 50), (0, 0, 0, 0))
     dkd = ImageDraw.Draw(dik)
-    dik.alpha_composite(lg, (0, 0))
-    dkd.text((0, lg.height + 10), hz, font=fh, fill=(255, 255, 255, 235), anchor="lt",
-             stroke_width=2, stroke_fill=(0, 0, 0, 110))
-    dkd.rectangle((lw + 24, lg.height // 2 - 4, gw, lg.height // 2 + 4), fill=(255, 255, 255, 235))
+    dkd.text((0, 25), hz, font=fh, fill=(255, 255, 255, 240), anchor="lm", stroke_width=2, stroke_fill=(0, 0, 0, 120))
+    dkd.rectangle((tw + 24, 21, gw, 28), fill=(255, 255, 255, 235))
     dk = dik.rotate(90, expand=True)
-    ov.alpha_composite(dk, (36, PANEL_Y - 70 - dk.height))
+    sol_alt = PANEL_Y - 70
+    sol_ust = sol_alt - dk.height
+    ov.alpha_composite(dk, (48, sol_ust))
+    d = ImageDraw.Draw(ov)
+    # sağ tarafta, soldaki yazının tam karşısında: dikey beğen / paylaş / kaydet
+    fi = font(FONT_BOLD, 30)
+    ogeler = [("kalp", "beğen"), ("ucak", "paylaş"), ("kayit", "kaydet")]
+    cx = W - 82
+    adim = (sol_alt - sol_ust) / len(ogeler)
+    golge = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    gd = ImageDraw.Draw(golge)
+    for i, (ik, t) in enumerate(ogeler):
+        cy = int(sol_ust + adim * i + adim / 2) - 22
+        for dr, fill in ((gd, (0, 0, 0, 120)), (d, "white")):
+            o = 3 if dr is gd else 0
+            if ik == "kalp":
+                r = 18
+                dr.ellipse((cx - 2 * r + o, cy - 18 - r + o, cx + o, cy - 18 + r + o), fill=fill)
+                dr.ellipse((cx + o, cy - 18 - r + o, cx + 2 * r + o, cy - 18 + r + o), fill=fill)
+                dr.polygon([(cx - 2 * r + 1 + o, cy - 10 + o), (cx + 2 * r - 1 + o, cy - 10 + o), (cx + o, cy + 30 + o)], fill=fill)
+            elif ik == "ucak":
+                dr.polygon([(cx - 34 + o, cy - 30 + o), (cx + 34 + o, cy - 30 + o), (cx + o, cy + 32 + o)], fill=fill)
+            else:
+                dr.polygon([(cx - 24 + o, cy - 32 + o), (cx + 24 + o, cy - 32 + o), (cx + 24 + o, cy + 34 + o),
+                            (cx + o, cy + 16 + o), (cx - 24 + o, cy + 34 + o)], fill=fill)
+        d.text((cx, cy + 64), t, font=fi, fill="white", anchor="mm", stroke_width=2, stroke_fill=(0, 0, 0, 130))
+    from PIL import ImageFilter
+    golge = golge.filter(ImageFilter.GaussianBlur(4))
+    alt = Image.new("RGBA", (W, H), (0, 0, 0, 0)); alt.alpha_composite(golge); alt.alpha_composite(ov)
+    ov = alt
     dd = ImageDraw.Draw(ov)
     # filigran: video alanının ortasında %20
     fl = Image.open(LOGO).convert("RGBA")
