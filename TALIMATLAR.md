@@ -52,8 +52,8 @@ Bu dosya @kadirligundem Instagram hesabının günlük hikâyelerini hazırlayan
 - Başlık ve özet **kendi cümlelerinle**, kısa (başlık ≤ 12 kelime, özet 2–3 cümle). Haber metni kopyalanmaz. Kesinleşmemiş iddia, isim, suçlama yazma; şüpheli/hassas haberlerde (ölüm, çocuk, suç) isim verme, kaynakta ne yazıyorsa onunla sınırlı kal.
 - Haber JSON örneği: `{"slug":"2026-12-03","tag":"_haber_1","date_long":"3 ARALIK 2026 · PERŞEMBE","haber":{"kategori":"GÜNDEM","baslik":"...","ozet":"...","kaynak":"Hasret Gazetesi","foto":"/yerel/yol/foto.jpg" ya da null,"konum":"KADİRLİ, OSMANİYE"}}` (Osmaniye merkezli haberde konum "OSMANİYE" olabilir.)
 - **ESKİ HABER KONTROLÜ (13 Aralık 2026, kullanıcı kuralı):** Sitenin yayın saatine (`article:published_time`/`datePublished`) tek başına güvenilmez; siteler (özellikle Sabır Gazetesi) eski haberleri yeni saatle yeniden yayımlayabiliyor. Her aday haberde:
-  - Haber metnindeki olay tarihine bak ("11 Aralık'taki ziyaret", "9 Aralık'ta yayımlanan veri", "dün", "geçen hafta" vb.). Olay bugünden (ya da gece yarısına yakın saatlerde dün akşamdan) önceyse haber ESKİDİR → atla.
-  - Aynı olayı diğer yerel sitelerde de ara; başka bir sitede bugünden önceki bir tarihle çıkmışsa ESKİDİR → atla.
+  - Haber metnindeki olay tarihine bak ("11 Aralık'taki ziyaret", "9 Aralık'ta yayımlanan veri", "dün", "geçen hafta" vb.). Kullanıcı kararı: olay **en fazla 2 gün önce** (bugün, dün veya önceki gün) olmuşsa ve site haberi son 1–2 saatte yeni yayımladıysa haber KULLANILABİLİR. Olay 2 günden daha eskiyse (ör. 13 Aralık'ta 10 Aralık veya öncesi) haber ESKİDİR → atla.
+  - Aynı olayı diğer yerel sitelerde de ara; başka bir sitede 2 günden daha önce çıkmışsa ESKİDİR → atla. (Daha önce başka sitede çıkıp bizim gönderilen listemizde olan olay zaten tekrar gönderilmez.)
   - Kurum paylaşımına dayanan haberlerde (belediye/valilik/borsa paylaşımı) paylaşımın tarihi belli değilse ve olayın bugün olduğu anlaşılmıyorsa hazırlama.
   - Atlanan eski haberleri `gonderilen_haberler.json`'a "(atlandı: eski haber – olay tarihi …)" diye işle.
 - **Yeni haber yoksa hiçbir şey yazma, bildirim gönderme** – oturumu sessizce bitir.
