@@ -14,6 +14,10 @@ Bu dosya @kadirligundem Instagram hesabının günlük hikâyelerini hazırlayan
 - Tasarımlar "ajans işi" kalitesinde olmalı. Günlük hikâyelerde düzen aynı kalabilir ama her gün küçük bir çeşitlilik ver (vurgu rengi tonu, arka plan dokusu, ikon düzeni) – sıkıcı tekrar olmasın. Marka renkleri: lacivert #001630, kırmızı #C8101A, beyaz.
 - Yazdıktan sonra her görseli Read ile aç ve kontrol et: taşan/üst üste binen yazı, yanlış Türkçe karakter, yanlış veri olmasın.
 
+## FOTOĞRAFSIZ KART YOK + YÜZ/KAFA KESİLMEZ (13 Aralık 2026, kullanıcı kuralı – bu dosyadaki ve görev istemindeki "fotoğrafsız kart" ifadelerinin hepsinin yerine geçer)
+- Haber kartı/hikâye **kesinlikle fotoğrafsız hazırlanmaz** (`--foto` olmadan `panel_sablon.py` çağrılmaz, `"foto": null` kullanılmaz). Haberin kullanılabilir fotoğrafı/videosu yoksa (ajans ibareli, indirilemiyor, bulunamadı) önce aynı olayı diğer izinli/ulusal sitelerde ajanssız bir görselle ara; yine yoksa o haber **hiç hazırlanmaz**, `gonderilen_haberler.json`'a "(atlandı: kullanılabilir fotoğraf yok)" diye işlenir. (Hava, eczane, döviz, uyarı kartları bu kuralın dışında, eski düzende devam eder.)
+- Fotoğrafta kişi varsa **kafası/yüzü kesinlikle tam görünmeli**. `og:image` genelde kırpılmış (`/crop/1280x720/` gibi) gelir: önce kırpılmamış aslını dene (ör. teimg.com'da `/crop/WxH/` kısmını silerek `…/uploads/…jpg`). Kartı üretince Read ile bak; kafa/yüz yarım çıkıyorsa farklı kırpma/görsel bul, bulamazsan o haberi hazırlama. Fotoğrafın üstüne boşluk/dolgu ekleyerek "kurtarma" yapılmaz.
+
 ## Nöbetçi eczane (EN KRİTİK – geçmişte yanlış paylaşım oldu)
 - Kaynak YALNIZCA **https://www.eczaneler.gen.tr/nobetci-osmaniye-kadirli** . Başka site KULLANILMAZ (posta, cnnturk, nobetcieczane.org vb. yasak).
 - Site buluttan okunmuyor; kullanıcının bilgisayarındaki **yerleşik tarayıcı** (`mcp__remote-devices__Claude_Browser__*`) ile açılır, `get_page_text` ile okunur.
