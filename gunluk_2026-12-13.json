@@ -1,0 +1,49 @@
+{
+  "slug": "2026-12-13",
+  "date_long": "13 ARALIK 2026 · PAZAR",
+  "style": {
+    "weather_top": "#46607e",
+    "weather_glow": "rgba(100,200,255,.30)",
+    "fx_glow": "rgba(225,110,60,.28)"
+  },
+  "weather": {
+    "hi": 16,
+    "lo": 9,
+    "rain": 60,
+    "wind": 16,
+    "icon": "rain",
+    "cond": "Sağanak yağışlı",
+    "cond_note": "Ilık bir pazar, şemsiyenizi yanınıza alın",
+    "next": [
+      {"day": "PAZARTESİ", "icon": "storm", "hi": 13, "lo": 9},
+      {"day": "SALI", "icon": "drizzle", "hi": 16, "lo": 10},
+      {"day": "ÇARŞAMBA", "icon": "rain", "hi": 17, "lo": 9}
+    ]
+  },
+  "pharmacy": {
+    "from": "Pazar akşam",
+    "to": "Pazartesi sabah",
+    "list": [
+      {
+        "name": "Bayazıtoğlu Eczanesi",
+        "address": "Kadirli Devlet Hastanesi Karşısı Diyaliz Kapısı Çıkışıtel 0533 949 43 64",
+        "phone": "0 (533) 949-43-64"
+      },
+      {
+        "name": "Soylar Eczanesi",
+        "address": "Savrun Mahallesi, Atatürk Caddesi No:28/B Kadirli / Osmaniye<br>Uzun Çarşıda İş Bankası karşısı",
+        "phone": "0 (328) 718-13-53"
+      }
+    ]
+  },
+  "fx": {
+    "time": "SABAH VERİLERİ",
+    "items": [
+      {"sym": "$", "name": "Dolar", "sub": "USD / TL", "val": "51,21", "gold": false},
+      {"sym": "€", "name": "Euro", "sub": "EUR / TL", "val": "55,27", "gold": false},
+      {"sym": "£", "name": "Sterlin", "sub": "GBP / TL", "val": "66,19", "gold": false},
+      {"sym": "Au", "name": "Gram Altın", "sub": "24 AYAR", "val": "6.125", "gold": true},
+      {"sym": "¼", "name": "Çeyrek Altın", "sub": "SERBEST PİYASA", "val": "10.148", "gold": true}
+    ]
+  }
+}
