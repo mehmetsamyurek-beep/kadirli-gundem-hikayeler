@@ -51,6 +51,11 @@ Bu dosya @kadirligundem Instagram hesabının günlük hikâyelerini hazırlayan
 - **Görsel kuralı:** Kullanıcının bu yerel sitelerden kullanım izni var. Haber görseli yalnızca bu sitelerden alınır ve kartta kaynak yalnızca BİR kez, alttaki "KAYNAK: <site>" satırında yazar (ayrıca "Fotoğraf: …" yazılmaz). Fotoğraf kırpılmadan, çerçeve içinde tam gösterilir (şablon bunu yapar). Görselin altında/üstünde/dosya adında **İHA, DHA, AA (Anadolu Ajansı)** ibaresi varsa o görsel KULLANILMAZ – haber fotoğrafsız kartla hazırlanır. Görsel indirilemezse yine fotoğrafsız kart.
 - Başlık ve özet **kendi cümlelerinle**, kısa (başlık ≤ 12 kelime, özet 2–3 cümle). Haber metni kopyalanmaz. Kesinleşmemiş iddia, isim, suçlama yazma; şüpheli/hassas haberlerde (ölüm, çocuk, suç) isim verme, kaynakta ne yazıyorsa onunla sınırlı kal.
 - Haber JSON örneği: `{"slug":"2026-12-03","tag":"_haber_1","date_long":"3 ARALIK 2026 · PERŞEMBE","haber":{"kategori":"GÜNDEM","baslik":"...","ozet":"...","kaynak":"Hasret Gazetesi","foto":"/yerel/yol/foto.jpg" ya da null,"konum":"KADİRLİ, OSMANİYE"}}` (Osmaniye merkezli haberde konum "OSMANİYE" olabilir.)
+- **ESKİ HABER KONTROLÜ (13 Aralık 2026, kullanıcı kuralı):** Sitenin yayın saatine (`article:published_time`/`datePublished`) tek başına güvenilmez; siteler (özellikle Sabır Gazetesi) eski haberleri yeni saatle yeniden yayımlayabiliyor. Her aday haberde:
+  - Haber metnindeki olay tarihine bak ("11 Aralık'taki ziyaret", "9 Aralık'ta yayımlanan veri", "dün", "geçen hafta" vb.). Olay bugünden (ya da gece yarısına yakın saatlerde dün akşamdan) önceyse haber ESKİDİR → atla.
+  - Aynı olayı diğer yerel sitelerde de ara; başka bir sitede bugünden önceki bir tarihle çıkmışsa ESKİDİR → atla.
+  - Kurum paylaşımına dayanan haberlerde (belediye/valilik/borsa paylaşımı) paylaşımın tarihi belli değilse ve olayın bugün olduğu anlaşılmıyorsa hazırlama.
+  - Atlanan eski haberleri `gonderilen_haberler.json`'a "(atlandı: eski haber – olay tarihi …)" diye işle.
 - **Yeni haber yoksa hiçbir şey yazma, bildirim gönderme** – oturumu sessizce bitir.
 
 ## Elektrik ve su kesintileri – YALNIZCA KADİRLİ (13 Aralık 2026, kullanıcı kuralı)
