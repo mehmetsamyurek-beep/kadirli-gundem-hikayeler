@@ -14,6 +14,10 @@ Bu dosya @kadirligundem Instagram hesabının günlük hikâyelerini hazırlayan
 - Tasarımlar "ajans işi" kalitesinde olmalı. Günlük hikâyelerde düzen aynı kalabilir ama her gün küçük bir çeşitlilik ver (vurgu rengi tonu, arka plan dokusu, ikon düzeni) – sıkıcı tekrar olmasın. Marka renkleri: lacivert #001630, kırmızı #C8101A, beyaz.
 - Yazdıktan sonra her görseli Read ile aç ve kontrol et: taşan/üst üste binen yazı, yanlış Türkçe karakter, yanlış veri olmasın.
 
+## SANSÜRLÜ KELİMELER (14 Aralık 2026, kullanıcı kuralı)
+- Kartlarda ve videolarda **"yaralı", "ölü", "kaza"** kelimelerine (ve türevlerine: yaralandı, yaralılar, kazada, kazaya, ölüm, öldü …) **her zaman** sansür eklenir: ikinci harf `*` olur → `y*ralı`, `y*ralandı`, `k*za`, `k*zada`, `ö*ü`, `ö*dü`, `ö*üm`.
+- `panel_sablon.py` bunu otomatik yapar (`sansur()` – başlık ve özete uygulanır; `video_hikaye.py` panel de aynı fonksiyonu kullanır). "kazan/kazandı" gibi ilgisiz kelimelere dokunmaz. Paylaşım açıklamalarında (caption) da aynı sansür elle uygulanır.
+
 ## FOTOĞRAFSIZ KART YOK + YÜZ/KAFA KESİLMEZ (13 Aralık 2026, kullanıcı kuralı – bu dosyadaki ve görev istemindeki "fotoğrafsız kart" ifadelerinin hepsinin yerine geçer)
 - Haber kartı/hikâye **kesinlikle fotoğrafsız hazırlanmaz** (`--foto` olmadan `panel_sablon.py` çağrılmaz, `"foto": null` kullanılmaz). Haberin kullanılabilir fotoğrafı/videosu yoksa (ajans ibareli, indirilemiyor, bulunamadı) önce aynı olayı diğer izinli/ulusal sitelerde ajanssız bir görselle ara; yine yoksa o haber **hiç hazırlanmaz**, `gonderilen_haberler.json`'a "(atlandı: kullanılabilir fotoğraf yok)" diye işlenir. (Hava, eczane, döviz, uyarı kartları bu kuralın dışında, eski düzende devam eder.)
 - Fotoğrafta kişi varsa **kafası/yüzü kesinlikle tam görünmeli**. `og:image` genelde kırpılmış (`/crop/1280x720/` gibi) gelir: önce kırpılmamış aslını dene (ör. teimg.com'da `/crop/WxH/` kısmını silerek `…/uploads/…jpg`). Kartı üretince Read ile bak; kafa/yüz yarım çıkıyorsa farklı kırpma/görsel bul, bulamazsan o haberi hazırlama. Fotoğrafın üstüne boşluk/dolgu ekleyerek "kurtarma" yapılmaz.

@@ -94,7 +94,21 @@ BICIMLER = {
 }
 
 
+import re as _re
+
+# Kullanıcı kuralı (14 Aralık 2026): "yaralı", "ölü", "kaza" kelimelerine (ve türevlerine)
+# her zaman sansür (*) eklenir: yaralı→y*ralı, yaralandı→y*ralandı, kaza→k*za, ölü→ö*ü, öldü→ö*dü.
+_SANSUR = _re.compile(r"\b(yaral\w*|kaza(?:da|dan|ya|yı|yla|sı|sına|sında|sından|sını|ları|lar|lara|larda|lardan|nın|dır)?\b|ölü\w*|öld\w*|ölm\w*)", _re.IGNORECASE)
+
+
+def sansur(metin):
+    if not metin:
+        return metin
+    return _SANSUR.sub(lambda m: m.group(0)[0] + "*" + m.group(0)[2:], metin)
+
+
 def html_sablon(baslik, ozet, kategori, logo_uri, desen="kristal", bicim="dikey", medya_uri=None):
+    baslik, ozet = sansur(baslik), sansur(ozet)
     e = html.escape
     b = BICIMLER[bicim]
     W, H, o = b["W"], b["H"], b["o"]
