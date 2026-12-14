@@ -1,0 +1,85 @@
+{
+  "slug": "2026-12-14",
+  "date_long": "14 ARALIK 2026 · PAZARTESİ",
+  "style": {
+    "weather_top": "#3a4a72",
+    "weather_glow": "rgba(170,150,255,.28)",
+    "fx_glow": "rgba(70,190,140,.28)"
+  },
+  "weather": {
+    "hi": 14,
+    "lo": 11,
+    "rain": 70,
+    "wind": 7,
+    "icon": "rain",
+    "cond": "Hafif yağmurlu",
+    "cond_note": "Serin ve yağışlı bir pazartesi, şemsiyenizi unutmayın",
+    "next": [
+      {
+        "day": "SALI",
+        "icon": "rain",
+        "hi": 14,
+        "lo": 10
+      },
+      {
+        "day": "ÇARŞAMBA",
+        "icon": "drizzle",
+        "hi": 15,
+        "lo": 9
+      },
+      {
+        "day": "PERŞEMBE",
+        "icon": "clear",
+        "hi": 12,
+        "lo": 2
+      }
+    ]
+  },
+  "pharmacy": {
+    "name": "Karacalar Eczanesi",
+    "address": "Şehit Mehmet Delikuş Mahallesi, Dr.Devlet Bahçeli Bulvarı No:5 Kadirli / Osmaniye<br>Osmaniye Yolu girişi, Köprübaşı Arçelik yanı, Merkez Göbek civarı",
+    "phone": "0 (328) 717-06-48",
+    "from": "Pazartesi akşam",
+    "to": "Salı sabah"
+  },
+  "fx": {
+    "time": "SABAH VERİLERİ",
+    "items": [
+      {
+        "sym": "$",
+        "name": "Dolar",
+        "sub": "USD / TL",
+        "val": "51,23",
+        "gold": false
+      },
+      {
+        "sym": "€",
+        "name": "Euro",
+        "sub": "EUR / TL",
+        "val": "55,32",
+        "gold": false
+      },
+      {
+        "sym": "£",
+        "name": "Sterlin",
+        "sub": "GBP / TL",
+        "val": "66,25",
+        "gold": false
+      },
+      {
+        "sym": "Au",
+        "name": "Gram Altın",
+        "sub": "24 AYAR",
+        "val": "6.099",
+        "gold": true
+      },
+      {
+        "sym": "¼",
+        "name": "Çeyrek Altın",
+        "sub": "SERBEST PİYASA",
+        "val": "10.079",
+        "gold": true
+      }
+    ]
+  }
+}
