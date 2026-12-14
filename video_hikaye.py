@@ -516,6 +516,7 @@ def main():
     ap.add_argument("--kategori", default="SON DAKİKA")
     ap.add_argument("--tarih", default="", help="Boşsa bugünün tarihi, ör. 12 ARALIK 2026")
     ap.add_argument("--ek-foto", default=None, help="Fotoğraf (Reels'te başlığın üstünde yuvarlak, diğerlerinde sağ altta)")
+    ap.add_argument("--sessiz", action="store_true", help="Kaynak sesi atar, sessiz ses izi koyar (ses-görüntü uyumsuzsa / canlı yayın anlatımı başka konudaysa)")
     ap.add_argument("--kirp", default="", help="Kanal/ajans/sayfa logosunu atmak için kaynak videodan kırpma: "
                     "'sol,ust,sag,alt' oranları (0-0.4), ör. '0,0.12,0,0' üstten %%12 keser")
     ap.add_argument("--ek-etiket", default="", help="Yuvarlak fotoğrafın altındaki isim etiketi")
@@ -564,7 +565,7 @@ def main():
         cmd = ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
                "-ss", str(a.baslangic), "-t", str(sure), "-i", a.girdi, "-i", ovp,
                "-filter_complex", fc, "-map", "[v]"]
-        if has_audio(a.girdi):
+        if has_audio(a.girdi) and not a.sessiz:
             cmd += ["-map", "0:a:0", "-c:a", "aac", "-b:a", "128k", "-ar", "44100"]
         else:
             # Instagram sessiz videoları da kabul eder ama sessiz ses izi eklemek daha güvenli
