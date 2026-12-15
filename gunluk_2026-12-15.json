@@ -1,0 +1,85 @@
+{
+  "slug": "2026-12-15",
+  "date_long": "15 ARALIK 2026 · SALI",
+  "style": {
+    "weather_top": "#2c5a6e",
+    "weather_glow": "rgba(70,200,190,.28)",
+    "fx_glow": "rgba(90,140,255,.30)"
+  },
+  "weather": {
+    "hi": 16,
+    "lo": 11,
+    "rain": 100,
+    "wind": 16,
+    "icon": "rain",
+    "cond": "Sağanak yağışlı",
+    "cond_note": "Yağış yarın da sürüyor, perşembe hava soğuyor",
+    "next": [
+      {
+        "day": "ÇARŞAMBA",
+        "icon": "rain",
+        "hi": 17,
+        "lo": 10
+      },
+      {
+        "day": "PERŞEMBE",
+        "icon": "partly",
+        "hi": 12,
+        "lo": 5
+      },
+      {
+        "day": "CUMA",
+        "icon": "partly",
+        "hi": 14,
+        "lo": -2
+      }
+    ]
+  },
+  "pharmacy": {
+    "name": "Paşaoğlu Eczanesi",
+    "address": "<span style=\"font-size:32px\">Devlet Hastanesi Karşısı Diyaliz Servisi Çıkışı Tel 0 531 399 02 50 Kadirli / Osmaniye</span>",
+    "phone": "0 (531) 399-02-50",
+    "from": "Salı akşam",
+    "to": "Çarşamba sabah"
+  },
+  "fx": {
+    "time": "SABAH VERİLERİ",
+    "items": [
+      {
+        "sym": "$",
+        "name": "Dolar",
+        "sub": "USD / TL",
+        "val": "51,26",
+        "gold": false
+      },
+      {
+        "sym": "€",
+        "name": "Euro",
+        "sub": "EUR / TL",
+        "val": "55,10",
+        "gold": false
+      },
+      {
+        "sym": "£",
+        "name": "Sterlin",
+        "sub": "GBP / TL",
+        "val": "65,88",
+        "gold": false
+      },
+      {
+        "sym": "Au",
+        "name": "Gram Altın",
+        "sub": "24 AYAR",
+        "val": "6.088",
+        "gold": true
+      },
+      {
+        "sym": "¼",
+        "name": "Çeyrek Altın",
+        "sub": "SERBEST PİYASA",
+        "val": "10.058",
+        "gold": true
+      }
+    ]
+  }
+}
