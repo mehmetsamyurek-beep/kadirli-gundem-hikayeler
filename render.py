@@ -114,7 +114,7 @@ def pharmacy_html(d):
     p = d["pharmacy"]
     multi = "list" in p
     extra_css = MULTI_CSS if multi else ""
-    if not multi and len(p.get("address", "")) > 110:  # uzun adres: tek eczane kartını sıkılaştır
+    if not multi and len(p.get("address", "")) > 85:  # uzun adres: tek eczane kartını sıkılaştır
         extra_css = ".card{top:930px;padding:54px 60px 48px}.card h2{font-size:76px;margin:14px 0 26px}.row{font-size:30px;margin-bottom:22px}.phone{padding:26px 34px;font-size:52px}.time{margin-top:26px}"
     card_html = pharmacy_multi_body(p) if multi else f"""<div class="card">
  <div class="lbl">BU GECE AÇIK</div>
@@ -327,6 +327,10 @@ body{{background:#001630;color:#fff}}
 
 ALL_PAGES = {"uyari": uyari_html, "deprem": deprem_html,"hava": weather_html, "eczane": pharmacy_html, "doviz": fx_html, "haber": haber_html}
 
+TEXTURES = {
+ "diagonal": '<div style="position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(135deg,rgba(255,255,255,.045) 0 2px,transparent 2px 46px)"></div>',
+ "dots": '<div style="position:absolute;inset:0;pointer-events:none;background:radial-gradient(rgba(255,255,255,.09) 3px,transparent 4px) 0 0/44px 44px"></div>'}
+
 def main():
     global DATA
     DATA = json.loads(DATA_FILE.read_text(encoding="utf-8"))
@@ -338,7 +342,10 @@ def main():
         H = 1350 if DATA.get("format") == "post" else 1920
         pg = b.new_page(viewport={"width": 1080, "height": H})
         for name, fn in pages.items():
-            html = out / f"{name}.html"; html.write_text(fn(DATA), encoding="utf-8")
+            src = fn(DATA)
+            if name in DATA_KEYS:  # günlük kartlarda isteğe bağlı arka plan dokusu (style.texture)
+                src = src.replace('<div class="grain"></div>', TEXTURES.get(DATA.get("style", {}).get("texture"), "") + '<div class="grain"></div>', 1)
+            html = out / f"{name}.html"; html.write_text(src, encoding="utf-8")
             pg.goto(html.as_uri()); pg.wait_for_timeout(400)
             png = out / f"{name}.png"; pg.screenshot(path=str(png))
             from PIL import Image

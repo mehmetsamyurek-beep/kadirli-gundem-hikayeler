@@ -1,0 +1,32 @@
+{
+  "slug": "2026-12-16",
+  "date_long": "16 ARALIK 2026 · ÇARŞAMBA",
+  "style": {"weather_top": "#4a5f86", "weather_glow": "rgba(255,170,80,.26)", "fx_glow": "rgba(233,150,60,.30)", "texture": "diagonal"},
+  "weather": {
+    "hi": 16, "lo": 9, "rain": 5, "wind": 13, "icon": "cloudy",
+    "cond": "Çok bulutlu",
+    "cond_note": "Yağış beklenmiyor, yarından itibaren geceler soğuyor",
+    "next": [
+      {"day": "PERŞEMBE", "icon": "partly", "hi": 13, "lo": 2},
+      {"day": "CUMA", "icon": "clear", "hi": 13, "lo": 1},
+      {"day": "CUMARTESİ", "icon": "partly", "hi": 13, "lo": 1}
+    ]
+  },
+  "pharmacy": {
+    "name": "Koyuncuoğlu Eczanesi",
+    "address": "Yeni Hastane Yolu(Cığcık Yolu) Kız Yurdu Yanı Gala Apt. Tel:0328 718 37 97 Kadirli / Osmaniye",
+    "phone": "0 (328) 718-37-97",
+    "from": "Çarşamba akşam",
+    "to": "Perşembe sabah"
+  },
+  "fx": {
+    "time": "SABAH VERİLERİ",
+    "items": [
+      {"sym": "$", "name": "Dolar", "sub": "USD / TL", "val": "51,28", "gold": false},
+      {"sym": "€", "name": "Euro", "sub": "EUR / TL", "val": "55,13", "gold": false},
+      {"sym": "£", "name": "Sterlin", "sub": "GBP / TL", "val": "65,80", "gold": false},
+      {"sym": "Au", "name": "Gram Altın", "sub": "24 AYAR", "val": "6.082", "gold": true},
+      {"sym": "¼", "name": "Çeyrek Altın", "sub": "SERBEST PİYASA", "val": "10.035", "gold": true}
+    ]
+  }
+}
