@@ -1,0 +1,32 @@
+{
+  "slug": "2026-12-17",
+  "date_long": "17 ARALIK 2026 · PERŞEMBE",
+  "style": {"weather_top": "#1f6aa8", "weather_glow": "rgba(255,205,90,.34)", "fx_glow": "rgba(60,190,150,.28)", "texture": "dots"},
+  "weather": {
+    "hi": 13, "lo": 4, "rain": 0, "wind": 17, "icon": "clear",
+    "cond": "Açık ve güneşli",
+    "cond_note": "Yağış beklenmiyor, gece ve sabah saatleri soğuk",
+    "next": [
+      {"day": "CUMA", "icon": "clear", "hi": 15, "lo": 2},
+      {"day": "CUMARTESİ", "icon": "clear", "hi": 13, "lo": 2},
+      {"day": "PAZAR", "icon": "partly", "hi": 14, "lo": 5}
+    ]
+  },
+  "pharmacy": {
+    "name": "Merve Eczanesi",
+    "address": "<span style=\"font-size:32px\">Cemalpaşa Mahallesi, Adliyenin 1 Km Yukarısı 15 Temmuz Şehitler Aile Sağlığı Merkezi Karşısı Tel 0328 718 66 77 Kadirli / Osmaniye</span>",
+    "phone": "0 (328) 718-66-77",
+    "from": "Perşembe akşam",
+    "to": "Cuma sabah"
+  },
+  "fx": {
+    "time": "SABAH VERİLERİ",
+    "items": [
+      {"sym": "$", "name": "Dolar", "sub": "USD / TL", "val": "51,31", "gold": false},
+      {"sym": "€", "name": "Euro", "sub": "EUR / TL", "val": "54,91", "gold": false},
+      {"sym": "£", "name": "Sterlin", "sub": "GBP / TL", "val": "65,66", "gold": false},
+      {"sym": "Au", "name": "Gram Altın", "sub": "24 AYAR", "val": "6.072", "gold": true},
+      {"sym": "¼", "name": "Çeyrek Altın", "sub": "SERBEST PİYASA", "val": "10.074", "gold": true}
+    ]
+  }
+}
