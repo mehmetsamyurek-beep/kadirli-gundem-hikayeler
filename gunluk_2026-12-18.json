@@ -1,0 +1,32 @@
+{
+  "slug": "2026-12-18",
+  "date_long": "18 ARALIK 2026 · CUMA",
+  "style": {"weather_top": "#2b5c9e", "weather_glow": "rgba(255,190,110,.32)", "fx_glow": "rgba(120,140,235,.30)", "texture": "diagonal"},
+  "weather": {
+    "hi": 14, "lo": 2, "rain": 0, "wind": 20, "icon": "clear",
+    "cond": "Açık ve güneşli",
+    "cond_note": "Yağış beklenmiyor, gece ve sabah ayaz",
+    "next": [
+      {"day": "CUMARTESİ", "icon": "cloudy", "hi": 14, "lo": 2},
+      {"day": "PAZAR", "icon": "cloudy", "hi": 14, "lo": 5},
+      {"day": "PAZARTESİ", "icon": "partly", "hi": 15, "lo": 5}
+    ]
+  },
+  "pharmacy": {
+    "name": "Yetişir Eczanesi",
+    "address": "Osmaniye Yolu Cığcık Yol Kavşağı Tel 0328 718 56 56<br>Kadirli / Osmaniye",
+    "phone": "0 (328) 718-56-56",
+    "from": "Cuma akşam",
+    "to": "Cumartesi sabah"
+  },
+  "fx": {
+    "time": "SABAH VERİLERİ",
+    "items": [
+      {"sym": "$", "name": "Dolar", "sub": "USD / TL", "val": "51,43", "gold": false},
+      {"sym": "€", "name": "Euro", "sub": "EUR / TL", "val": "55,21", "gold": false},
+      {"sym": "£", "name": "Sterlin", "sub": "GBP / TL", "val": "65,83", "gold": false},
+      {"sym": "Au", "name": "Gram Altın", "sub": "24 AYAR", "val": "6.070", "gold": true},
+      {"sym": "¼", "name": "Çeyrek Altın", "sub": "SERBEST PİYASA", "val": "10.039", "gold": true}
+    ]
+  }
+}
