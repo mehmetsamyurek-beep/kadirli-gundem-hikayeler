@@ -327,7 +327,56 @@ body{{background:#001630;color:#fff}}
 <div class="foot"><b>@kadirligundem</b><div class="loc"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z" fill="#C8101A"/></svg>KADİRLİ, OSMANİYE</div></div>
 </body></html>"""
 
-ALL_PAGES = {"uyari": uyari_html, "deprem": deprem_html,"hava": weather_html, "eczane": pharmacy_html, "doviz": fx_html, "haber": haber_html}
+def akaryakit_html(d):
+    """Akaryakıt zam/indirim kartı. d['akaryakit'] = {durum: zam|indirim|guncel, baslik, aciklama, yururluk,
+    items:[{name, sub, val, degisim}], not}"""
+    a = d["akaryakit"]
+    durum = a.get("durum", "guncel")
+    acc = {"zam": "#FF3B45", "indirim": "#2BD47D"}.get(durum, "#E9C46A")
+    etiket = {"zam": "ZAM", "indirim": "İNDİRİM"}.get(durum, "GÜNCEL FİYAT")
+    def chip(v):
+        if not v:
+            return ""
+        up = not str(v).startswith("-")
+        c = "#FF3B45" if up else "#2BD47D"
+        ok = "▲" if up else "▼"
+        txt = str(v).lstrip("+-")
+        return f'<div class="chg" style="color:{c};border-color:{c}55;background:{c}1f">{ok} {txt} ₺</div>'
+    rows = "".join(f"""<div class="r"><div class="bd">{PUMP_SVG}</div>
+      <div class="nm"><b>{x['name']}</b><span>{x.get('sub','')}</span></div>
+      <div class="rt"><div class="val">{x['val']}<i>₺</i></div>{chip(x.get('degisim'))}</div></div>""" for x in a["items"])
+    return f"""<html><head><style>{COMMON_CSS}
+body{{background:linear-gradient(170deg,#0A1B38 0%,#061126 50%,#02060E 100%);color:#fff}}
+.stripe{{position:absolute;left:-200px;top:300px;width:1600px;height:26px;background:{acc};opacity:.18;transform:rotate(-12deg)}}
+.stripe.s2{{top:350px;height:10px;opacity:.12}}
+.glow{{position:absolute;width:900px;height:900px;right:-420px;top:820px;border-radius:50%;background:radial-gradient(circle,{acc}40,transparent 65%)}}
+.tag{{position:absolute;top:390px;left:90px;background:{acc};color:{'#001630' if durum != 'zam' else '#fff'};font-weight:900;font-size:30px;letter-spacing:6px;padding:12px 28px;border-radius:14px;transform:skewX(-8deg)}}
+.head{{position:absolute;top:470px;left:90px;right:90px}}
+.head h1{{font-weight:900;font-size:96px;line-height:.98;letter-spacing:-2px}}
+.head p{{font-weight:600;font-size:32px;line-height:1.35;margin-top:24px;opacity:.85}}
+.head .dt{{font-weight:700;font-size:26px;letter-spacing:3px;margin-top:20px;color:{acc}}}
+.list{{position:absolute;top:960px;left:70px;right:70px;display:flex;flex-direction:column;gap:20px}}
+.r{{display:flex;align-items:center;gap:28px;padding:28px 38px;border-radius:34px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}}
+.bd{{flex:0 0 100px;height:100px;border-radius:30px;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center}}
+.nm{{flex:1}} .nm b{{display:block;font-weight:900;font-size:44px}} .nm span{{font-weight:600;font-size:24px;opacity:.6;letter-spacing:2px}}
+.rt{{text-align:right}}
+.val{{font-weight:900;font-size:70px;letter-spacing:-1px;line-height:1}} .val i{{font-style:normal;font-weight:700;font-size:40px;margin-left:8px;opacity:.75}}
+.chg{{display:inline-block;margin-top:10px;font-weight:800;font-size:26px;padding:6px 16px;border-radius:12px;border:2px solid}}
+.src{{position:absolute;top:1662px;left:90px;right:90px;text-align:center;font-size:23px;font-weight:600;opacity:.55}}
+.foot{{color:#fff;bottom:56px}} .foot span{{opacity:.55}}
+</style></head><body>
+<div class="stripe"></div><div class="stripe s2"></div><div class="glow"></div><div class="grain"></div>
+<img class="logo" src="{LOGO}">
+<div class="tag">AKARYAKIT · {etiket}</div>
+<div class="head"><h1>{a['baslik']}</h1><p>{a.get('aciklama','')}</p><div class="dt">{a.get('yururluk', d['date_long'])}</div></div>
+<div class="list">{rows}</div>
+<div class="src">{a.get('not','Osmaniye pompa fiyatlarıdır; istasyona göre küçük farklar olabilir.')}</div>
+<div class="foot"><b>@kadirligundem</b><div class="loc"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z" fill="#C8101A"/></svg>KADİRLİ, OSMANİYE</div></div>
+</body></html>"""
+
+PUMP_SVG = '<svg width="56" height="56" viewBox="0 0 24 24"><path d="M4 3h9a1 1 0 0 1 1 1v8h1.5A2.5 2.5 0 0 1 18 14.5V18a1 1 0 0 0 2 0V9.4l-2.7-2.7 1.4-1.4 3 3a1 1 0 0 1 .3.7V18a3 3 0 0 1-6 0v-3.5a.5.5 0 0 0-.5-.5H14v6h1v2H2v-2h1V4a1 1 0 0 1 1-1zm1.5 2v5h6V5h-6z" fill="#fff"/></svg>'
+
+ALL_PAGES = {"akaryakit": akaryakit_html, "uyari": uyari_html, "deprem": deprem_html,"hava": weather_html, "eczane": pharmacy_html, "doviz": fx_html, "haber": haber_html}
 
 TEXTURES = {
  "diagonal": '<div style="position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(135deg,rgba(255,255,255,.045) 0 2px,transparent 2px 46px)"></div>',

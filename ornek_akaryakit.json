@@ -1,0 +1,17 @@
+{
+  "slug": "ORNEK",
+  "tag": "_test",
+  "date_long": "19 ARALIK 2026 · CUMARTESİ",
+  "akaryakit": {
+    "durum": "indirim",
+    "baslik": "Motorine<br>indirim geldi",
+    "aciklama": "ÖRNEK METİN: Motorinin litre fiyatı gece yarısından itibaren düşüyor. Benzin ve LPG fiyatları değişmedi.",
+    "yururluk": "20 ARALIK PAZAR 00.00'DAN İTİBAREN",
+    "items": [
+      {"name": "Benzin", "sub": "KURŞUNSUZ 95", "val": "00,00", "degisim": ""},
+      {"name": "Motorin", "sub": "DİZEL", "val": "00,00", "degisim": "-1,25"},
+      {"name": "LPG", "sub": "OTOGAZ", "val": "00,00", "degisim": "+0,40"}
+    ],
+    "not": "Osmaniye pompa fiyatlarıdır; istasyona göre küçük farklar olabilir."
+  }
+}
