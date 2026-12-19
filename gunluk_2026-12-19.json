@@ -1,0 +1,41 @@
+{
+  "slug": "2026-12-19",
+  "date_long": "19 ARALIK 2026 · CUMARTESİ",
+  "style": {"weather_top": "#35507a", "weather_glow": "rgba(190,210,255,.30)", "fx_glow": "rgba(200,16,26,.32)", "texture": "dots"},
+  "weather": {
+    "hi": 14, "lo": 2, "rain": 0, "wind": 8, "icon": "cloudy",
+    "cond": "Bulutlu ve kuru",
+    "cond_note": "Yağış beklenmiyor, sabah ve gece soğuk",
+    "next": [
+      {"day": "PAZAR", "icon": "cloudy", "hi": 15, "lo": 5},
+      {"day": "PAZARTESİ", "icon": "partly", "hi": 16, "lo": 4},
+      {"day": "SALI", "icon": "cloudy", "hi": 18, "lo": 5}
+    ]
+  },
+  "pharmacy": {
+    "from": "Cumartesi akşam",
+    "to": "Pazar sabah",
+    "list": [
+      {
+        "name": "Bozdoğan Eczanesi",
+        "address": "Tufanpaşa Mahallesi, 69.Sokak No:5/A Kadirli / Osmaniye<br>İlçe Tarım ve Orman Müdürlüğü yanı, 1 Nolu Aile Sağlığı Merkezi karşısı",
+        "phone": "0 (540) 717-01-44"
+      },
+      {
+        "name": "Vatan Eczanesi",
+        "address": "Cemalpaşa Mahallesi, Tevfik Pampal Caddesi No:8/B Kadirli / Osmaniye<br>Sumbas Yolu-Balıkçı karşısı",
+        "phone": "0 (532) 056-50-66"
+      }
+    ]
+  },
+  "fx": {
+    "time": "SABAH VERİLERİ",
+    "items": [
+      {"sym": "$", "name": "Dolar", "sub": "USD / TL", "val": "51,42", "gold": false},
+      {"sym": "€", "name": "Euro", "sub": "EUR / TL", "val": "54,88", "gold": false},
+      {"sym": "£", "name": "Sterlin", "sub": "GBP / TL", "val": "65,69", "gold": false},
+      {"sym": "Au", "name": "Gram Altın", "sub": "24 AYAR", "val": "6.030", "gold": true},
+      {"sym": "¼", "name": "Çeyrek Altın", "sub": "SERBEST PİYASA", "val": "10.004", "gold": true}
+    ]
+  }
+}
