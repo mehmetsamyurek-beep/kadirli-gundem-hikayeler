@@ -380,7 +380,8 @@ ALL_PAGES = {"akaryakit": akaryakit_html, "uyari": uyari_html, "deprem": deprem_
 
 TEXTURES = {
  "diagonal": '<div style="position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(135deg,rgba(255,255,255,.045) 0 2px,transparent 2px 46px)"></div>',
- "dots": '<div style="position:absolute;inset:0;pointer-events:none;background:radial-gradient(rgba(255,255,255,.09) 3px,transparent 4px) 0 0/44px 44px"></div>'}
+ "dots": '<div style="position:absolute;inset:0;pointer-events:none;background:radial-gradient(rgba(255,255,255,.09) 3px,transparent 4px) 0 0/44px 44px"></div>',
+ "grid": '<div style="position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(255,255,255,.04) 2px,transparent 2px) 0 0/60px 60px,linear-gradient(90deg,rgba(255,255,255,.04) 2px,transparent 2px) 0 0/60px 60px"></div>'}
 
 def main():
     global DATA

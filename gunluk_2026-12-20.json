@@ -1,0 +1,41 @@
+{
+  "slug": "2026-12-20",
+  "date_long": "20 ARALIK 2026 · PAZAR",
+  "style": {"weather_top": "#2a6f9e", "weather_glow": "rgba(255,215,120,.34)", "fx_glow": "rgba(212,168,70,.30)", "texture": "grid"},
+  "weather": {
+    "hi": 17, "lo": 3, "rain": 0, "wind": 5, "icon": "partly",
+    "cond": "Parçalı bulutlu",
+    "cond_note": "Yağış beklenmiyor, sabah ve gece soğuk",
+    "next": [
+      {"day": "PAZARTESİ", "icon": "clear", "hi": 18, "lo": 3},
+      {"day": "SALI", "icon": "cloudy", "hi": 20, "lo": 6},
+      {"day": "ÇARŞAMBA", "icon": "clear", "hi": 20, "lo": 8}
+    ]
+  },
+  "pharmacy": {
+    "from": "Pazar akşam",
+    "to": "Pazartesi sabah",
+    "list": [
+      {
+        "name": "Andırın Eczanesi",
+        "address": "7 Mart Mahallesi, Andırın Caddesi, 3 Nolu Sağlık Ocağı Karşısı 451 Sokak, Tel :03287185323 Kadirli / Osmaniye",
+        "phone": "0 (328) 718-53-23"
+      },
+      {
+        "name": "Çığşar Eczanesi",
+        "address": "Mıhçıoğlu Pastanesi Civarı-Yeni Adliye Bölgesi Bim-Şok Market Yanı Tel 0538 393 72 71 Kadirli / Osmaniye",
+        "phone": "0 (538) 393-72-71"
+      }
+    ]
+  },
+  "fx": {
+    "time": "SABAH VERİLERİ",
+    "items": [
+      {"sym": "$", "name": "Dolar", "sub": "USD / TL", "val": "51,42", "gold": false},
+      {"sym": "€", "name": "Euro", "sub": "EUR / TL", "val": "54,89", "gold": false},
+      {"sym": "£", "name": "Sterlin", "sub": "GBP / TL", "val": "65,70", "gold": false},
+      {"sym": "Au", "name": "Gram Altın", "sub": "24 AYAR", "val": "6.030", "gold": true},
+      {"sym": "¼", "name": "Çeyrek Altın", "sub": "SERBEST PİYASA", "val": "10.004", "gold": true}
+    ]
+  }
+}
