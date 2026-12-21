@@ -1,0 +1,41 @@
+{
+  "slug": "2026-12-22",
+  "date_long": "22 ARALIK 2026 · SALI",
+  "style": {
+    "weather_top": "#27618c",
+    "weather_glow": "rgba(255,180,100,.32)",
+    "fx_glow": "rgba(70,190,210,.28)",
+    "texture": "dots"
+  },
+  "weather": {
+    "hi": 19,
+    "lo": 5,
+    "rain": 0,
+    "wind": 10,
+    "icon": "partly",
+    "cond": "Parçalı bulutlu",
+    "cond_note": "Yağış beklenmiyor, sabah serin, öğlen ılık",
+    "next": [
+      {"day": "ÇARŞAMBA", "icon": "partly", "hi": 21, "lo": 6},
+      {"day": "PERŞEMBE", "icon": "partly", "hi": 22, "lo": 10},
+      {"day": "CUMA", "icon": "cloudy", "hi": 22, "lo": 15}
+    ]
+  },
+  "fx": {
+    "time": "GECE 00.40 VERİLERİ",
+    "items": [
+      {"sym": "$", "name": "Dolar", "sub": "USD / TL", "val": "51,44", "gold": false},
+      {"sym": "€", "name": "Euro", "sub": "EUR / TL", "val": "55,09", "gold": false},
+      {"sym": "£", "name": "Sterlin", "sub": "GBP / TL", "val": "65,77", "gold": false},
+      {"sym": "Au", "name": "Gram Altın", "sub": "24 AYAR", "val": "5.983", "gold": true},
+      {"sym": "¼", "name": "Çeyrek Altın", "sub": "SERBEST PİYASA", "val": "9.915", "gold": true}
+    ]
+  },
+  "pharmacy": {
+    "name": "Mustafa Olcar Eczanesi",
+    "address": "Devlet Hastanesi Karşısıdiyaliz Kapısı Çıkışı Tel 0532 113 75 44 Kadirli / Osmaniye",
+    "phone": "0 (532) 113-75-44",
+    "from": "Salı akşam",
+    "to": "Çarşamba sabah"
+  }
+}
