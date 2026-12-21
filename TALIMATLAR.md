@@ -88,6 +88,9 @@ Bu dosya @kadirligundem Instagram hesabının günlük hikâyelerini hazırlayan
 - Tekrar önleme: her hazırlanan/atlanan konu `durum/gonderilen_haberler.json`'a link + "#ulusal-YYYY-AA-GG-<konu>" anahtarıyla eklenir. Aynı konu daha önce gönderildiyse tekrar yapılmaz (yeni gelişme – ör. zam yürürlüğe girdi, tutar değişti – varsa yapılabilir). Tarama başına en fazla 3 kart.
 - Onaysız paylaşım yine YOK. Yeni ve uygun bir gelişme yoksa hiçbir şey yazılmaz, bildirim gönderilmez.
 
+## ÖNCE PLAN, SONRA VİDEO (21 Aralık 2026, kullanıcı kuralı)
+- Kullanıcı video/haber istediğinde hemen video üretilmez. Önce aday haberlerin kısa planı gönderilir (her biri için: konu, yer, tarih/saat, kaynak link, videonun durumu – sesli/sessiz, süre, logo). Kullanıcı hangilerini seçerse/onaylarsa yalnızca onlar hazırlanır.
+
 ## TEK ŞABLON KURALI – KRİSTAL PANEL (12 Aralık 2026, kullanıcı kuralı – HER ŞEYDEN ÖNCE GELİR)
 - Bundan sonra **tüm haber hikâyeleri ve gönderileri** (saatlik taramada hazırlanan fotoğraflı/fotoğrafsız haber kartları ve videolar, ayrıca **kullanıcının kendisinin gönderdiği her görsel veya video**) aynı kristal panel şablonuyla hazırlanır: medya üstte (yatayda solda), kristal desenli kırmızı panelde beyaz eğik kategori etiketi + kırmızı nokta, büyük beyaz başlık, kısa beyaz ayraç, 2–3 cümlelik özet, en altta kutusuz ters renk Kadirli Gündem logosu; medya alanının ortasında %20 filigran. Hashtag/çizgi/beğen-paylaş-kaydet YOK.
 - Haber kartı (fotoğraf): `python3 panel_sablon.py hikayeler/YYYY-AA-GG/<dosya>.jpg --foto <foto> --baslik "…" --ozet "…" --kategori "GÜNDEM|SON DAKİKA|…" --bicim dikey` (foto yoksa `--foto` verilmez → fotoğrafsız kart). Eski `render.py` haber kartı artık KULLANILMAZ (Hava durumu, nöbetçi eczane, döviz/altın ve meteorolojik uyarı kartları ESKİ DÜZENDE, `render.py` ile devam eder – kullanıcı 12 Aralık 2026'da teyit etti.).
