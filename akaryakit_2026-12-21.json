@@ -1,0 +1,17 @@
+{
+  "slug": "2026-12-21",
+  "tag": "_akaryakit_1",
+  "date_long": "21 ARALIK 2026 · PAZARTESİ",
+  "akaryakit": {
+    "durum": "zam",
+    "baslik": "Motorine<br>zam bekleniyor",
+    "aciklama": "Motorinin litresine bu gece yarısından itibaren 3,15 TL zam gelmesi bekleniyor. Benzin ve LPG fiyatlarında değişiklik beklenmiyor.",
+    "yururluk": "22 ARALIK SALI 00.00'DAN İTİBAREN (BEKLENİYOR)",
+    "items": [
+      {"name": "Benzin", "sub": "KURŞUNSUZ 95", "val": "76,70", "degisim": ""},
+      {"name": "Motorin", "sub": "DİZEL", "val": "87,80", "degisim": "+3,15"},
+      {"name": "LPG", "sub": "OTOGAZ", "val": "47,34", "degisim": ""}
+    ],
+    "not": "Osmaniye merkez güncel pompa fiyatlarıdır; zamla motorin yaklaşık 90,95 TL olur."
+  }
+}
