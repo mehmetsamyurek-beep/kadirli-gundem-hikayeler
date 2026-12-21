@@ -1,25 +1,86 @@
 {
   "slug": "2026-12-21",
   "date_long": "21 ARALIK 2026 · PAZARTESİ",
-  "style": {"weather_top": "#3a5d8f", "weather_glow": "rgba(255,200,120,.30)", "fx_glow": "rgba(90,170,230,.28)", "texture": "diagonal"},
+  "style": {
+    "weather_top": "#3a5d8f",
+    "weather_glow": "rgba(255,200,120,.30)",
+    "fx_glow": "rgba(90,170,230,.28)",
+    "texture": "diagonal"
+  },
   "weather": {
-    "hi": 17, "lo": 3, "rain": 0, "wind": 8, "icon": "partly",
+    "hi": 17,
+    "lo": 3,
+    "rain": 0,
+    "wind": 8,
+    "icon": "partly",
     "cond": "Parçalı bulutlu",
     "cond_note": "Yağış beklenmiyor, sabah serin, öğlen ılık",
     "next": [
-      {"day": "SALI", "icon": "partly", "hi": 20, "lo": 6},
-      {"day": "ÇARŞAMBA", "icon": "partly", "hi": 20, "lo": 8},
-      {"day": "PERŞEMBE", "icon": "partly", "hi": 21, "lo": 11}
+      {
+        "day": "SALI",
+        "icon": "partly",
+        "hi": 20,
+        "lo": 6
+      },
+      {
+        "day": "ÇARŞAMBA",
+        "icon": "partly",
+        "hi": 20,
+        "lo": 8
+      },
+      {
+        "day": "PERŞEMBE",
+        "icon": "partly",
+        "hi": 21,
+        "lo": 11
+      }
     ]
   },
   "fx": {
     "time": "SABAH VERİLERİ",
     "items": [
-      {"sym": "$", "name": "Dolar", "sub": "USD / TL", "val": "51,45", "gold": false},
-      {"sym": "€", "name": "Euro", "sub": "EUR / TL", "val": "55,01", "gold": false},
-      {"sym": "£", "name": "Sterlin", "sub": "GBP / TL", "val": "65,79", "gold": false},
-      {"sym": "Au", "name": "Gram Altın", "sub": "24 AYAR", "val": "6.056", "gold": true},
-      {"sym": "¼", "name": "Çeyrek Altın", "sub": "SERBEST PİYASA", "val": "10.010", "gold": true}
+      {
+        "sym": "$",
+        "name": "Dolar",
+        "sub": "USD / TL",
+        "val": "51,45",
+        "gold": false
+      },
+      {
+        "sym": "€",
+        "name": "Euro",
+        "sub": "EUR / TL",
+        "val": "55,01",
+        "gold": false
+      },
+      {
+        "sym": "£",
+        "name": "Sterlin",
+        "sub": "GBP / TL",
+        "val": "65,79",
+        "gold": false
+      },
+      {
+        "sym": "Au",
+        "name": "Gram Altın",
+        "sub": "24 AYAR",
+        "val": "6.056",
+        "gold": true
+      },
+      {
+        "sym": "¼",
+        "name": "Çeyrek Altın",
+        "sub": "SERBEST PİYASA",
+        "val": "10.010",
+        "gold": true
+      }
     ]
+  },
+  "pharmacy": {
+    "name": "Can Eczanesi",
+    "address": "Şehit Mustafa Yağız Mahallesi, Arslantaş Caddesi No:119/A Kadirli / Osmaniye<br>Karatepe Yolu üzeri, Halet Çambel İlkokulu arkası, 5 Nolu Aile Sağlığı Merkezi karşısı",
+    "phone": "0 (328) 802-66-17",
+    "from": "Pazartesi akşam",
+    "to": "Salı sabah"
   }
 }
