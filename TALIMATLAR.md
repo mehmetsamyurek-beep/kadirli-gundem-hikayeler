@@ -60,6 +60,7 @@ Bu dosya @kadirligundem Instagram hesabının günlük hikâyelerini hazırlayan
   - Aynı olayı diğer yerel sitelerde de ara; başka bir sitede 2 günden daha önce çıkmışsa ESKİDİR → atla. (Daha önce başka sitede çıkıp bizim gönderilen listemizde olan olay zaten tekrar gönderilmez.)
   - Kurum paylaşımına dayanan haberlerde (belediye/valilik/borsa paylaşımı) paylaşımın tarihi belli değilse ve olayın bugün olduğu anlaşılmıyorsa hazırlama.
   - Atlanan eski haberleri `gonderilen_haberler.json`'a "(atlandı: eski haber – olay tarihi …)" diye işle.
+  - **22 Aralık 2026, kullanıcı kuralı ("Eski haberleri alma bir daha"):** Bu kural kullanıcıya sunulan HABER LİSTELERİ ve öneriler için de geçerlidir (ör. "Osmaniye'den güzel haber var mı" sorusuna verilen liste). Her haberin sayfası açılıp yayın tarihi ve olay tarihi doğrulanmadan listeye konmaz; tarihi doğrulanamayan veya 2 günden eski haber listelenmez, "tarih doğrulanamadı" notuyla bile önerilmez. Listede her haberin yanında yayın tarihi yazılır.
 - **Yeni haber yoksa hiçbir şey yazma, bildirim gönderme** – oturumu sessizce bitir.
 
 ## Elektrik ve su kesintileri – YALNIZCA KADİRLİ (13 Aralık 2026, kullanıcı kuralı)
