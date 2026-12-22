@@ -107,6 +107,9 @@ def sansur(metin):
     return _SANSUR.sub(lambda m: m.group(0)[0] + "*" + m.group(0)[2:], metin)
 
 
+BASLIK_OLCEK = 1.0  # --baslik-olcek ile büyütülür (kullanıcı 'büyük puntolu başlık' isterse)
+
+
 def html_sablon(baslik, ozet, kategori, logo_uri, desen="kristal", bicim="dikey", medya_uri=None):
     baslik, ozet = sansur(baslik), sansur(ozet)
     e = html.escape
@@ -152,7 +155,7 @@ body{{position:relative;font-family:M,'Inter',sans-serif;-webkit-font-smoothing:
 .etiket .nokta{{width:{int(18*o)}px;height:{int(18*o)}px;border-radius:50%;background:#d3132f;box-shadow:0 0 0 {int(6*o)}px rgba(211,19,47,.18)}}
 .etiket span{{font-weight:800;font-size:{int(38*o)}px;letter-spacing:2px;color:#a80d1f}}
 .icerik{{position:absolute;{icerik_pos}}}
-h1{{font-weight:800;font-size:{int(78*o)}px;line-height:1.08;letter-spacing:-1px;color:#fff;text-shadow:0 4px 22px rgba(0,0,0,.25)}}
+h1{{font-weight:800;font-size:{int(78*o*BASLIK_OLCEK)}px;line-height:1.08;letter-spacing:-1px;color:#fff;text-shadow:0 4px 22px rgba(0,0,0,.25)}}
 .ayrac{{width:{int(110*o)}px;height:{max(5,int(7*o))}px;background:#fff;margin:{int(34*o)}px 0 {int(28*o)}px;border-radius:2px}}
 p{{font-family:'Inter',M,sans-serif;font-weight:500;font-size:{int(37*o)}px;line-height:1.42;color:rgba(255,255,255,.90)}}
 .logo{{position:absolute;{logo_pos};display:flex;justify-content:center}}
@@ -233,6 +236,8 @@ if __name__ == "__main__":
     ap.add_argument("--baslik", required=True); ap.add_argument("--ozet", default="")
     ap.add_argument("--kategori", default="GÜNDEM"); ap.add_argument("--bicim", default="dikey", choices=list(BICIMLER))
     ap.add_argument("--desen", default="kristal")
+    ap.add_argument("--baslik-olcek", type=float, default=1.0, help="Başlık puntosu çarpanı (ör. 1.4 = büyük punto)")
     a = ap.parse_args()
+    BASLIK_OLCEK = a.baslik_olcek
     foto_kart(a.foto, a.baslik, a.ozet, a.kategori, a.cikti, a.desen, a.bicim)
     print(a.cikti, "hazır")
