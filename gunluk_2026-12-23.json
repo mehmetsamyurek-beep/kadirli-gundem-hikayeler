@@ -1,0 +1,41 @@
+{
+  "slug": "2026-12-23",
+  "date_long": "23 ARALIK 2026 · ÇARŞAMBA",
+  "style": {
+    "weather_top": "#2e6496",
+    "weather_glow": "rgba(255,200,100,.32)",
+    "fx_glow": "rgba(70,195,205,.28)",
+    "texture": "dots"
+  },
+  "weather": {
+    "hi": 21,
+    "lo": 6,
+    "rain": 0,
+    "wind": 10,
+    "icon": "partly",
+    "cond": "Parçalı bulutlu",
+    "cond_note": "Sabah soğuk, öğlen ılık; cumartesi sağanak bekleniyor",
+    "next": [
+      {"day": "PERŞEMBE", "icon": "partly", "hi": 22, "lo": 10},
+      {"day": "CUMA", "icon": "cloudy", "hi": 22, "lo": 15},
+      {"day": "CUMARTESİ", "icon": "rain", "hi": 18, "lo": 13}
+    ]
+  },
+  "fx": {
+    "time": "SABAH 07.40 VERİLERİ",
+    "items": [
+      {"sym": "$", "name": "Dolar", "sub": "USD / TL", "val": "51,50", "gold": false},
+      {"sym": "€", "name": "Euro", "sub": "EUR / TL", "val": "55,20", "gold": false},
+      {"sym": "£", "name": "Sterlin", "sub": "GBP / TL", "val": "66,01", "gold": false},
+      {"sym": "Au", "name": "Gram Altın", "sub": "24 AYAR", "val": "5.941", "gold": true},
+      {"sym": "¼", "name": "Çeyrek Altın", "sub": "SERBEST PİYASA", "val": "9.882", "gold": true}
+    ]
+  },
+  "pharmacy": {
+    "name": "Bal Eczanesi",
+    "address": "Osman Nuri Saygılı Caddesi, No:157<br>Hamam Civarı Tel 0328 718 00 40<br>Kadirli / Osmaniye",
+    "phone": "0 (328) 718-00-40",
+    "from": "Çarşamba akşam",
+    "to": "Perşembe sabah"
+  }
+}
