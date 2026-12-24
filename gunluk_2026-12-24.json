@@ -1,0 +1,41 @@
+{
+  "slug": "2026-12-24",
+  "date_long": "24 ARALIK 2026 · PERŞEMBE",
+  "style": {
+    "weather_top": "#3b5f86",
+    "weather_glow": "rgba(225,232,245,.30)",
+    "fx_glow": "rgba(200,16,26,.26)",
+    "texture": "diagonal"
+  },
+  "weather": {
+    "hi": 22,
+    "lo": 9,
+    "rain": 0,
+    "wind": 16,
+    "icon": "cloudy",
+    "cond": "Bulutlu",
+    "cond_note": "Ilık ve kuru bir gün; cumartesi yağmur ihtimali var",
+    "next": [
+      {"day": "CUMA", "icon": "cloudy", "hi": 22, "lo": 13},
+      {"day": "CUMARTESİ", "icon": "rain", "hi": 18, "lo": 10},
+      {"day": "PAZAR", "icon": "partly", "hi": 18, "lo": 8}
+    ]
+  },
+  "fx": {
+    "time": "SABAH 07.32 VERİLERİ",
+    "items": [
+      {"sym": "$", "name": "Dolar", "sub": "USD / TL", "val": "51,64", "gold": false},
+      {"sym": "€", "name": "Euro", "sub": "EUR / TL", "val": "55,23", "gold": false},
+      {"sym": "£", "name": "Sterlin", "sub": "GBP / TL", "val": "66,09", "gold": false},
+      {"sym": "Au", "name": "Gram Altın", "sub": "24 AYAR", "val": "6.040", "gold": true},
+      {"sym": "¼", "name": "Çeyrek Altın", "sub": "SERBEST PİYASA", "val": "10.075", "gold": true}
+    ]
+  },
+  "pharmacy": {
+    "name": "Ozan Eczanesi",
+    "address": "Mıhçıoğlu Pastanesi Civarı-Yeni Adliye Bölgesi<br>Bim-Şok Market Yanı Tel 0535 047 46 77<br>Kadirli / Osmaniye",
+    "phone": "0 (535) 047-46-77",
+    "from": "Perşembe akşam",
+    "to": "Cuma sabah"
+  }
+}
