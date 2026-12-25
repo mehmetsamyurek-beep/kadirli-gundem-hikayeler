@@ -1,0 +1,41 @@
+{
+  "slug": "2026-12-25",
+  "date_long": "25 ARALIK 2026 · CUMA",
+  "style": {
+    "weather_top": "#2f5a7a",
+    "weather_glow": "rgba(255,190,140,.30)",
+    "fx_glow": "rgba(120,200,150,.26)",
+    "texture": "dots"
+  },
+  "weather": {
+    "hi": 22,
+    "lo": 13,
+    "rain": 5,
+    "wind": 21,
+    "icon": "cloudy",
+    "cond": "Bulutlu",
+    "cond_note": "Gün boyu kuru ve ılık; yarın yağmur ihtimali var",
+    "next": [
+      {"day": "CUMARTESİ", "icon": "rain", "hi": 17, "lo": 12},
+      {"day": "PAZAR", "icon": "cloudy", "hi": 18, "lo": 9},
+      {"day": "PAZARTESİ", "icon": "rain", "hi": 15, "lo": 8}
+    ]
+  },
+  "fx": {
+    "time": "SABAH 07.30 VERİLERİ",
+    "items": [
+      {"sym": "$", "name": "Dolar", "sub": "USD / TL", "val": "51,62", "gold": false},
+      {"sym": "€", "name": "Euro", "sub": "EUR / TL", "val": "55,30", "gold": false},
+      {"sym": "£", "name": "Sterlin", "sub": "GBP / TL", "val": "66,25", "gold": false},
+      {"sym": "Au", "name": "Gram Altın", "sub": "24 AYAR", "val": "6.036", "gold": true},
+      {"sym": "¼", "name": "Çeyrek Altın", "sub": "SERBEST PİYASA", "val": "9.930", "gold": true}
+    ]
+  },
+  "pharmacy": {
+    "name": "Yedi Mart Eczanesi",
+    "address": "Andırın Caddesi, Tek Karşısı<br>Tel 0 328 718 20 57<br>Kadirli / Osmaniye",
+    "phone": "0 (328) 718-20-57",
+    "from": "Cuma akşam",
+    "to": "Cumartesi sabah"
+  }
+}

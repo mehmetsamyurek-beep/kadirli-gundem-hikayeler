@@ -116,7 +116,7 @@ def pharmacy_html(d):
     extra_css = MULTI_CSS if multi else ""
     if multi and sum(len(x.get("address", "")) for x in p["list"]) > 150:  # uzun adresli çoklu liste: düzeni yukarı al
         extra_css += ".badge{top:340px}.title{top:505px}.card.multi{top:765px}"
-    if not multi and len(p.get("address", "")) > 85:  # uzun adres: tek eczane kartını sıkılaştır
+    if not multi and (len(p.get("address", "")) > 85 or (len(p.get("address", "")) > 60 and len(p.get("name", "")) > 14)):  # uzun adres ya da iki satırlık ad + üç satır adres: tek eczane kartını sıkılaştır
         extra_css = ".card{top:930px;padding:54px 60px 48px}.card h2{font-size:76px;margin:14px 0 26px}.row{font-size:30px;margin-bottom:22px}.phone{padding:26px 34px;font-size:52px}.time{margin-top:26px}"
     card_html = pharmacy_multi_body(p) if multi else f"""<div class="card">
  <div class="lbl">BU GECE AÇIK</div>
