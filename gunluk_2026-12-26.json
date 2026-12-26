@@ -1,0 +1,41 @@
+{
+  "slug": "2026-12-26",
+  "date_long": "26 ARALIK 2026 · CUMARTESİ",
+  "style": {"weather_top": "#3d5468", "weather_glow": "rgba(150,200,240,.30)", "fx_glow": "rgba(90,150,230,.28)", "texture": "diagonal"},
+  "weather": {
+    "hi": 16, "lo": 11, "rain": 85, "wind": 16, "icon": "rain",
+    "cond": "Yağmurlu",
+    "cond_note": "Gün boyu aralıklı yağmur; şemsiyenizi unutmayın",
+    "next": [
+      {"day": "PAZAR", "icon": "drizzle", "hi": 17, "lo": 9},
+      {"day": "PAZARTESİ", "icon": "rain", "hi": 14, "lo": 9},
+      {"day": "SALI", "icon": "cloudy", "hi": 13, "lo": 7}
+    ]
+  },
+  "pharmacy": {
+    "from": "Cumartesi akşam",
+    "to": "Pazar sabah",
+    "list": [
+      {
+        "name": "Cemalpaşa Eczanesi",
+        "address": "Sumbas Yolu 4 Nolu Sağlık Ocağı Karşısı (Mezarlık Arkası)<br>Tel 0328 718 26 66 Kadirli / Osmaniye",
+        "phone": "0 (531) 978-01-80"
+      },
+      {
+        "name": "Yonca Eczanesi",
+        "address": "7 Mart Mahallesi, Andırın Caddesi, 451 Sokak, No:13/B<br>3 Nolu Sağlık Ocağı Karşısı Tel 0328 717 10 70 Kadirli / Osmaniye",
+        "phone": "0 (328) 717-10-70"
+      }
+    ]
+  },
+  "fx": {
+    "time": "SABAH VERİLERİ",
+    "items": [
+      {"sym": "$", "name": "Dolar", "sub": "USD / TL", "val": "51,62", "gold": false},
+      {"sym": "€", "name": "Euro", "sub": "EUR / TL", "val": "55,30", "gold": false},
+      {"sym": "£", "name": "Sterlin", "sub": "GBP / TL", "val": "66,25", "gold": false},
+      {"sym": "Au", "name": "Gram Altın", "sub": "24 AYAR", "val": "6.036", "gold": true},
+      {"sym": "¼", "name": "Çeyrek Altın", "sub": "SERBEST PİYASA", "val": "9.957", "gold": true}
+    ]
+  }
+}
