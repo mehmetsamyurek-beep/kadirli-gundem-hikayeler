@@ -3,7 +3,7 @@
 
 - Video alanının üzerinde sürekli yer değiştiren yarı saydam Kadirli Gündem logosu + @kadirligundem
   (kırpılarak ya da tek bölge bulanıklaştırılarak atılamaz).
-- Video alanının sol üstünde "ÖZEL GÖRÜNTÜ | KADİRLİ GÜNDEM" etiketi.
+- Video alanının sol üstünde "ÖZEL GÖRÜNTÜ" etiketi.
 
 Kullanım: python3 ozel_goruntu.py girdi.mp4 cikti.mp4 [--bicim dikey|34|yatay]
 `video_hikaye.py` çıktısına uygulanır (panelli son video).
@@ -28,7 +28,7 @@ def _font(size, wght=800):
     return f
 
 
-def filigran_png(path, genislik=380, saydamlik=0.38):
+def filigran_png(path, genislik=380, saydamlik=0.22):
     lg = Image.open(LOGO).convert("RGBA")
     lg = lg.resize((genislik, int(lg.height * genislik / lg.width)), Image.LANCZOS)
     f = _font(30, 700)
@@ -46,17 +46,14 @@ def filigran_png(path, genislik=380, saydamlik=0.38):
 
 
 def etiket_png(path):
-    f1, f2 = _font(30, 800), _font(30, 800)
-    t1, t2 = "ÖZEL GÖRÜNTÜ", "KADİRLİ GÜNDEM"
-    w1, w2 = int(f1.getlength(t1)), int(f2.getlength(t2))
+    f = _font(30, 800)
+    t = "ÖZEL GÖRÜNTÜ"
+    w = int(f.getlength(t))
     p, h = 18, 56
-    W = w1 + w2 + 4 * p
-    im = Image.new("RGBA", (W, h), (0, 0, 0, 0))
+    im = Image.new("RGBA", (w + 2 * p, h), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
-    d.rectangle([0, 0, w1 + 2 * p, h], fill=(211, 19, 47, 235))
-    d.rectangle([w1 + 2 * p, 0, W, h], fill=(255, 255, 255, 235))
-    d.text((p, 10), t1, font=f1, fill=(255, 255, 255, 255))
-    d.text((w1 + 3 * p, 10), t2, font=f2, fill=(168, 13, 31, 255))
+    d.rectangle([0, 0, w + 2 * p, h], fill=(211, 19, 47, 235))
+    d.text((p, 10), t, font=f, fill=(255, 255, 255, 255))
     im.save(path)
 
 
