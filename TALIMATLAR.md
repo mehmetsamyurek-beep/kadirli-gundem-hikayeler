@@ -16,6 +16,7 @@ Bu dosya @kadirligundem Instagram hesabının günlük hikâyelerini hazırlayan
 
 ## SANSÜRLÜ KELİMELER (14 Aralık 2026, kullanıcı kuralı)
 - Kartlarda ve videolarda **"yaralı", "ölü", "kaza"** kelimelerine (ve türevlerine: yaralandı, yaralılar, kazada, kazaya, ölüm, öldü …) **her zaman** sansür eklenir: ikinci harf `*` olur → `y*ralı`, `y*ralandı`, `k*za`, `k*zada`, `ö*ü`, `ö*dü`, `ö*üm`.
+- **27 Aralık 2026 eki (kullanıcı):** "silah", "vurul-", "saldırı" kelimeleri ve türevleri de sansürlenir → `s*lah`, `s*lahla`, `v*ruldu`, `s*ldırı`. Seslendirmede kelimeler normal okunur, sansür yalnızca yazıda (kart, video paneli, açıklama).
 - `panel_sablon.py` bunu otomatik yapar (`sansur()` – başlık ve özete uygulanır; `video_hikaye.py` panel de aynı fonksiyonu kullanır). "kazan/kazandı" gibi ilgisiz kelimelere dokunmaz. Paylaşım açıklamalarında (caption) da aynı sansür elle uygulanır.
 
 ## FOTOĞRAFSIZ KART YOK + YÜZ/KAFA KESİLMEZ (13 Aralık 2026, kullanıcı kuralı – bu dosyadaki ve görev istemindeki "fotoğrafsız kart" ifadelerinin hepsinin yerine geçer)
