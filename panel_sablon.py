@@ -237,7 +237,13 @@ if __name__ == "__main__":
     ap.add_argument("--kategori", default="GÜNDEM"); ap.add_argument("--bicim", default="dikey", choices=list(BICIMLER))
     ap.add_argument("--desen", default="kristal")
     ap.add_argument("--baslik-olcek", type=float, default=1.0, help="Başlık puntosu çarpanı (ör. 1.4 = büyük punto)")
+    ap.add_argument("--tam", action="store_true", help="Fotoğraf kırpılmadan tümüyle görünür: medya alanı fotoğrafın oranına göre ayarlanır, panel altına kayar (yalnızca alt panelli biçimler)")
     a = ap.parse_args()
+    if a.tam and a.foto and BICIMLER[a.bicim]["yon"] == "alt":
+        b = dict(BICIMLER[a.bicim]); fw, fh = Image.open(a.foto).size
+        mh = min(round(b["W"] * fh / fw), b["H"] - 520)
+        b["medya"] = (0, 0, b["W"], mh); b["panel"] = (0, mh, b["W"], b["H"] - mh)
+        BICIMLER[a.bicim] = b
     BASLIK_OLCEK = a.baslik_olcek
     foto_kart(a.foto, a.baslik, a.ozet, a.kategori, a.cikti, a.desen, a.bicim)
     print(a.cikti, "hazır")
