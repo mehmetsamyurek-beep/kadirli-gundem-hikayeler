@@ -28,7 +28,7 @@ def _font(size, wght=800):
     return f
 
 
-def filigran_png(path, genislik=380, saydamlik=0.10):
+def filigran_png(path, genislik=380, saydamlik=0.06):
     lg = Image.open(LOGO).convert("RGBA")
     lg = lg.resize((genislik, int(lg.height * genislik / lg.width)), Image.LANCZOS)
     f = _font(30, 700)
