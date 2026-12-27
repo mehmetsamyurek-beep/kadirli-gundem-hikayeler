@@ -127,3 +127,8 @@ Bu dosya @kadirligundem Instagram hesabının günlük hikâyelerini hazırlayan
   - Mümkünse logosuz temiz video bul (ör. X/Twitter paylaşımları yt-dlp ile iniyor).
 - Kontrol: `ffmpeg -ss 2 -i video.mp4 -frames:v 1 kare.jpg` ile birkaç kare al, Read ile bak (filigran, başlık, ajans logosu olmaması).
 - Paylaşım: commit hash'li raw link ile `create_story` → `params {"video_url": "<raw link>"}`. Reels için `create_video_post` (video_url + caption). Bilgisayara da `Hikayeler\YYYY-AA-GG\` altına yazılır. Onaysız paylaşım yine YOK.
+
+## SESLENDİRME – KALICI SPİKER (28 Aralık 2026, kullanıcı seçimi)
+- Tüm haber videolarında seslendirme **yalnızca** ElevenLabs "Kadirli Gündem Haber Spikeri" sesiyle yapılır: `voice_id DjvcUBoaty2uzwAMFXys`, model `eleven_v3` (gerekirse başa `[energetic]` etiketi). Cavit sesleri (TV Presenter, Energetic vb.) ve diğer sesler KULLANILMAZ (kullanıcı başka ses istemedikçe).
+- Seslendirme metni kendi cümlelerimizle; kelimeler normal okunur, sansür yalnızca yazıda.
+- Kullanıcı videosunda ilk 2–3 sn orijinal ses (bağırış/kalabalık) yalnız duyulur, sonra spiker girer ve ortam sesi ~%22'ye düşürülür.
