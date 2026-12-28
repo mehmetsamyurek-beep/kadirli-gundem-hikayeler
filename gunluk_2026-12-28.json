@@ -1,0 +1,36 @@
+{
+  "slug": "2026-12-28",
+  "date_long": "28 ARALIK 2026 · PAZARTESİ",
+  "style": {"weather_top": "#234a63", "weather_glow": "rgba(120,190,235,.30)", "fx_glow": "rgba(120,210,180,.24)", "texture": "dots"},
+  "weather": {
+    "hi": 13, "lo": 9, "rain": 98, "wind": 9, "icon": "rain",
+    "cond": "Yağmurlu",
+    "cond_note": "Gün boyu yağmur bekleniyor; şemsiyenizi unutmayın",
+    "next": [
+      {"day": "SALI", "icon": "drizzle", "hi": 14, "lo": 8},
+      {"day": "ÇARŞAMBA", "icon": "cloudy", "hi": 17, "lo": 5},
+      {"day": "PERŞEMBE", "icon": "cloudy", "hi": 16, "lo": 3}
+    ]
+  },
+  "pharmacy": {
+    "from": "Pazartesi akşam",
+    "to": "Salı sabah",
+    "list": [
+      {
+        "name": "Güzin Eczanesi",
+        "address": "Tufanpaşa Mahallesi, 1 Nolu Asm Karşısı Ilçe Tarım Civarı Tel 0328 717 81 17 Kadirli / Osmaniye",
+        "phone": "0 (328) 717-81-17"
+      }
+    ]
+  },
+  "fx": {
+    "time": "SABAH VERİLERİ",
+    "items": [
+      {"sym": "$", "name": "Dolar", "sub": "USD / TL", "val": "51,65", "gold": false},
+      {"sym": "€", "name": "Euro", "sub": "EUR / TL", "val": "55,20", "gold": false},
+      {"sym": "£", "name": "Sterlin", "sub": "GBP / TL", "val": "65,96", "gold": false},
+      {"sym": "Au", "name": "Gram Altın", "sub": "24 AYAR", "val": "5.973", "gold": true},
+      {"sym": "¼", "name": "Çeyrek Altın", "sub": "SERBEST PİYASA", "val": "9.855", "gold": true}
+    ]
+  }
+}
