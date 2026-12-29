@@ -1,0 +1,36 @@
+{
+  "slug": "2026-12-29",
+  "date_long": "29 ARALIK 2026 · SALI",
+  "style": {"weather_top": "#1f4a5c", "weather_glow": "rgba(110,200,210,.30)", "fx_glow": "rgba(240,200,90,.24)", "texture": "diagonal"},
+  "weather": {
+    "hi": 12, "lo": 9, "rain": 90, "wind": 7, "icon": "rain",
+    "cond": "Sağanak yağışlı",
+    "cond_note": "Gün boyu aralıklı sağanak bekleniyor; şemsiyenizi unutmayın",
+    "next": [
+      {"day": "ÇARŞAMBA", "icon": "drizzle", "hi": 16, "lo": 6},
+      {"day": "PERŞEMBE", "icon": "clear", "hi": 14, "lo": 3},
+      {"day": "CUMA", "icon": "clear", "hi": 14, "lo": 3}
+    ]
+  },
+  "pharmacy": {
+    "from": "Salı akşam",
+    "to": "Çarşamba sabah",
+    "list": [
+      {
+        "name": "Ova Eczanesi",
+        "address": "Atatürk Caddesi, No:42/8 Vakıfbank Karşısı Tel 0328 717 18 47 Kadirli / Osmaniye",
+        "phone": "0 (328) 717-18-47"
+      }
+    ]
+  },
+  "fx": {
+    "time": "SABAH VERİLERİ",
+    "items": [
+      {"sym": "$", "name": "Dolar", "sub": "USD / TL", "val": "51,69", "gold": false},
+      {"sym": "€", "name": "Euro", "sub": "EUR / TL", "val": "55,18", "gold": false},
+      {"sym": "£", "name": "Sterlin", "sub": "GBP / TL", "val": "66,11", "gold": false},
+      {"sym": "Au", "name": "Gram Altın", "sub": "24 AYAR", "val": "5.998", "gold": true},
+      {"sym": "¼", "name": "Çeyrek Altın", "sub": "SERBEST PİYASA", "val": "9.940", "gold": true}
+    ]
+  }
+}
