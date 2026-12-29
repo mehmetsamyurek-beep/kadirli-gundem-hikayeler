@@ -57,7 +57,7 @@ def etiket_png(path):
     im.save(path)
 
 
-def uygula(girdi, cikti, bicim="dikey"):
+def uygula(girdi, cikti, bicim="dikey", etiket=True):
     ax, ay, aw, ah = ALAN[bicim]
     with tempfile.TemporaryDirectory() as td:
         fp, ep = Path(td) / "f.png", Path(td) / "e.png"
@@ -67,7 +67,8 @@ def uygula(girdi, cikti, bicim="dikey"):
         x = f"{ax}+({aw}-{fw})*(0.5+0.45*sin(t*0.53))"
         y = f"{ay}+90+({ah}-{fh}-130)*(0.5+0.45*sin(t*0.37+1.3))"
         fc = (f"[0:v][1:v]overlay=x='{x}':y='{y}':eval=frame[a];"
-              f"[a][2:v]overlay=x={ax + 36}:y={ay + 150}[v]")
+              f"[a][2:v]overlay=x={ax + 36}:y={ay + 150}[v]") if etiket else \
+             (f"[0:v][1:v]overlay=x='{x}':y='{y}':eval=frame[v]")
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(girdi), "-loop", "1", "-i", str(fp),
                         "-loop", "1", "-i", str(ep), "-filter_complex", fc, "-map", "[v]", "-map", "0:a?",
                         "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
@@ -78,6 +79,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("girdi"); ap.add_argument("cikti")
     ap.add_argument("--bicim", default="dikey", choices=list(ALAN))
+    ap.add_argument("--etiketsiz", action="store_true", help="'ÖZEL GÖRÜNTÜ' etiketi olmadan yalnızca dolaşan logo (29 Aralık 2026, kullanıcı isteği)")
     a = ap.parse_args()
-    uygula(a.girdi, a.cikti, a.bicim)
+    uygula(a.girdi, a.cikti, a.bicim, not a.etiketsiz)
     print(a.cikti, "hazır")
