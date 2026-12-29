@@ -5,7 +5,7 @@
   "weather": {
     "hi": 12, "lo": 9, "rain": 90, "wind": 7, "icon": "rain",
     "cond": "Sağanak yağışlı",
-    "cond_note": "Gün boyu aralıklı sağanak bekleniyor; şemsiyenizi unutmayın",
+    "cond_note": "Aralıklı sağanak bekleniyor, şemsiyenizi unutmayın",
     "next": [
       {"day": "ÇARŞAMBA", "icon": "drizzle", "hi": 16, "lo": 6},
       {"day": "PERŞEMBE", "icon": "clear", "hi": 14, "lo": 3},
