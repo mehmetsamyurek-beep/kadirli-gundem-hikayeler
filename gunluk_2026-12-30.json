@@ -1,0 +1,36 @@
+{
+  "slug": "2026-12-30",
+  "date_long": "30 ARALIK 2026 · ÇARŞAMBA",
+  "style": {"weather_top": "#2a4560", "weather_glow": "rgba(255,190,120,.26)", "fx_glow": "rgba(200,120,230,.24)", "texture": "dots"},
+  "weather": {
+    "hi": 16, "lo": 6, "rain": 58, "wind": 22, "icon": "drizzle",
+    "cond": "Yer yer sağanak",
+    "cond_note": "Gün içinde aralıklı sağanak, yarından itibaren güneşli",
+    "next": [
+      {"day": "PERŞEMBE", "icon": "clear", "hi": 14, "lo": 3},
+      {"day": "CUMA", "icon": "clear", "hi": 14, "lo": 3},
+      {"day": "CUMARTESİ", "icon": "cloudy", "hi": 15, "lo": 6}
+    ]
+  },
+  "pharmacy": {
+    "from": "Çarşamba akşam",
+    "to": "Perşembe sabah",
+    "list": [
+      {
+        "name": "Yılmazyiğit Eczanesi",
+        "address": "Şehit Halis Şişman Mahallesi, Mezbahanenin 200 Metre Ilerisi Narlıkışla Yolutel:05368236787 Kadirli / Osmaniye",
+        "phone": "0 (536) 823-67-87"
+      }
+    ]
+  },
+  "fx": {
+    "time": "SABAH VERİLERİ",
+    "items": [
+      {"sym": "$", "name": "Dolar", "sub": "USD / TL", "val": "51,72", "gold": false},
+      {"sym": "€", "name": "Euro", "sub": "EUR / TL", "val": "55,09", "gold": false},
+      {"sym": "£", "name": "Sterlin", "sub": "GBP / TL", "val": "66,04", "gold": false},
+      {"sym": "Au", "name": "Gram Altın", "sub": "24 AYAR", "val": "5.899", "gold": true},
+      {"sym": "¼", "name": "Çeyrek Altın", "sub": "SERBEST PİYASA", "val": "9.777", "gold": true}
+    ]
+  }
+}
