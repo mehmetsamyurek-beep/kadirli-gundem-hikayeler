@@ -1,0 +1,17 @@
+{
+  "slug": "2026-12-30",
+  "tag": "_akaryakit_1",
+  "date_long": "30 ARALIK 2026 · ÇARŞAMBA",
+  "akaryakit": {
+    "durum": "indirim",
+    "baslik": "Motorine<br>indirim geliyor",
+    "aciklama": "Motorinin litresine bu gece yarısından itibaren 3,26 TL indirim bekleniyor. Benzin ve LPG fiyatları değişmiyor.",
+    "yururluk": "31 ARALIK PERŞEMBE 00.00'DAN İTİBAREN",
+    "items": [
+      {"name": "Benzin", "sub": "KURŞUNSUZ 95", "val": "79,10", "degisim": ""},
+      {"name": "Motorin", "sub": "DİZEL", "val": "87,74", "degisim": "-3,26"},
+      {"name": "LPG", "sub": "OTOGAZ", "val": "47,34", "degisim": ""}
+    ],
+    "not": "Osmaniye pompa fiyatlarıdır (Petrol Ofisi); motorin beklenen indirimli fiyattır."
+  }
+}
