@@ -1,0 +1,36 @@
+{
+  "slug": "2026-12-31",
+  "date_long": "31 ARALIK 2026 · PERŞEMBE",
+  "style": {"weather_top": "#1d3f6b", "weather_glow": "rgba(255,200,110,.36)", "fx_glow": "rgba(230,90,110,.26)", "texture": "diagonal"},
+  "weather": {
+    "hi": 14, "lo": 3, "rain": 0, "wind": 8, "icon": "clear",
+    "cond": "Güneşli ve açık",
+    "cond_note": "Yılın son günü yağış beklenmiyor, gece soğuk",
+    "next": [
+      {"day": "CUMA", "icon": "partly", "hi": 14, "lo": 3},
+      {"day": "CUMARTESİ", "icon": "cloudy", "hi": 15, "lo": 7},
+      {"day": "PAZAR", "icon": "cloudy", "hi": 15, "lo": 10}
+    ]
+  },
+  "pharmacy": {
+    "from": "Perşembe akşam",
+    "to": "Cuma sabah",
+    "list": [
+      {
+        "name": "Akarca Eczanesi",
+        "address": "Cemalpaşa Mahallesi, 1622 Sokak No:1 Kadirli / Osmaniye Ağız Ve Diş Sağlığı Merkezi Karşısı",
+        "phone": "0 (328) 718-00-55"
+      }
+    ]
+  },
+  "fx": {
+    "time": "SABAH VERİLERİ",
+    "items": [
+      {"sym": "$", "name": "Dolar", "sub": "USD / TL", "val": "51,83", "gold": false},
+      {"sym": "€", "name": "Euro", "sub": "EUR / TL", "val": "54,95", "gold": false},
+      {"sym": "£", "name": "Sterlin", "sub": "GBP / TL", "val": "65,86", "gold": false},
+      {"sym": "Au", "name": "Gram Altın", "sub": "24 AYAR", "val": "5.959", "gold": true},
+      {"sym": "¼", "name": "Çeyrek Altın", "sub": "SERBEST PİYASA", "val": "9.879", "gold": true}
+    ]
+  }
+}
