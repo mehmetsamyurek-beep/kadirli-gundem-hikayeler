@@ -1,0 +1,41 @@
+{
+  "slug": "2027-01-01",
+  "date_long": "1 OCAK 2027 · CUMA",
+  "style": {"weather_top": "#27406e", "weather_glow": "rgba(255,210,150,.34)", "fx_glow": "rgba(212,168,70,.30)", "texture": "grid"},
+  "weather": {
+    "hi": 14, "lo": 3, "rain": 0, "wind": 8, "icon": "partly",
+    "cond": "Parçalı bulutlu",
+    "cond_note": "Yeni yılın ilk günü yağış yok, sabah ve gece serin",
+    "next": [
+      {"day": "CUMARTESİ", "icon": "partly", "hi": 15, "lo": 8},
+      {"day": "PAZAR", "icon": "cloudy", "hi": 16, "lo": 9},
+      {"day": "PAZARTESİ", "icon": "cloudy", "hi": 16, "lo": 9}
+    ]
+  },
+  "pharmacy": {
+    "from": "Cuma gün boyu",
+    "to": "Cumartesi sabah",
+    "list": [
+      {
+        "name": "Ebru Eczanesi",
+        "address": "7 Mart Mahallesi, Andırın Caddesi, 451 Sokak No:13/A Kadirli / Osmaniye → 3 Nolu Sağlık Ocağı karşısı",
+        "phone": "0 (328) 717-21-57"
+      },
+      {
+        "name": "Merve Eczanesi",
+        "address": "Cemalpaşa Mahallesi, 1666.Sokak No:8 Kadirli / Osmaniye → Adliyenin 1 km yukarısı, 15 Temmuz Şehitler Aile Sağlığı Merkezi karşısı",
+        "phone": "0 (328) 718-66-77"
+      }
+    ]
+  },
+  "fx": {
+    "time": "SABAH VERİLERİ",
+    "items": [
+      {"sym": "$", "name": "Dolar", "sub": "USD / TL", "val": "51,84", "gold": false},
+      {"sym": "€", "name": "Euro", "sub": "EUR / TL", "val": "55,30", "gold": false},
+      {"sym": "£", "name": "Sterlin", "sub": "GBP / TL", "val": "65,96", "gold": false},
+      {"sym": "Au", "name": "Gram Altın", "sub": "24 AYAR", "val": "5.964", "gold": true},
+      {"sym": "¼", "name": "Çeyrek Altın", "sub": "SERBEST PİYASA", "val": "9.907", "gold": true}
+    ]
+  }
+}
